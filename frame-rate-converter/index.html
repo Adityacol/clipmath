@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frames to Seconds Converter &amp; Frame Rate Calculator | ClipMath</title><meta name="description" content="Convert a frame count to seconds and timecode, or seconds to frames, at any frame rate. See how a clip&#x27;s length changes when you conform 24 to 25 fps.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/frame-rate-converter/"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Frames to Seconds Converter &amp; Frame Rate Calculator | ClipMath"><meta property="og:description" content="Convert a frame count to seconds and timecode, or seconds to frames, at any frame rate. See how a clip&#x27;s length changes when you conform 24 to 25 fps.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adityacol.github.io/clipmath/frame-rate-converter/"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e8572a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>C</text></svg>">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#16181d;--mute:#5b6270;--line:#e4e4de;--acc:#e8572a;--acc2:#1f6feb}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#191c21;--ink:#eceef2;--mute:#9aa1ad;--line:#2a2e35;--acc:#ff7a4d;--acc2:#58a6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc2)}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:48px;color:var(--mute);font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:28px 0 8px}h2{margin-top:36px;font-size:22px}
+.lead{color:var(--mute);font-size:18px;margin:0 0 20px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:18px}
+.out b{font-size:26px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:20px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:14px}
+.ad{margin:24px 0;min-height:100px;display:flex;align-items:center;justify-content:center}
+.ad.empty{border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:12px}
+.promo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin:28px 0}
+.promo p{margin:4px 0}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--mute);margin-top:16px}.crumbs a{color:var(--mute)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Frames to Time Converter", "description": "Convert a frame count to seconds and timecode, or seconds to frames, at any frame rate. See how a clip's length changes when you conform 24 to 25 fps.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many frames are in a second?", "acceptedAnswer": {"@type": "Answer", "text": "As many as the frame rate: 24 at 24 fps, 30 at 30 fps, 60 at 60 fps."}}, {"@type": "Question", "name": "How do I make slow motion?", "acceptedAnswer": {"@type": "Answer", "text": "Shoot at a high frame rate like 60 or 120 fps and interpret the clip at 24 or 30 fps in your editor. 120 played at 24 is 5x slower."}}, {"@type": "Question", "name": "Why is 23.976 used instead of 24?", "acceptedAnswer": {"@type": "Answer", "text": "It comes from NTSC television. Most cameras call it 24p, and it plays at 0.1% slower than true 24."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://adityacol.github.io/clipmath/"}, {"@type": "ListItem", "position": 2, "name": "Frames to Time Converter", "item": "https://adityacol.github.io/clipmath/frame-rate-converter/"}]}</script></head><body>
+<header><div class="wrap bar"><a class="logo" href="../">Clip<span>Math</span></a>
+<nav><a href="../#tools">Tools</a><a href="../about/">About</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../">Home</a> › Frames to Time Converter</div><h1>Frames to Time Converter</h1><p class="lead">Convert a frame count to seconds and timecode, or seconds to frames, at any frame rate. See how a clip's length changes when you conform 24 to 25 fps.</p>
+<section class="tool"><div class="row"><div><label>Frames</label><input id="fr" type="number" value="240" oninput="f2s()"></div><div><label>Seconds</label><input id="sec" type="number" step="any" oninput="s2f()"></div>
+<div><label>Frame rate</label><select id="fps" onchange="f2s()"><option>23.976</option><option selected>24</option><option>25</option><option>29.97</option><option>30</option><option>50</option><option>60</option><option>120</option></select></div></div>
+<div class="row" style="margin-top:12px"><div><label>Conform to fps (slow-mo / speed-up)</label><select id="to" onchange="f2s()"><option>24</option><option selected>25</option><option>30</option><option>60</option></select></div></div>
+<div class="out" id="out"></div></section><script>function show(){const f=+fr.value,r=+fps.value,t=+to.value;out.innerHTML=`<b>${(f/r).toFixed(3)} s</b> at ${r} fps<br><small>Played at ${t} fps it lasts ${(f/t).toFixed(3)} s (speed ${(t/r*100).toFixed(1)}%). ${r>t?'Shooting at '+r+' and playing at '+t+' gives smooth slow motion.':''}</small>`}
+function f2s(){sec.value=(+fr.value/+fps.value).toFixed(3);show()}function s2f(){fr.value=Math.round(+sec.value*+fps.value);show()}f2s();</script>
+<!-- ad slot: below-tool -->
+<h2>How it works</h2><p>Seconds = frames ÷ frame rate. 240 frames at 24 fps is exactly 10 seconds. Going the other way, frames = seconds × frame rate.</p>
+<p>The conform option shows what happens when footage is interpreted at a different rate: 60 fps footage played at 24 fps runs at 40% speed, which is how slow motion is made. 24 to 25 fps (PAL speed-up) makes a film 4% shorter.</p>
+<div class="promo"><p><b>Need launch videos faster?</b> Ready-made motion templates and editor workflow packs from $9.99.</p>
+<p><a href="https://launchmotion.gumroad.com" rel="noopener" target="_blank">Browse the store →</a></p></div>
+<h2>FAQ</h2><details><summary>How many frames are in a second?</summary><p>As many as the frame rate: 24 at 24 fps, 30 at 30 fps, 60 at 60 fps.</p></details><details><summary>How do I make slow motion?</summary><p>Shoot at a high frame rate like 60 or 120 fps and interpret the clip at 24 or 30 fps in your editor. 120 played at 24 is 5x slower.</p></details><details><summary>Why is 23.976 used instead of 24?</summary><p>It comes from NTSC television. Most cameras call it 24p, and it plays at 0.1% slower than true 24.</p></details>
+<!-- ad slot: before-related -->
+<h2>Related tools</h2><div class="grid"><a class="card" href="../timecode-calculator/"><h3>Timecode Calculator</h3><p>Add or subtract timecodes (HH:MM:SS:FF) at 23.976, 24, 25, 29.97, 30, 50 or 60 fps. Get to…</p></a><a class="card" href="../aspect-ratio-calculator/"><h3>Aspect Ratio Calculator</h3><p>Find the aspect ratio of any resolution, or resize width and height while keeping the rati…</p></a><a class="card" href="../bitrate-calculator/"><h3>Bitrate Calculator for a Target File Size</h3><p>Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or…</p></a></div></main>
+<footer><div class="wrap" style="padding:20px 16px">
+<p>ClipMath: Free calculators for video editors and creators. Everything runs in your browser, nothing is uploaded.</p>
+<p><a href="../about/">About</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms</a> · <a href="../contact/">Contact</a></p>
+<p>© 2026 ClipMath</p></div></footer></body></html>

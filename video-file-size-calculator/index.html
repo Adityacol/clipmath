@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video File Size Calculator (Bitrate × Duration) | ClipMath</title><meta name="description" content="Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, audio bitrate and hours/minutes/seconds.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/video-file-size-calculator/"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Video File Size Calculator (Bitrate × Duration) | ClipMath"><meta property="og:description" content="Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, audio bitrate and hours/minutes/seconds.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adityacol.github.io/clipmath/video-file-size-calculator/"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e8572a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>C</text></svg>">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#16181d;--mute:#5b6270;--line:#e4e4de;--acc:#e8572a;--acc2:#1f6feb}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#191c21;--ink:#eceef2;--mute:#9aa1ad;--line:#2a2e35;--acc:#ff7a4d;--acc2:#58a6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc2)}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:48px;color:var(--mute);font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:28px 0 8px}h2{margin-top:36px;font-size:22px}
+.lead{color:var(--mute);font-size:18px;margin:0 0 20px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:18px}
+.out b{font-size:26px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:20px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:14px}
+.ad{margin:24px 0;min-height:100px;display:flex;align-items:center;justify-content:center}
+.ad.empty{border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:12px}
+.promo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin:28px 0}
+.promo p{margin:4px 0}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--mute);margin-top:16px}.crumbs a{color:var(--mute)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Video File Size Calculator", "description": "Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, audio bitrate and hours/minutes/seconds.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate video file size?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the total bitrate (video + audio) in bits per second by the length in seconds, then divide by 8 to get bytes. Divide by 1,000,000 for MB."}}, {"@type": "Question", "name": "Why is my exported file a different size?", "acceptedAnswer": {"@type": "Answer", "text": "Most exports use variable bitrate, so the encoder spends fewer bits on simple scenes. The calculator gives the size at the average bitrate."}}, {"@type": "Question", "name": "What is the difference between MB and MiB?", "acceptedAnswer": {"@type": "Answer", "text": "MB is 1,000,000 bytes, MiB is 1,048,576 bytes. Windows shows MiB but labels it MB, so files look about 5% smaller there."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://adityacol.github.io/clipmath/"}, {"@type": "ListItem", "position": 2, "name": "Video File Size Calculator", "item": "https://adityacol.github.io/clipmath/video-file-size-calculator/"}]}</script></head><body>
+<header><div class="wrap bar"><a class="logo" href="../">Clip<span>Math</span></a>
+<nav><a href="../#tools">Tools</a><a href="../about/">About</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../">Home</a> › Video File Size Calculator</div><h1>Video File Size Calculator</h1><p class="lead">Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, audio bitrate and hours/minutes/seconds.</p>
+<section class="tool"><div class="row"><div><label>Video bitrate</label><input id="vb" type="number" value="10" step="any"></div>
+<div><label>Unit</label><select id="vu"><option value="1000">Mbps</option><option value="1">kbps</option></select></div>
+<div><label>Audio bitrate (kbps)</label><input id="ab" type="number" value="320"></div></div>
+<div class="row" style="margin-top:12px"><div><label>Hours</label><input id="h" type="number" value="0"></div>
+<div><label>Minutes</label><input id="m" type="number" value="10"></div><div><label>Seconds</label><input id="s" type="number" value="0"></div></div>
+<button onclick="calc()">Calculate size</button><div class="out" id="out"></div></section><script>function calc(){const kb=(+vb.value*+vu.value)+(+ab.value);const sec=(+h.value)*3600+(+m.value)*60+(+s.value);
+const bytes=kb*1000*sec/8;const mb=bytes/1e6,gb=bytes/1e9;
+out.innerHTML=`Estimated file size: <b>${gb>=1?gb.toFixed(2)+' GB':mb.toFixed(1)+' MB'}</b><br><small>${mb.toFixed(1)} MB · ${(bytes/1048576).toFixed(1)} MiB · total bitrate ${(kb/1000).toFixed(2)} Mbps</small>`}calc();</script>
+<!-- ad slot: below-tool -->
+<h2>How it works</h2><p>File size is simply <b>bitrate × duration</b>. A 10 Mbps video with 320 kbps audio that runs 10 minutes is about 774 MB. Divide bits by 8 to get bytes, which is what your drive and upload forms show.</p>
+<p>Use this before you export to check a file will fit an upload limit (WhatsApp, email, a client's Drive) or to plan storage for a shoot. Real files can be a little smaller with variable bitrate (VBR) encoding, because quiet or static scenes use fewer bits.</p>
+<h2>Typical bitrates</h2><table><tr><th>Use</th><th>Resolution</th><th>Bitrate</th></tr>
+<tr><td>Instagram / TikTok upload</td><td>1080×1920</td><td>8–15 Mbps</td></tr><tr><td>YouTube 1080p</td><td>1920×1080</td><td>8–12 Mbps</td></tr>
+<tr><td>YouTube 4K</td><td>3840×2160</td><td>35–45 Mbps</td></tr><tr><td>Client review link</td><td>1080p</td><td>4–6 Mbps</td></tr></table>
+<div class="promo"><p><b>Need launch videos faster?</b> Ready-made motion templates and editor workflow packs from $9.99.</p>
+<p><a href="https://launchmotion.gumroad.com" rel="noopener" target="_blank">Browse the store →</a></p></div>
+<h2>FAQ</h2><details><summary>How do I calculate video file size?</summary><p>Multiply the total bitrate (video + audio) in bits per second by the length in seconds, then divide by 8 to get bytes. Divide by 1,000,000 for MB.</p></details><details><summary>Why is my exported file a different size?</summary><p>Most exports use variable bitrate, so the encoder spends fewer bits on simple scenes. The calculator gives the size at the average bitrate.</p></details><details><summary>What is the difference between MB and MiB?</summary><p>MB is 1,000,000 bytes, MiB is 1,048,576 bytes. Windows shows MiB but labels it MB, so files look about 5% smaller there.</p></details>
+<!-- ad slot: before-related -->
+<h2>Related tools</h2><div class="grid"><a class="card" href="../bitrate-calculator/"><h3>Bitrate Calculator for a Target File Size</h3><p>Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or…</p></a><a class="card" href="../aspect-ratio-calculator/"><h3>Aspect Ratio Calculator</h3><p>Find the aspect ratio of any resolution, or resize width and height while keeping the rati…</p></a><a class="card" href="../social-video-specs/"><h3>Social Media Video Size & Spec Finder</h3><p>Pick a platform and placement to get the right video size, aspect ratio, max length and fi…</p></a></div></main>
+<footer><div class="wrap" style="padding:20px 16px">
+<p>ClipMath: Free calculators for video editors and creators. Everything runs in your browser, nothing is uploaded.</p>
+<p><a href="../about/">About</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms</a> · <a href="../contact/">Contact</a></p>
+<p>© 2026 ClipMath</p></div></footer></body></html>

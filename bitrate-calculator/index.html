@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitrate Calculator: Fit a Video Under a File Size Limit | ClipMath</title><meta name="description" content="Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or 2 GB. Includes audio and a safety margin.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/bitrate-calculator/"><meta name="robots" content="index,follow">
+<meta property="og:title" content="Bitrate Calculator: Fit a Video Under a File Size Limit | ClipMath"><meta property="og:description" content="Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or 2 GB. Includes audio and a safety margin.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://adityacol.github.io/clipmath/bitrate-calculator/"><meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e8572a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>C</text></svg>">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#16181d;--mute:#5b6270;--line:#e4e4de;--acc:#e8572a;--acc2:#1f6feb}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#191c21;--ink:#eceef2;--mute:#9aa1ad;--line:#2a2e35;--acc:#ff7a4d;--acc2:#58a6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc2)}header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:48px;color:var(--mute);font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:28px 0 8px}h2{margin-top:36px;font-size:22px}
+.lead{color:var(--mute);font-size:18px;margin:0 0 20px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.out{margin-top:16px;padding:16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);font-size:18px}
+.out b{font-size:26px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:20px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc)}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:14px}
+.ad{margin:24px 0;min-height:100px;display:flex;align-items:center;justify-content:center}
+.ad.empty{border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:12px}
+.promo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin:28px 0}
+.promo p{margin:4px 0}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--mute);margin-top:16px}.crumbs a{color:var(--mute)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bitrate Calculator for a Target File Size", "description": "Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or 2 GB. Includes audio and a safety margin.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What bitrate do I need for a 25 MB video?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 200,000 kilobits (25 MB \u00d7 8,000) by the length in seconds. For a 60-second clip that is about 3,300 kbps total, so roughly 3,170 kbps video with 128 kbps audio, before a safety margin."}}, {"@type": "Question", "name": "Will a lower bitrate look bad?", "acceptedAnswer": {"@type": "Answer", "text": "Below about 2.5 Mbps, 1080p footage with lots of motion gets blocky. Drop the resolution to 720p if the bitrate you need is very low."}}, {"@type": "Question", "name": "Should I use CBR or VBR?", "acceptedAnswer": {"@type": "Answer", "text": "For a hard size limit, use CBR or 2-pass VBR. 1-pass VBR can overshoot the target."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://adityacol.github.io/clipmath/"}, {"@type": "ListItem", "position": 2, "name": "Bitrate Calculator for a Target File Size", "item": "https://adityacol.github.io/clipmath/bitrate-calculator/"}]}</script></head><body>
+<header><div class="wrap bar"><a class="logo" href="../">Clip<span>Math</span></a>
+<nav><a href="../#tools">Tools</a><a href="../about/">About</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../">Home</a> › Bitrate Calculator for a Target File Size</div><h1>Bitrate Calculator for a Target File Size</h1><p class="lead">Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or 2 GB. Includes audio and a safety margin.</p>
+<section class="tool"><div class="row"><div><label>Target size</label><input id="ts" type="number" value="100" step="any"></div>
+<div><label>Unit</label><select id="tu"><option value="1">MB</option><option value="1000">GB</option></select></div>
+<div><label>Audio bitrate (kbps)</label><input id="ab" type="number" value="128"></div></div>
+<div class="row" style="margin-top:12px"><div><label>Minutes</label><input id="m" type="number" value="3"></div><div><label>Seconds</label><input id="s" type="number" value="0"></div>
+<div><label>Safety margin %</label><input id="sm" type="number" value="5"></div></div>
+<button onclick="calc()">Get bitrate</button><div class="out" id="out"></div></section><script>function calc(){const mb=+ts.value*+tu.value*(1-(+sm.value)/100);const sec=(+m.value)*60+(+s.value);if(!sec){out.textContent='Enter a duration';return}
+const totalKbps=mb*8000/sec;const v=totalKbps-(+ab.value);
+out.innerHTML=v<=0?'That size is too small for this length, even for the audio. Lower the audio bitrate or shorten the video.':`Set video bitrate to <b>${v>=1000?(v/1000).toFixed(2)+' Mbps':Math.floor(v)+' kbps'}</b><br><small>Total ${(totalKbps/1000).toFixed(2)} Mbps incl. ${ab.value} kbps audio. Use constant bitrate (CBR) or 2-pass to stay under the limit.</small>`}calc();</script>
+<!-- ad slot: below-tool -->
+<h2>How it works</h2><p>When a platform caps uploads (Discord 10 MB or 25 MB, email around 25 MB, WhatsApp 100 MB), the question is: what bitrate do I export at? Bitrate = size in bits ÷ duration in seconds. Subtract your audio bitrate and you have the video bitrate.</p>
+<p>The safety margin covers container overhead (MP4 headers, metadata) and encoders that overshoot. 3–5% is usually enough. In Premiere, Resolve or HandBrake set the result as the target bitrate and choose 2-pass encoding for the best quality at that size.</p>
+<div class="promo"><p><b>Need launch videos faster?</b> Ready-made motion templates and editor workflow packs from $9.99.</p>
+<p><a href="https://launchmotion.gumroad.com" rel="noopener" target="_blank">Browse the store →</a></p></div>
+<h2>FAQ</h2><details><summary>What bitrate do I need for a 25 MB video?</summary><p>Divide 200,000 kilobits (25 MB × 8,000) by the length in seconds. For a 60-second clip that is about 3,300 kbps total, so roughly 3,170 kbps video with 128 kbps audio, before a safety margin.</p></details><details><summary>Will a lower bitrate look bad?</summary><p>Below about 2.5 Mbps, 1080p footage with lots of motion gets blocky. Drop the resolution to 720p if the bitrate you need is very low.</p></details><details><summary>Should I use CBR or VBR?</summary><p>For a hard size limit, use CBR or 2-pass VBR. 1-pass VBR can overshoot the target.</p></details>
+<!-- ad slot: before-related -->
+<h2>Related tools</h2><div class="grid"><a class="card" href="../video-file-size-calculator/"><h3>Video File Size Calculator</h3><p>Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, au…</p></a><a class="card" href="../social-video-specs/"><h3>Social Media Video Size & Spec Finder</h3><p>Pick a platform and placement to get the right video size, aspect ratio, max length and fi…</p></a><a class="card" href="../timecode-calculator/"><h3>Timecode Calculator</h3><p>Add or subtract timecodes (HH:MM:SS:FF) at 23.976, 24, 25, 29.97, 30, 50 or 60 fps. Get to…</p></a></div></main>
+<footer><div class="wrap" style="padding:20px 16px">
+<p>ClipMath: Free calculators for video editors and creators. Everything runs in your browser, nothing is uploaded.</p>
+<p><a href="../about/">About</a> · <a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms</a> · <a href="../contact/">Contact</a></p>
+<p>© 2026 ClipMath</p></div></footer></body></html>
