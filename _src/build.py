@@ -9,7 +9,7 @@ CONFIG = {
     "adsense_client": os.environ.get("ADSENSE_CLIENT", ""),   # e.g. ca-pub-1234567890123456 (leave empty until approved)
     "ga_id": os.environ.get("GA_ID", ""),                     # optional Google Analytics 4 id
     "store_url": "https://launchmotion.gumroad.com",
-    "contact_email": os.environ.get("CONTACT_EMAIL", "hello@example.com"),
+    "contact_email": os.environ.get("CONTACT_EMAIL", ""),
 }
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
@@ -366,14 +366,14 @@ def build():
     static = {
      "about": ("About", f'''<h1>About {CONFIG["name"]}</h1><p>{CONFIG["name"]} is a set of small, fast calculators built by a working freelance video editor and motion designer. They answer the questions that come up on every project: will this file fit, what bitrate do I export at, how long will this script run, and what should I charge.</p>
 <p>Every tool runs in your browser. Nothing you type or upload is sent to a server.</p><p>Spotted a mistake or want a new tool? <a href="../contact/">Get in touch</a>.</p>'''),
-     "contact": ("Contact", f'''<h1>Contact</h1><p>Questions, bug reports or tool ideas: email <a href="mailto:{CONFIG["contact_email"]}">{CONFIG["contact_email"]}</a>.</p>'''),
+     "contact": ("Contact", f'''<h1>Contact</h1><p>Questions, bug reports or tool ideas: {('email <a href="mailto:'+CONFIG["contact_email"]+'">'+CONFIG["contact_email"]+'</a>') if CONFIG["contact_email"] else 'open a request on <a href="https://github.com/Adityacol/clipmath/issues">GitHub</a>'}.</p>'''),
      "privacy": ("Privacy policy", f'''<h1>Privacy policy</h1><p>Last updated {TODAY}.</p>
 <p>The calculators on {CONFIG["name"]} run entirely in your browser. We do not collect, store or send what you type into them.</p>
 <h2>Advertising and cookies</h2><p>We may show ads from Google AdSense and other ad partners. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.</p>
 <p>Where required (for example in the EEA, UK and Switzerland) we ask for your consent before personalised ads are shown, using a Google-certified consent tool.</p>
 <h2>Analytics</h2><p>We may use Google Analytics to count visits and see which tools are used. This uses cookies and collects anonymous usage data.</p>
 <h2>Affiliate and product links</h2><p>Some links point to our own products or partner products. We may earn a commission if you buy, at no extra cost to you.</p>
-<h2>Contact</h2><p>Questions about this policy: <a href="mailto:{CONFIG["contact_email"]}">{CONFIG["contact_email"]}</a>.</p>'''),
+<h2>Contact</h2><p>Questions about this policy: see the <a href="../contact/">contact page</a>.</p>'''),
      "terms": ("Terms of use", f'''<h1>Terms of use</h1><p>The tools on {CONFIG["name"]} are free and provided as is. Results are estimates; check important numbers (file limits, prices, taxes) before relying on them. We are not liable for decisions made from these results. Platform specs change; always confirm with the platform.</p>'''),
     }
     for slug, (t, b) in static.items():
