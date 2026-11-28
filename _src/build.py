@@ -40,7 +40,7 @@ button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .ad.empty{border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:12px}
 .promo{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px;margin:28px 0}
 .promo p{margin:4px 0}details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 .crumbs{font-size:14px;color:var(--mute);margin-top:16px}.crumbs a{color:var(--mute)}
 """
 
@@ -331,6 +331,192 @@ for(const k in S)pf.add(new Option(k,k));function show(){const v=S[pf.value];out
       ("Can I post one video everywhere?","Yes, a 9:16 1080×1920 video works on Reels, TikTok, Shorts and Stories. Keep key text inside the centre safe area.")],
  promo="video", related=["aspect-ratio-calculator","bitrate-calculator","video-file-size-calculator"])
 
+tool(slug="memory-card-recording-time", short="Card recording time",
+ title="Memory Card Recording Time Calculator (Minutes per GB) | ClipMath",
+ h1="Memory Card Recording Time Calculator",
+ desc="How many minutes of video fit on a 64 GB, 128 GB or 256 GB card? Enter the card size and camera bitrate, or plan storage for a multi-camera shoot.",
+ ui='''<div class="row"><div><label>Card size (GB)</label><select id="cg"><option>32</option><option>64</option><option selected>128</option><option>256</option><option>512</option><option>1000</option><option>2000</option></select></div>
+<div><label>Camera bitrate (Mbps)</label><input id="br" type="number" value="100" step="any"></div><div><label>Number of cameras</label><input id="cams" type="number" value="1"></div></div>
+<div class="row" style="margin-top:12px"><div><label>Common codecs</label><select id="pre" onchange="if(this.value)br.value=this.value;calc()"><option value="">Pick a preset…</option><option value="50">4K H.265 long GOP (~50 Mbps)</option><option value="100">4K H.264 (~100 Mbps)</option><option value="150">4K 10-bit H.264 (~150 Mbps)</option><option value="400">4K All-Intra (~400 Mbps)</option><option value="700">ProRes 422 HQ 4K (~700 Mbps)</option><option value="176">ProRes 422 HQ 1080p (~176 Mbps)</option><option value="25">1080p phone (~25 Mbps)</option></select></div>
+<div><label>Hours of shooting planned</label><input id="hrs" type="number" value="2" step="any"></div></div>
+<button onclick="calc()">Calculate</button><div class="out" id="out"></div>''',
+ js='''function calc(){const usable=+cg.value*1e9*0.93*8/1e6;const min=usable/(+br.value)/60;const need=(+br.value)*1e6/8*(+hrs.value)*3600*(+cams.value)/1e9;
+out.innerHTML=`One card holds about <b>${Math.floor(min/60)}h ${Math.round(min%60)}m</b><br><small>${Math.round(min)} minutes at ${br.value} Mbps (7% kept for formatting). Your shoot needs ~${need.toFixed(0)} GB across ${cams.value} camera(s), so ${Math.ceil(need/(+cg.value*0.93))} card(s) of ${cg.value} GB, plus the same again for a backup drive.</small>`}calc();''',
+ about='''<p>Recording time = usable card space ÷ bitrate. A 128 GB card at 100 Mbps holds roughly 2 hours 45 minutes. Cards lose a few percent to formatting, and many cameras stop a little early, so plan with some slack.</p>
+<p>Your camera menu or manual lists the bitrate of each mode. All-Intra and ProRes look great but fill cards 4–8x faster than long-GOP H.264/H.265.</p>''',
+ faq=[("How many hours of 4K fit on 128 GB?","At 100 Mbps about 2 h 45 min, at 50 Mbps H.265 about 5 h 30 min, and at 400 Mbps All-Intra about 40 minutes."),
+      ("Why does my camera show less time than this?","Cameras reserve space and round down. Formatting also uses a few percent."),
+      ("How much storage do I need for a wedding shoot?","Multiply bitrate by hours and cameras. Two cameras at 100 Mbps for 6 hours is about 540 GB, so bring at least that much again for backups.")],
+ promo="video", related=["video-file-size-calculator","upload-time-calculator","bitrate-calculator"])
+
+tool(slug="upload-time-calculator", short="Upload / download time",
+ title="Upload Time Calculator: How Long to Upload a Video | ClipMath",
+ h1="Upload Time Calculator",
+ desc="Estimate how long a video takes to upload or download from its file size and your internet speed in Mbps. Useful for client delivery and YouTube uploads.",
+ ui='''<div class="row"><div><label>File size</label><input id="fs" type="number" value="4" step="any"></div><div><label>Unit</label><select id="fu"><option value="0.001">MB</option><option value="1" selected>GB</option></select></div>
+<div><label>Internet speed (Mbps)</label><input id="sp" type="number" value="20" step="any"></div><div><label>Real-world efficiency %</label><input id="ef" type="number" value="85"></div></div>
+<button onclick="calc()">Estimate</button><div class="out" id="out"></div>''',
+ js='''function calc(){const bits=+fs.value*+fu.value*8e9;const s=bits/(+sp.value*1e6*(+ef.value)/100);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,ss=Math.round(s%60);
+out.innerHTML=`About <b>${h?h+'h ':''}${m}m ${ss}s</b><br><small>Use your upload speed for uploads. Home connections often upload 5–10x slower than they download.</small>`}calc();''',
+ about='''<p>Internet speed is quoted in megabits per second (Mbps), while files are measured in megabytes (MB), and 1 byte = 8 bits. So a 4 GB file on a 20 Mbps connection takes 4 × 8,000 ÷ 20 = 1,600 seconds at full speed, which is about 27 minutes, and closer to 31 minutes in practice.</p>
+<p>The efficiency setting covers protocol overhead and Wi-Fi losses. Use 85% for wired connections and 60–70% for busy Wi-Fi.</p>''',
+ faq=[("How long does it take to upload 1 GB?","About 7 minutes at 20 Mbps, 3 minutes at 50 Mbps and under 1.5 minutes at 100 Mbps."),
+      ("Why is my upload slower than my speed test?","Speed tests show peak speed. Uploads share the line with other devices, and the receiving server may limit speed too."),
+      ("How do I send big video files to clients faster?","Export a smaller review copy at 4–6 Mbps, and send the master overnight or through a file transfer service that resumes failed uploads.")],
+ promo="biz", related=["video-file-size-calculator","bitrate-calculator","memory-card-recording-time"])
+
+tool(slug="shutter-speed-calculator", short="Shutter speed (180° rule)",
+ title="180 Degree Shutter Rule Calculator: Shutter Speed for Any FPS | ClipMath",
+ h1="Shutter Speed Calculator (180° Rule)",
+ desc="Get the right shutter speed for 24, 25, 30, 50, 60 or 120 fps using the 180-degree rule, or any shutter angle. Includes the closest setting your camera offers.",
+ ui='''<div class="row"><div><label>Frame rate</label><select id="fps"><option>23.976</option><option selected>24</option><option>25</option><option>29.97</option><option>30</option><option>48</option><option>50</option><option>59.94</option><option>60</option><option>100</option><option>120</option><option>240</option></select></div>
+<div><label>Shutter angle (°)</label><input id="ang" type="number" value="180"></div></div>
+<button onclick="calc()">Calculate</button><div class="out" id="out"></div>''',
+ js='''const STD=[25,30,50,60,100,120,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000];
+function calc(){const d=Math.round(+fps.value)*360/(+ang.value);const near=STD.reduce((a,b)=>Math.abs(b-d)<Math.abs(a-d)?b:a);
+out.innerHTML=`Shutter speed: <b>1/${Math.round(d)}</b><br><small>Closest common camera setting: 1/${near}. ${+ang.value<180?'Narrower angles give crisper, choppier motion (action look).':+ang.value>180?'Wider angles add more motion blur.':'Natural, film-like motion blur.'}</small>`}calc();''',
+ about='''<p>The 180-degree rule says shutter speed should be 1 ÷ (2 × frame rate). At 24 fps that is 1/48 s, which most cameras round to 1/50. This gives the motion blur audiences are used to from cinema.</p>
+<p>Shutter angle = shutter speed × frame rate × 360. To keep the rule in bright daylight without overexposing, use ND filters rather than raising shutter speed. Under 50 Hz mains lighting (India, Europe, UK) use 1/50 or 1/100 to avoid flicker; under 60 Hz (US) use 1/60 or 1/120.</p>''',
+ faq=[("What shutter speed for 24fps?","1/48, or 1/50 if your camera doesn't offer 1/48."),
+      ("What shutter speed for 60fps?","1/120, or 1/125 on most cameras. If you plan to slow it down to 24 fps for slow motion, still use 1/120."),
+      ("Why do my lights flicker on video?","Your shutter speed doesn't match the mains frequency. Use multiples of 50 in 50 Hz countries and multiples of 60 in 60 Hz countries.")],
+ promo="video", related=["frame-rate-converter","memory-card-recording-time","timecode-calculator"])
+
+tool(slug="video-speed-calculator", short="Clip speed / duration",
+ title="Video Speed Calculator: Speed % to Fit a Duration | ClipMath",
+ h1="Video Speed Calculator",
+ desc="Find the speed percentage that makes a clip fit an exact length, or the new duration at 50%, 200% or any speed. Works for Premiere, Resolve, CapCut and Final Cut.",
+ ui='''<div class="row"><div><label>Clip length (seconds)</label><input id="cl" type="number" value="45" step="any"></div><div><label>Target length (seconds)</label><input id="tl" type="number" value="30" step="any"></div></div>
+<button onclick="fit()">Get speed to fit</button>
+<div class="row" style="margin-top:16px"><div><label>…or enter a speed %</label><input id="pc" type="number" value="200" step="any"></div></div>
+<button class="sec" onclick="dur()">Get new length</button><div class="out" id="out"></div>''',
+ js='''function fit(){const p=+cl.value/(+tl.value)*100;out.innerHTML=`Set speed to <b>${p.toFixed(2)}%</b><br><small>${p>100?'Speeding up':'Slowing down'} ${cl.value}s to ${tl.value}s. ${p<100?'For smooth slow motion, footage shot at '+Math.ceil(30*100/p)+' fps or more avoids frame blending.':''}</small>`}
+function dur(){const n=+cl.value*100/(+pc.value);out.innerHTML=`New length: <b>${n.toFixed(2)} s</b><br><small>${cl.value}s clip at ${pc.value}% speed.</small>`}fit();''',
+ about='''<p>Speed % = original length ÷ target length × 100. A 45-second clip has to run at 150% to fit a 30-second slot. New length = original length × 100 ÷ speed %.</p>
+<p>Slowing footage below 100% only looks smooth if you shot at a higher frame rate. 60 fps footage on a 30 fps timeline can go down to 50% without frame blending.</p>''',
+ faq=[("How do I make a clip exactly 15 seconds?","Divide the clip length by 15 and multiply by 100. That's the speed percentage to type into your editor's speed/duration box."),
+      ("What does 200% speed mean?","The clip plays twice as fast and lasts half as long."),
+      ("Why does my slow motion look choppy?","The footage doesn't have enough frames. Shoot at 60 or 120 fps, or use optical flow / frame interpolation in your editor.")],
+ promo="video", related=["frame-rate-converter","timecode-calculator","script-to-video-length"])
+
+tool(slug="loudness-targets", short="LUFS loudness targets",
+ title="LUFS Loudness Targets for YouTube, Spotify, Podcasts & TV | ClipMath",
+ h1="Loudness (LUFS) Targets by Platform",
+ desc="What LUFS should you mix to? Pick a platform for its integrated loudness and true-peak target: YouTube, Spotify, Apple, podcasts, Instagram, TikTok and broadcast TV.",
+ ui='''<label>Platform</label><select id="pf" onchange="show()"></select>
+<div class="row" style="margin-top:12px"><div><label>Your mix measures (LUFS, optional)</label><input id="me" type="number" step="0.1" placeholder="-18" oninput="show()"></div></div>
+<div class="out" id="out"></div>''',
+ js='''const L={"YouTube":[-14,-1,"Turns loud uploads down, never turns quiet ones up"],"Spotify":[-14,-1,"Loud setting uses -11, quiet -19"],"Apple Music":[-16,-1,"Sound Check normalises to about -16"],"Podcasts (Apple/Spotify)":[-16,-1,"-19 LUFS for mono podcasts"],"Instagram / TikTok / Reels":[-14,-1,"No official figure; -14 is the common working target"],"Broadcast TV, Europe (EBU R128)":[-23,-1,"Strict, measured over the whole programme"],"Broadcast TV, US (ATSC A/85)":[-24,-2,"Strict, measured over the whole programme"],"Netflix dialogue":[-27,-2,"Dialogue-gated measurement"]};
+for(const k in L)pf.add(new Option(k,k));function show(){const v=L[pf.value];let d='';if(me.value!==''){const g=v[0]-(+me.value);d=`<br>Change your mix by <b style="font-size:20px">${g>0?'+':''}${g.toFixed(1)} dB</b>.`}
+out.innerHTML=`Target: <b>${v[0]} LUFS</b> integrated, true peak ≤ ${v[1]} dBTP<br><small>${v[2]}</small>${d}`}show();''',
+ about='''<p>LUFS (Loudness Units relative to Full Scale) measures how loud a mix sounds over time. Streaming platforms normalise everything to their own target, so mixing much louder than the target just gets turned down and loses punch.</p>
+<p>Measure the integrated loudness of your full export with a loudness meter (Premiere's Loudness Radar, Resolve's Fairlight meters, or a free plugin like Youlean). Then raise or lower the master by the difference shown above and check the true peak stays under the limit.</p>''',
+ faq=[("What LUFS should I use for YouTube?","-14 LUFS integrated with true peak at -1 dBTP. YouTube turns louder videos down but does not boost quieter ones."),
+      ("What LUFS for podcasts?","-16 LUFS for stereo and -19 LUFS for mono is the common standard."),
+      ("Is LUFS the same as dB?","1 LU equals 1 dB of change, but LUFS is weighted to how human hearing perceives loudness over time.")],
+ promo="video", related=["social-video-specs","caption-speed-checker","script-to-video-length"])
+
+tool(slug="caption-speed-checker", short="Caption reading speed",
+ title="Subtitle Reading Speed Checker (Characters per Second) | ClipMath",
+ h1="Caption Reading Speed Checker",
+ desc="Paste an SRT file to find captions that are too fast to read. Flags lines over your characters-per-second limit and lines longer than 42 characters.",
+ ui='''<label>Paste SRT contents</label><textarea id="src">1
+00:00:01,000 --> 00:00:02,000
+This caption has far too many words to read in one second.
+
+2
+00:00:02,200 --> 00:00:05,000
+This one is fine.</textarea>
+<div class="row" style="margin-top:12px"><div><label>Max characters per second</label><select id="mx"><option value="15">15 (kids / easy)</option><option value="17" selected>17 (standard)</option><option value="20">20 (fast)</option></select></div>
+<div><label>Max characters per line</label><input id="ml" type="number" value="42"></div><div><label>&nbsp;</label><input type="file" id="file" accept=".srt,.txt"></div></div>
+<button onclick="check()">Check captions</button><div class="out" id="out"></div>''',
+ js='''file.onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{src.value=t;check()})};
+function t2s(t){const p=t.split(/[:,.]/).map(Number);return p[0]*3600+p[1]*60+p[2]+p[3]/1000}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}
+function check(){const blocks=src.value.trim().split(/\\r?\\n\\s*\\r?\\n/);let bad=[],n=0;for(const b of blocks){const L=b.split(/\\r?\\n/);const i=L.findIndex(x=>x.includes('-->'));if(i<0)continue;n++;
+const [a,z]=L[i].split('-->').map(s=>t2s(s.trim()));const lines=L.slice(i+1).map(s=>s.replace(/<[^>]+>/g,''));const txt=lines.join(' ');const cps=txt.replace(/\\s/g,'').length/Math.max(z-a,0.001);
+const long=lines.some(l=>l.length>+ml.value);if(cps>+mx.value||long)bad.push(`#${L[0]} · ${cps.toFixed(1)} cps${long?' · line too long':''}: “${esc(txt.slice(0,60))}”`)}
+out.innerHTML=`<b>${bad.length}</b> of ${n} captions need fixing<br><small>${bad.join('<br>')||'All captions are readable.'}</small>`}check();''',
+ about='''<p>Reading speed is the number of characters in a caption divided by how long it stays on screen. Viewers comfortably read about 15–17 characters per second, and streaming services cap adult content at around 17–20. Faster captions get skipped or force viewers to pause.</p>
+<p>Fix fast captions by trimming filler words, splitting one caption into two, or extending its out-point into a pause. Keep each line under about 42 characters and use two lines at most.</p>''',
+ faq=[("How many characters per second should subtitles have?","Around 15–17 for general audiences and 13–15 for children. 20 is the upper limit for fast adult content."),
+      ("How long should a subtitle line be?","42 characters per line is the common standard, with a maximum of two lines."),
+      ("Does this upload my subtitles?","No. Everything is checked in your browser.")],
+ promo="video", related=["srt-subtitle-shifter","script-to-video-length","loudness-targets"])
+
+# ---------------- Guides / comparisons ----------------
+# AFF: set an affiliate URL here once approved; until then links go to the official site (no tracking).
+AFF = {
+ "DaVinci Resolve": "https://www.blackmagicdesign.com/products/davinciresolve",
+ "CapCut": "https://www.capcut.com/",
+ "Shotcut": "https://shotcut.org/",
+ "Kdenlive": "https://kdenlive.org/",
+ "Clipchamp": "https://clipchamp.com/",
+ "Premiere Pro": "https://www.adobe.com/products/premiere.html",
+ "YouTube Audio Library": "https://studio.youtube.com/",
+ "Pixabay Music": "https://pixabay.com/music/",
+ "Free Music Archive": "https://freemusicarchive.org/",
+ "Uppbeat": "https://uppbeat.io/",
+ "Epidemic Sound": "https://www.epidemicsound.com/",
+ "Artlist": "https://artlist.io/",
+}
+AFF_LIVE = set()   # names whose AFF url is a real affiliate link (adds rel="sponsored")
+def L(name):
+    rel = "sponsored nofollow noopener" if name in AFF_LIVE else "noopener"
+    return f'<a href="{AFF[name]}" rel="{rel}" target="_blank">{name}</a>'
+
+GUIDES = []
+def guide(**k): GUIDES.append(k)
+
+guide(slug="best-free-video-editors", h1="Best Free Video Editors (No Watermark)",
+ title="Best Free Video Editors With No Watermark (2027) | ClipMath",
+ desc="An editor's honest comparison of the best free video editing software: DaVinci Resolve, CapCut, Shotcut, Kdenlive and Clipchamp. Which one to pick for YouTube, Reels or client work.",
+ body=lambda: f'''<p>Free editors have got good enough for paid client work. Here's how the main options compare from someone who edits for a living. Prices and features change, so check each site before you commit.</p>
+<table><tr><th>Editor</th><th>Best for</th><th>Platforms</th><th>Catch</th></tr>
+<tr><td>{L("DaVinci Resolve")}</td><td>Serious editing, colour grading, long-term skill</td><td>Windows, Mac, Linux</td><td>Needs a decent GPU; some features are in the paid Studio version</td></tr>
+<tr><td>{L("CapCut")}</td><td>Fast Reels/TikTok edits, auto captions, templates</td><td>Phone, desktop, web</td><td>Some effects and exports sit behind Pro; check the terms for commercial use</td></tr>
+<tr><td>{L("Shotcut")}</td><td>Lightweight machines, simple cuts</td><td>Windows, Mac, Linux</td><td>Interface feels dated; fewer effects</td></tr>
+<tr><td>{L("Kdenlive")}</td><td>Open-source fans, multi-track edits</td><td>Windows, Mac, Linux</td><td>Can be less stable on big projects</td></tr>
+<tr><td>{L("Clipchamp")}</td><td>Quick edits in the browser or Windows</td><td>Web, Windows</td><td>Best stock and features are in the paid plan</td></tr></table>
+<h2>Which one should you pick?</h2>
+<p><b>Starting out and want a career skill:</b> DaVinci Resolve. It's used in professional post-production, the free version has no watermark, and what you learn carries over to paid work.</p>
+<p><b>Mostly vertical social videos:</b> CapCut is the fastest route from phone footage to a captioned Reel.</p>
+<p><b>Old laptop:</b> Shotcut or Kdenlive run on modest hardware. Use proxy files for 4K footage.</p>
+<h2>Free tools that help whichever editor you use</h2>
+<p>Check your export size with the <a href="../video-file-size-calculator/">file size calculator</a>, fit upload limits with the <a href="../bitrate-calculator/">bitrate calculator</a>, and check caption timing with the <a href="../caption-speed-checker/">caption speed checker</a>.</p>''',
+ promo="video")
+
+guide(slug="premiere-pro-vs-davinci-resolve", h1="Premiere Pro vs DaVinci Resolve",
+ title="Premiere Pro vs DaVinci Resolve: Which Should Editors Use? | ClipMath",
+ desc="Premiere Pro or DaVinci Resolve? Pricing model, performance, colour, audio, collaboration and what clients expect, compared by a working editor.",
+ body=lambda: f'''<p>Both are professional editors used on real client work. The right pick depends on budget, your hardware, and who you work with.</p>
+<table><tr><th></th><th>{L("Premiere Pro")}</th><th>{L("DaVinci Resolve")}</th></tr>
+<tr><td>Price model</td><td>Monthly/annual Adobe subscription</td><td>Free version; one-time payment for Studio</td></tr>
+<tr><td>Colour grading</td><td>Good (Lumetri)</td><td>Industry standard</td></tr>
+<tr><td>Audio</td><td>Essential Sound + Audition round-trip</td><td>Fairlight built in</td></tr>
+<tr><td>Motion graphics</td><td>Tight After Effects integration</td><td>Fusion built in</td></tr>
+<tr><td>Team/agency use</td><td>Very common in agencies</td><td>Growing fast, strong in post houses</td></tr>
+<tr><td>Hardware</td><td>Runs on most machines</td><td>Leans heavily on the GPU</td></tr></table>
+<h2>Pick Premiere Pro if</h2><p>you already pay for Adobe apps, use After Effects a lot, or your clients and agencies send Premiere project files.</p>
+<h2>Pick DaVinci Resolve if</h2><p>you want zero monthly cost, care about colour, or you're freelancing and choose your own tools. The free version covers most YouTube and social work.</p>
+<h2>Either way</h2><p>Price your edits properly with the <a href="../video-editing-rate-calculator/">editing rate calculator</a> and work out your <a href="../freelance-hourly-rate-calculator/">freelance hourly rate</a>.</p>''',
+ promo="biz")
+
+guide(slug="free-music-for-youtube-videos", h1="Where to Get Free Music for YouTube Videos",
+ title="Free Music for YouTube & Reels Without Copyright Claims | ClipMath",
+ desc="Safe places to get free and royalty-free background music for YouTube, Reels and client videos, and when a paid music subscription is worth it.",
+ body=lambda: f'''<p>Using a popular song in your video usually ends in a copyright claim, a muted video or lost monetisation. These sources are built for creators. Always read each track's licence, especially for client and ad work.</p>
+<table><tr><th>Source</th><th>Cost</th><th>Good for</th><th>Watch out for</th></tr>
+<tr><td>{L("YouTube Audio Library")}</td><td>Free</td><td>YouTube uploads</td><td>Some tracks require credit; licence is aimed at YouTube use</td></tr>
+<tr><td>{L("Pixabay Music")}</td><td>Free</td><td>General background music</td><td>Popular tracks are everywhere; Content ID claims can still happen</td></tr>
+<tr><td>{L("Free Music Archive")}</td><td>Free</td><td>Indie and Creative Commons tracks</td><td>Licences vary per track; some forbid commercial use</td></tr>
+<tr><td>{L("Uppbeat")}</td><td>Free tier + paid</td><td>Creators who want curated music</td><td>Free tier has limits and credit rules</td></tr>
+<tr><td>{L("Epidemic Sound")}</td><td>Subscription</td><td>Regular creators and client work</td><td>Check which plan covers client/commercial use</td></tr>
+<tr><td>{L("Artlist")}</td><td>Subscription</td><td>Music + SFX + footage in one place</td><td>Annual plans; check commercial tier</td></tr></table>
+<h2>Free or paid?</h2><p>If you post weekly or edit for clients, a subscription is usually cheaper than the time spent hunting for safe tracks and fixing claims. For occasional personal videos, the free libraries are fine.</p>
+<p>Once the music's in, mix to the right loudness with the <a href="../loudness-targets/">LUFS targets</a> page.</p>''',
+ promo="video")
+
 TOOLMAP = {t["slug"]: t for t in TOOLS}
 
 def build():
@@ -356,10 +542,15 @@ def build():
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
         urls.append(page(f'{t["slug"]}/index.html', t["title"], t["desc"], body, schema, crumbs=t["h1"]))
 
+    for g in GUIDES:
+        gb = f'<h1>{g["h1"]}</h1><p class="lead">{g["desc"]}</p>{ad_slot("guide-top")}{g["body"]()}{promo(g["promo"])}<p><small>Links on this page go to the official sites. Some may become affiliate links, which earn us a commission at no cost to you.</small></p>{ad_slot("guide-bottom")}'
+        urls.append(page(f'{g["slug"]}/index.html', g["title"], g["desc"], gb,
+            [{"@context":"https://schema.org","@type":"Article","headline":g["h1"],"description":g["desc"],"datePublished":TODAY,"dateModified":TODAY,"author":{"@type":"Organization","name":CONFIG["name"]}}], crumbs=g["h1"]))
+    gcards = "".join(f'<a class="card" href="{g["slug"]}/"><h3>{g["h1"]}</h3><p>{g["desc"][:110]}…</p></a>' for g in GUIDES)
     cards = "".join(f'<a class="card" href="{t["slug"]}/"><h3>{t["h1"]}</h3><p>{t["desc"][:110]}…</p></a>' for t in TOOLS)
     home = f'''<h1>Free calculators for video editors and creators</h1>
 <p class="lead">File sizes, bitrates, timecode, aspect ratios, script length, pricing and more. No sign-up, nothing uploaded, works on your phone.</p>
-<div class="grid" id="tools">{cards}</div>{ad_slot("home")}{promo("video")}'''
+<div class="grid" id="tools">{cards}</div>{ad_slot("home")}<h2>Guides</h2><div class="grid">{gcards}</div>{promo("video")}'''
     urls.insert(0, page("index.html", f'{CONFIG["name"]}: {CONFIG["tagline"]}', "Free online calculators for video editors, motion designers and content creators: file size, bitrate, timecode, aspect ratio, script length, editing rates and more.", home,
         [{"@context": "https://schema.org", "@type": "WebSite", "name": CONFIG["name"], "url": CONFIG["base_url"] + "/"}]))
 
