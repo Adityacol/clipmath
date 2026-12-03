@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF in E-Rechnung umwandeln: XRechnung &amp; ZUGFeRD erstellen | Rechnungsbrücke</title>
+<meta name="description" content="Wandeln Sie Ihre PDF- oder Word-Rechnung in eine gültige E-Rechnung um: XRechnung (XML) und ZUGFeRD (PDF) nach EN 16931. Direkt im Browser, ohne Upload, ohne neue Buchhaltungssoftware. Pflicht ab 1.1.2027.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/e-rechnung/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="Rechnungsbrücke: Aus PDF wird E-Rechnung">
+<meta property="og:description" content="XRechnung und ZUGFeRD aus Ihren bestehenden Rechnungen. Im Browser, ohne Upload, ohne Softwarewechsel.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/e-rechnung/">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/e-rechnung/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231d4ed8%22/><path d=%22M22 64c10-20 46-20 56 0%22 stroke=%22%23fff%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22/><rect x=%2220%22 y=%2262%22 width=%2260%22 height=%228%22 rx=%224%22 fill=%22%23fde68a%22/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rechnungsbrücke","url":"https://adityacol.github.io/clipmath/e-rechnung/","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"3 E-Rechnungen pro Monat"},{"@type":"Offer","price":"9","priceCurrency":"EUR","description":"Pro: unbegrenzt, monatlich kündbar"}],"description":"PDF- und Word-Rechnungen in XRechnung (XML) und ZUGFeRD (PDF/A-3) nach EN 16931 umwandeln. Läuft vollständig im Browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Wer muss ab 2027 E-Rechnungen ausstellen?","acceptedAnswer":{"@type":"Answer","text":"Ab dem 1. Januar 2027 müssen Unternehmen mit mehr als 800.000 Euro Vorjahresumsatz Rechnungen an andere Unternehmen in Deutschland als E-Rechnung (z. B. XRechnung oder ZUGFeRD) senden. Ab 2028 gilt das für alle Unternehmen. Empfangen können muss jedes Unternehmen E-Rechnungen schon seit dem 1. Januar 2025. Kleinunternehmer nach § 19 UStG sind vom Ausstellen ausgenommen."}},
+{"@type":"Question","name":"Ist eine normale PDF-Rechnung noch erlaubt?","acceptedAnswer":{"@type":"Answer","text":"Eine reine PDF gilt seit 2025 als sonstige Rechnung, nicht als E-Rechnung. Unternehmen unter 800.000 Euro Umsatz dürfen sie mit Zustimmung des Empfängers bis Ende 2027 weiter verschicken, größere Unternehmen nur bis Ende 2026."}},
+{"@type":"Question","name":"Was ist der Unterschied zwischen XRechnung und ZUGFeRD?","acceptedAnswer":{"@type":"Answer","text":"Die XRechnung ist eine reine XML-Datei, die Software automatisch einlesen kann. Eine ZUGFeRD-Rechnung ist ein PDF, in dem dieselben Daten als XML eingebettet sind, sodass Menschen sie lesen und Programme sie verarbeiten können. Beide erfüllen die Norm EN 16931 und gelten als E-Rechnung."}},
+{"@type":"Question","name":"Werden meine Rechnungen hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die Rechnungsbrücke läuft vollständig in Ihrem Browser. Ihre PDF wird lokal gelesen und die E-Rechnung lokal erzeugt. Es werden keine Rechnungsdaten an einen Server übertragen."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#0f172a;--mute:#5b6478;--line:#e3e6ee;--acc:#1d4ed8;--acc-ink:#fff;--soft:#eef3ff;--ok:#15803d;--okbg:#ecfdf3;--warn:#a16207;--warnbg:#fefce8;--bad:#b91c1c;--badbg:#fef2f2;--hi:#fde68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#121a2e;--ink:#e8ecf6;--mute:#9aa4bb;--line:#253049;--acc:#7aa2ff;--acc-ink:#0b1020;--soft:#18233d;--ok:#4ade80;--okbg:#0f2a1c;--warn:#facc15;--warnbg:#2a2410;--bad:#f87171;--badbg:#2e1416}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#121a2e;--ink:#e8ecf6;--mute:#9aa4bb;--line:#253049;--acc:#7aa2ff;--acc-ink:#0b1020;--soft:#18233d;--ok:#4ade80;--okbg:#0f2a1c;--warn:#facc15;--warnbg:#2a2410;--bad:#f87171;--badbg:#2e1416}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+nav a{white-space:nowrap;margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}
+nav a.cta{color:var(--acc);font-weight:600}
+@media (max-width:640px){nav a:not(.cta){display:none}}
+.hero{padding:40px 0 10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:880px){.hero{grid-template-columns:1fr;padding-top:28px}}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+.hero h1 span{color:var(--acc)}
+.hero p.lead{color:var(--mute);font-size:19px;margin:0 0 18px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute)}
+.chips span b{color:var(--ink);font-weight:600}
+.deadline{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.deadline h2{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tl li:first-child{border-top:0}
+.tl b{font-weight:700}
+.tl li.now b{color:var(--acc)}
+.count{font-size:13px;color:var(--mute);margin-top:8px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:22px;margin:26px 0 12px;align-items:start}
+@media (max-width:980px){.app{grid-template-columns:1fr}.side{position:static!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin:0 0 4px}
+.step b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:14px;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;transition:.15s;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--soft)}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.drop small{color:var(--mute)}
+.alt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.found{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--okbg);color:var(--ok);display:none}
+.found.show{display:block}
+.found.warn{background:var(--warnbg);color:var(--warn)}
+fieldset{border:0;margin:0 0 6px;padding:0}
+legend{font-weight:700;font-size:15px;margin:14px 0 6px;padding:0;display:flex;align-items:center;gap:8px}
+legend small{font-weight:400;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px}
+.c1{grid-column:span 1}.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
+@media (max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c1{grid-column:span 1}.c2,.c3,.c4,.c6{grid-column:span 2}}
+label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%;margin-top:3px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+input.bad,select.bad{border-color:var(--bad);background:var(--badbg)}
+textarea{min-height:58px;resize:vertical}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
+.lines{width:100%;border-collapse:collapse;margin-top:6px}
+.lines th{font-size:12.5px;color:var(--mute);font-weight:600;text-align:left;padding:4px 4px}
+.lines td{padding:4px;vertical-align:top}
+.lines td.num{text-align:right;white-space:nowrap;padding-top:13px;font-variant-numeric:tabular-nums}
+.lines input,.lines select{margin:0}
+.lines .x{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;padding:6px}
+@media (max-width:720px){
+ .lines thead{display:none}
+ .lines tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid var(--line);padding:10px 0}
+ .lines td{padding:0}
+ .lines td.n{grid-column:span 4}.lines td.t{grid-column:span 2}.lines td.num{grid-column:span 3;text-align:left;padding-top:8px}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.big{padding:13px 18px;font-size:17px;width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.small{padding:6px 10px;font-size:14px}
+.side{position:sticky;top:14px}
+.tot{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tot td{padding:4px 0;font-size:15px}
+.tot td:last-child{text-align:right}
+.tot tr.g td{font-weight:800;font-size:19px;border-top:2px solid var(--ink);padding-top:8px}
+.tot tr.m td{color:var(--mute);font-size:14px}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.checks li{padding:7px 10px;border-radius:9px;margin-bottom:6px;cursor:pointer}
+.checks li.e{background:var(--badbg);color:var(--bad)}
+.checks li.w{background:var(--warnbg);color:var(--warn)}
+.checks li.ok{background:var(--okbg);color:var(--ok);cursor:default}
+.fmt{display:grid;gap:8px;margin:12px 0}
+.fmt label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:11px;cursor:pointer;color:var(--ink);font-size:14.5px;font-weight:600}
+.fmt label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fmt input{width:auto;margin-top:4px}
+.fmt label:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.quota{font-size:13.5px;color:var(--mute);margin-top:10px;text-align:center}
+.pro{display:none;background:var(--okbg);color:var(--ok);border-radius:9px;padding:8px 10px;font-size:14px;font-weight:600;margin-top:10px;text-align:center}
+.unlock{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.unlock .row{display:flex;gap:8px}
+.unlock input{margin:0}
+.msg{font-size:13px;color:var(--mute);margin-top:6px;min-height:1em}
+section.info{padding:34px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 16px;line-height:1.15}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px}
+.price .card{display:flex;flex-direction:column;gap:8px}
+.price .amt{font-size:36px;font-weight:800;letter-spacing:-.03em}
+.price .amt small{font-size:15px;color:var(--mute);font-weight:500}
+.price ul{margin:4px 0 10px;padding-left:18px;color:var(--mute);font-size:15px}
+.price .card.best{border:2px solid var(--acc)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;max-width:860px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--mute);margin-right:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1d4ed8"/><path d="M22 64c10-20 46-20 56 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="20" y="62" width="60" height="8" rx="4" fill="#fde68a"/></svg>Rechnungsbrücke</a>
+  <nav><a href="#so-gehts">So geht's</a><a href="#pflicht">E-Rechnungspflicht</a><a href="#preise">Preise</a><a href="#faq">FAQ</a><a class="cta" href="#app">Jetzt umwandeln</a></nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Aus Ihrer PDF-Rechnung wird eine <span>E-Rechnung</span>.</h1>
+      <p class="lead">XRechnung und ZUGFeRD nach EN 16931, erstellt aus der Rechnung, die Sie heute schon schreiben. Kein Softwarewechsel, kein Upload: alles passiert in Ihrem Browser.</p>
+      <div class="chips"><span><b>XRechnung 3.0</b> (XML)</span><span><b>ZUGFeRD / Factur-X</b> (PDF)</span><span>Kleinunternehmer &amp; Reverse Charge</span><span>Daten bleiben auf Ihrem Gerät</span></div>
+    </div>
+    <aside class="deadline" id="pflicht-kurz">
+      <h2>Fristen der E-Rechnungspflicht</h2>
+      <ul class="tl">
+        <li><b>seit 2025</b><span>Alle Unternehmen müssen E-Rechnungen <em>empfangen</em> können.</span></li>
+        <li class="now"><b>1.1.2027</b><span>Ab 800.000&nbsp;€ Vorjahresumsatz: Rechnungen an Firmen nur noch als E-Rechnung.</span></li>
+        <li><b>1.1.2028</b><span>Pflicht für alle Unternehmen (außer Kleinunternehmer und Kleinbeträge bis 250&nbsp;€).</span></li>
+      </ul>
+      <div class="count" id="countdown"></div>
+    </aside>
+  </div>
+
+  <div class="app" id="app">
+    <div>
+      <div class="panel">
+        <p class="step"><b>1</b>Rechnung einlesen</p>
+        <p class="hint">Ziehen Sie Ihre fertige Rechnung als PDF hierher. Wir lesen Nummer, Datum, Adressen, Positionen, USt-IdNr. und IBAN aus. Sie prüfen nur noch.</p>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="PDF-Rechnung auswählen">
+          <strong>PDF hier ablegen oder klicken</strong>
+          <small>Aus Word, Excel, Pages, Lexware &amp; Co. Die Datei verlässt Ihren Computer nicht.</small>
+        </div>
+        <input type="file" id="file" accept="application/pdf,.pdf" class="sr">
+        <div class="alt"><button class="btn small" id="blank" type="button">Ohne PDF ausfüllen</button><button class="btn small" id="sample" type="button">Beispiel laden</button></div>
+        <div class="found" id="found"></div>
+      </div>
+
+      <form class="panel" id="form" autocomplete="on" onsubmit="return false">
+        <p class="step"><b>2</b>Angaben prüfen</p>
+        <p class="hint">Pflichtfelder für die E-Rechnung sind rot markiert, sobald etwas fehlt. Ihre eigenen Firmendaten werden auf diesem Gerät gespeichert, damit Sie sie nur einmal eingeben.</p>
+
+        <fieldset>
+          <legend>Rechnung</legend>
+          <div class="grid">
+            <label class="c2">Rechnungsnummer<input name="number" required></label>
+            <label class="c2">Rechnungsdatum<input name="date" type="date" required></label>
+            <label class="c2">Leistungs- / Lieferdatum<input name="deliveryDate" type="date"></label>
+            <label class="c2">Fällig am<input name="dueDate" type="date"></label>
+            <label class="c4">Zahlungsbedingungen<input name="terms" placeholder="Zahlbar innerhalb von 14 Tagen ohne Abzug."></label>
+            <label class="c3">Leitweg-ID / Käuferreferenz<input name="buyerRef" placeholder="nur für Behörden Pflicht"></label>
+            <label class="c3">Bestellnummer des Kunden<input name="orderRef"></label>
+          </div>
+          <details class="more"><summary>Weitere Angaben (Zeitraum, Vertrag, Anzahlung, Hinweistext)</summary>
+            <div class="grid" style="margin-top:8px">
+              <label class="c2">Leistungszeitraum von<input name="periodStart" type="date"></label>
+              <label class="c2">bis<input name="periodEnd" type="date"></label>
+              <label class="c2">Bereits gezahlt (€)<input name="prepaid" inputmode="decimal" placeholder="0,00"></label>
+              <label class="c3">Vertragsnummer<input name="contractRef"></label>
+              <label class="c3">Verwendungszweck<input name="paymentRef" placeholder="Standard: Rechnungsnummer"></label>
+              <label class="c6">Hinweistext auf der Rechnung<textarea name="note" placeholder="z. B. Vielen Dank für Ihren Auftrag."></textarea></label>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ihr Unternehmen <small>(wird lokal gespeichert)</small></legend>
+          <div class="grid">
+            <label class="c6">Firmenname<input name="seller.name" autocomplete="organization"></label>
+            <label class="c3">Straße und Nr.<input name="seller.street" autocomplete="address-line1"></label>
+            <label class="c1">PLZ<input name="seller.zip" autocomplete="postal-code"></label>
+            <label class="c1">Ort<input name="seller.city" autocomplete="address-level2"></label>
+            <label class="c1">Land<input name="seller.country" value="DE" maxlength="2"></label>
+            <label class="c3">USt-IdNr.<input name="seller.vatId" placeholder="DE123456789"></label>
+            <label class="c3">Steuernummer<input name="seller.taxNo" placeholder="12/345/67890"></label>
+            <label class="c2">Ansprechpartner<input name="seller.contact" autocomplete="name"></label>
+            <label class="c2">Telefon<input name="seller.phone" type="tel" autocomplete="tel"></label>
+            <label class="c2">E-Mail<input name="seller.email" type="email" autocomplete="email"></label>
+            <label class="c4">IBAN<input name="seller.iban" placeholder="DE00 0000 0000 0000 0000 00"></label>
+            <label class="c2">BIC<input name="seller.bic"></label>
+          </div>
+          <details class="more"><summary>Handelsregister, Kontoinhaber, Lieferantennummer</summary>
+            <div class="grid" style="margin-top:8px">
+              <label class="c2">Handelsregister<input name="seller.legalId" placeholder="HRB 12345 B"></label>
+              <label class="c2">Kontoinhaber<input name="seller.accountName"></label>
+              <label class="c2">Ihre Lieferantennr. beim Kunden<input name="seller.id"></label>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kunde</legend>
+          <div class="grid">
+            <label class="c4">Name / Firma<input name="buyer.name" list="customers"></label>
+            <label class="c2">Kundennummer<input name="buyer.id"></label>
+            <label class="c3">Straße und Nr.<input name="buyer.street"></label>
+            <label class="c1">PLZ<input name="buyer.zip"></label>
+            <label class="c1">Ort<input name="buyer.city"></label>
+            <label class="c1">Land<input name="buyer.country" value="DE" maxlength="2"></label>
+            <label class="c3">E-Mail für Rechnungen<input name="buyer.email" type="email"></label>
+            <label class="c3">USt-IdNr. des Kunden<input name="buyer.vatId"></label>
+          </div>
+          <datalist id="customers"></datalist>
+        </fieldset>
+
+        <fieldset>
+          <legend>Positionen <small>Preise netto</small></legend>
+          <table class="lines" id="lines">
+            <thead><tr><th style="width:38%">Bezeichnung</th><th style="width:10%">Menge</th><th style="width:13%">Einheit</th><th style="width:13%">Einzelpreis €</th><th style="width:14%">Steuer</th><th style="text-align:right">Netto</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <button class="btn small" type="button" id="addLine" style="margin-top:8px">+ Position</button>
+        </fieldset>
+      </form>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <p class="step"><b>3</b>E-Rechnung herunterladen</p>
+        <table class="tot" id="totals"></table>
+        <div class="fmt" role="radiogroup" aria-label="Format">
+          <label><input type="radio" name="fmt" value="zugferd" checked><span>ZUGFeRD-PDF<small>PDF mit eingebetteten XML-Daten. Für Firmenkunden die bequemste Wahl.</small></span></label>
+          <label><input type="radio" name="fmt" value="xrechnung"><span>XRechnung (XML)<small>Reine XML-Datei. Pflicht für Behörden, von jeder E-Rechnungssoftware lesbar.</small></span></label>
+          <label><input type="radio" name="fmt" value="both"><span>Beides<small>ZUGFeRD-PDF und XRechnung-XML.</small></span></label>
+        </div>
+        <div id="layoutOpt" style="display:none;margin:-2px 0 12px">
+          <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="keepLayout" style="width:auto;margin:0" checked> Mein Original-PDF als Ansicht behalten</label>
+        </div>
+        <ul class="checks" id="checks"></ul>
+        <button class="btn primary big" id="download" type="button">E-Rechnung erstellen</button>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" id="preview" type="button" style="flex:1">PDF-Vorschau</button><button class="btn small" id="reset" type="button" style="flex:1">Neue Rechnung</button></div>
+        <div class="quota" id="quota"></div>
+        <div class="pro" id="proBadge">Pro aktiv: unbegrenzt viele E-Rechnungen</div>
+        <div class="unlock" id="unlock">
+          <a class="btn primary" style="width:100%" id="buyBtn" href="#preise">Pro holen: unbegrenzt für 9&nbsp;€/Monat</a>
+          <details style="margin-top:10px"><summary style="cursor:pointer;font-size:14px;color:var(--mute)">Lizenzschlüssel eingeben</summary>
+            <div class="row" style="margin-top:8px"><input id="key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" aria-label="Lizenzschlüssel"><button class="btn" id="keyBtn" type="button">OK</button></div>
+          </details>
+          <div class="msg" id="keyMsg"></div>
+        </div>
+      </div>
+      <p class="hint" style="font-size:13px">Die Prüfung deckt die Regeln der EN 16931 und der XRechnung 3.0 ab, die sich ohne Server prüfen lassen. Sie ersetzt keine Steuerberatung.</p>
+    </aside>
+  </div>
+</div>
+
+<section class="info" id="so-gehts"><div class="wrap">
+  <h2>So einfach geht's</h2>
+  <div class="cards">
+    <div class="card"><h3>1. Rechnung wie gewohnt schreiben</h3><p>In Word, Excel, Pages oder Ihrem Rechnungsprogramm. Dann als PDF speichern.</p></div>
+    <div class="card"><h3>2. PDF hier hineinziehen</h3><p>Die Rechnungsbrücke liest die Angaben aus und zeigt, was für eine gültige E-Rechnung noch fehlt.</p></div>
+    <div class="card"><h3>3. E-Rechnung versenden</h3><p>Laden Sie ZUGFeRD-PDF oder XRechnung herunter und schicken Sie sie per E-Mail an Ihren Kunden. Fertig.</p></div>
+    <div class="card"><h3>Ihre Daten bleiben bei Ihnen</h3><p>Kein Konto, kein Upload, kein Cloud-Speicher. Die Umwandlung läuft komplett in Ihrem Browser. Das ist datenschutzfreundlich und schnell.</p></div>
+  </div>
+</div></section>
+
+<section class="info" id="pflicht"><div class="wrap">
+  <h2>Die E-Rechnungspflicht in 60 Sekunden</h2>
+  <div class="cards">
+    <div class="card"><h3>Was zählt als E-Rechnung?</h3><p>Eine Rechnung in einem strukturierten Format nach EN 16931, z. B. XRechnung oder ZUGFeRD ab Version 2.0.1 (nicht die Profile MINIMUM und BASIC WL). Ein normales PDF, ein Scan oder eine Word-Datei zählt nicht.</p></div>
+    <div class="card"><h3>Wer muss wann?</h3><p>Empfangen: alle Unternehmen seit 1.1.2025. Versenden: ab 1.1.2027 bei mehr als 800.000&nbsp;€ Vorjahresumsatz, ab 1.1.2028 alle. Gilt für Rechnungen zwischen Unternehmen in Deutschland (B2B).</p></div>
+    <div class="card"><h3>Wer ist ausgenommen?</h3><p>Kleinunternehmer nach § 19 UStG, Kleinbetragsrechnungen bis 250&nbsp;€, Fahrausweise und Rechnungen an Privatpersonen. Freiwillig dürfen Sie trotzdem E-Rechnungen senden.</p></div>
+    <div class="card"><h3>Was passiert ohne E-Rechnung?</h3><p>Nach Ablauf der Übergangsfrist gilt eine PDF-Rechnung nicht mehr als ordnungsgemäß. Ihr Kunde riskiert dann den Vorsteuerabzug und wird eine korrekte Rechnung verlangen.</p></div>
+  </div>
+</div></section>
+
+<section class="info" id="preise"><div class="wrap">
+  <h2>Preise</h2>
+  <div class="price">
+    <div class="card"><div><b>Kostenlos</b></div><div class="amt">0&nbsp;€</div><ul><li>3 E-Rechnungen pro Monat</li><li>XRechnung und ZUGFeRD</li><li>PDF-Import und Prüfung</li><li>Ohne Anmeldung</li></ul><a class="btn" href="#app">Jetzt ausprobieren</a></div>
+    <div class="card best"><div><b>Pro</b> · monatlich</div><div class="amt">9&nbsp;€ <small>/ Monat</small></div><ul><li>Unbegrenzt viele E-Rechnungen</li><li>Alle Formate und Steuerfälle</li><li>Jederzeit kündbar</li><li>Rechnung mit ausgewiesener USt</li></ul><a class="btn primary" id="buyMonthly" href="#" target="_blank" rel="noopener">Pro monatlich holen</a></div>
+    <div class="card"><div><b>Pro</b> · jährlich</div><div class="amt">69&nbsp;€ <small>/ Jahr</small></div><ul><li>Alles aus Pro</li><li>Sie sparen 39&nbsp;€ (über 35&nbsp;%)</li><li>Ideal bis zur eigenen Software-Umstellung</li></ul><a class="btn" id="buyYearly" href="#" target="_blank" rel="noopener">Pro jährlich holen</a></div>
+  </div>
+  <p class="hint" style="margin-top:14px">Die Zahlung läuft über Gumroad (Kreditkarte, PayPal). Nach dem Kauf erhalten Sie sofort einen Lizenzschlüssel per E-Mail, den Sie oben eingeben.</p>
+</div></section>
+
+<section class="info faq" id="faq"><div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Ist eine normale PDF-Rechnung 2027 noch erlaubt?</summary><p>Für Unternehmen mit mehr als 800.000&nbsp;€ Vorjahresumsatz endet die Übergangsfrist am 31.12.2026. Ab 2027 müssen sie Rechnungen an andere Unternehmen als E-Rechnung senden. Kleinere Unternehmen dürfen PDF-Rechnungen mit Zustimmung des Empfängers noch bis Ende 2027 verschicken.</p></details>
+  <details><summary>XRechnung oder ZUGFeRD, was soll ich wählen?</summary><p>Für Firmenkunden ist ZUGFeRD meist am bequemsten: Ihr Kunde sieht ein normales PDF, seine Software liest die eingebetteten Daten. Für Behörden (B2G) wird fast immer die XRechnung mit Leitweg-ID verlangt. Im Zweifel laden Sie beides herunter.</p></details>
+  <details><summary>Werden meine Rechnungsdaten irgendwo hochgeladen?</summary><p>Nein. Die PDF wird mit einer Bibliothek direkt im Browser gelesen, die E-Rechnung entsteht ebenfalls lokal. Nur Ihre Firmendaten und Kundennamen werden im Speicher Ihres Browsers abgelegt, damit Sie sie nicht jedes Mal neu eingeben müssen. Bei Pro wird lediglich der Lizenzschlüssel bei Gumroad geprüft.</p></details>
+  <details><summary>Muss ich als Kleinunternehmer E-Rechnungen schreiben?</summary><p>Nein, Kleinunternehmer nach § 19 UStG sind vom Ausstellen dauerhaft befreit. Empfangen müssen Sie E-Rechnungen trotzdem können. Wenn Ihre Kunden E-Rechnungen wünschen, wählen Sie bei den Positionen „Kleinunternehmer (§ 19 UStG)“.</p></details>
+  <details><summary>Was passiert, wenn das PDF nicht richtig erkannt wird?</summary><p>Jedes Feld lässt sich bearbeiten. Wenn die Positionen nicht sauber erkannt werden, legen wir eine Sammelposition mit dem Nettobetrag an, die Sie anpassen oder aufteilen können. Gescannte Rechnungen (Bilder ohne Text) lassen sich nicht auslesen. Dann einfach „Ohne PDF ausfüllen“ wählen.</p></details>
+  <details><summary>Ist die erzeugte E-Rechnung gültig?</summary><p>Die XML-Daten folgen der Norm EN 16931 (Syntax UN/CEFACT CII) und den Vorgaben der XRechnung 3.0. Vor dem Download prüfen wir die Pflichtangaben und Rechenregeln. Wenn Sie ganz sicher gehen möchten, können Sie die Datei zusätzlich im kostenlosen Validator des Landes Baden-Württemberg oder der KoSIT prüfen.</p></details>
+  <details><summary>Kann ich auch Gutschriften oder Abschlagsrechnungen erstellen?</summary><p>Abschlagszahlungen tragen Sie unter „Weitere Angaben → Bereits gezahlt“ ein. Rechnungskorrekturen und Gutschriften folgen in Kürze.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="./">Rechnungsbrücke</a><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></p>
+  <p>Rechnungsbrücke ist ein Werkzeug zur Erstellung von E-Rechnungen und ersetzt keine Steuer- oder Rechtsberatung.</p>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fontkit.umd.min.js"></script>
+<script src="core.js"></script>
+<script src="pdfout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
