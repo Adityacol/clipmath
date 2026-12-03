@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beach Road Beauty · concept preview</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ea;--fg:#24302f;--muted:#6f7b77;--card:#fffdf9;--accent:#2f8f88;--afg:#ffffff;--head:'Fraunces', serif;--body:'Inter', sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.concept{background:var(--fg);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:var(--head);font-size:22px;font-weight:600;text-decoration:none;}
+.links{display:flex;gap:24px;font-size:14px}
+.links a{text-decoration:none;color:var(--muted)} .links a:hover{color:var(--fg)}
+.btn{display:inline-block;background:var(--accent);color:var(--afg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 25%,transparent)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.02;margin-bottom:20px;}
+.hero p.sub{color:var(--muted);font-size:18px;max-width:30em;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.proof{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.proof b{color:var(--fg)} .stars{color:var(--accent);letter-spacing:2px}
+.hero-img{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--card)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+section{padding:80px 0;border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+h2{font-family:var(--head);font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:12px;}
+.lead{color:var(--muted);margin-bottom:40px;max-width:36em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{margin-bottom:14px;font-size:17px}
+.about img{border-radius:24px;aspect-ratio:1;object-fit:cover;width:100%}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.svc-group{background:var(--card);border-radius:20px;padding:26px}
+.svc-group h3{font-family:var(--head);font-size:22px;font-weight:600;margin-bottom:14px;}
+.svc-group li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--fg) 14%,transparent)}
+.svc-group li:last-child{border:0}
+.svc-group .n{font-weight:500} .svc-group .p{font-weight:600;text-align:right;grid-row:1/3;grid-column:2;align-self:center}
+.svc-group .t{color:var(--muted);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--card)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.rev blockquote{font-size:16px} .rev figcaption{color:var(--muted);font-size:14px;margin-top:auto}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--card);border-radius:20px;padding:28px}
+.box h3{font-family:var(--head);font-size:22px;margin-bottom:14px;font-weight:600;}
+table{width:100%;border-collapse:collapse} td{padding:8px 0;border-bottom:1px dashed color-mix(in srgb,var(--fg) 14%,transparent)} td:last-child{text-align:right}
+.box p{margin-bottom:10px}
+.final{text-align:center}
+.final .cta{justify-content:center;margin-top:24px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.mbar{display:none}
+@media (max-width:820px){
+ .links{display:none}
+ .hero,.about,.visit{grid-template-columns:1fr}
+ .hero{padding-top:24px;padding-bottom:48px;gap:28px}
+ .hero-img{aspect-ratio:4/3.4;order:-1}
+ .revs{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ section{padding:56px 0}
+ .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent);z-index:20}
+ .mbar a{flex:1;text-align:center}
+ footer{padding-bottom:100px}
+}
+</style></head>
+<body>
+<div class="concept">Concept preview made for Beach Road Beauty. Not an official site and not affiliated with the business.</div>
+<nav><div class="wrap"><a class="logo" href="#top">Beach Road Beauty</a>
+<div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></div>
+<a class="btn" href="https://www.fresha.com/a/beach-road-beauty-christies-beach-24-beach-road-bcia98ie" target="_blank" rel="noopener">Book now</a></div></nav>
+<main id="top">
+<div class="wrap hero">
+ <div><div class="eyebrow">Lashes, brows &amp; tans · Christies Beach, Adelaide</div><h1>Lashes, brows<br>& a little glow.</h1><p class="sub">Tracey and Brittany have been doing lash extensions, brows and spray tans for the southern suburbs for over 5 years. Now with facials too.</p>
+ <div class="cta"><a class="btn" href="https://www.fresha.com/a/beach-road-beauty-christies-beach-24-beach-road-bcia98ie" target="_blank" rel="noopener">Book an appointment</a><a class="btn ghost" href="#services">See prices</a></div>
+ <div class="proof"><span class="stars">★★★★★</span><span><b>5.0</b> from 1,153 verified reviews</span></div></div>
+ <div class="hero-img"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153702/44af5b35-4808-4b3f-b58b-abaca55fc0e5.jpg?class=venue-gallery-large" alt="Beach Road Beauty"></div>
+</div>
+<section id="about"><div class="wrap about">
+ <div><h2>About</h2><p>Beach Road Beauty is part of Miranda&#x27;s Collab, a retail and beauty hub at Shop 7/24 Beach Road, Christies Beach.</p><p>Technicians Tracey and Brittany have been providing high-quality lash extensions, spray tans and brow services to the southern suburbs for over 5 years, and keep adding new treatments, most recently facials.</p><p>Over a thousand five-star reviews come from the time and care we put into every client. Long-term regulars and new faces are always welcome.</p></div><img src="https://images.fresha.com/locations/location-profile-images/105594/2153703/f5c78a55-42ea-41f8-85d9-9b043a3d02fe.jpg?class=venue-gallery-large" alt="Beach Road Beauty" loading="lazy">
+</div></section>
+<section id="services"><div class="wrap"><h2>Services & prices</h2><p class="lead">Prices as listed for online booking. Book online in under a minute.</p><div class="svc"><div class="svc-group"><h3>Lashes</h3><ul><li><span class="n">Lash refills</span><span class="t">1 hr – 1 hr 45</span><span class="p">from A$65</span></li><li><span class="n">Korean lash lift</span><span class="t">1 hr 15 min</span><span class="p">A$120</span></li><li><span class="n">Lash &amp; Brow Makeover 2.0</span><span class="t">1 hr 15 min</span><span class="p">A$153</span></li><li><span class="n">Ultimate Lash and Brow Makeover</span><span class="t">1 hr 15 min</span><span class="p">A$189</span></li></ul></div><div class="svc-group"><h3>Brows</h3><ul><li><span class="n">Brow wax</span><span class="t">15 min</span><span class="p">A$23</span></li><li><span class="n">Precision brow (shape, tint &amp; wax)</span><span class="t">30 min</span><span class="p">A$50</span></li><li><span class="n">Brow lamination</span><span class="t">1 hr</span><span class="p">A$50</span></li><li><span class="n">Ultimate brow</span><span class="t">1 hr</span><span class="p">A$90</span></li></ul></div><div class="svc-group"><h3>Spray tans</h3><ul><li><span class="n">Half body spray tan</span><span class="t">15 min</span><span class="p">A$25</span></li><li><span class="n">Spray tan</span><span class="t">5 min</span><span class="p">A$35</span></li><li><span class="n">Double coat tan</span><span class="t">10 min</span><span class="p">A$50</span></li><li><span class="n">Tan with a friend (2 for $60)</span><span class="t">30 min</span><span class="p">A$60</span></li></ul></div><div class="svc-group"><h3>Facials</h3><ul><li><span class="n">Quartz roller &amp; gua sha face massage</span><span class="t">30 min</span><span class="p">A$40</span></li><li><span class="n">Hydro-Gelée facial</span><span class="t">45 min</span><span class="p">A$75</span></li><li><span class="n">Chemical peel</span><span class="t">45 min</span><span class="p">A$190</span></li><li><span class="n">The Ultimate Facial</span><span class="t">1 hr 45 min</span><span class="p">A$270</span></li></ul></div></div></div></section>
+<section id="work"><div class="wrap"><h2>Recent work</h2><p class="lead">More on Instagram at <a href="https://www.facebook.com/beachroadbeauty/" target="_blank" rel="noopener">Beach Road Beauty on Facebook</a>.</p><div class="gallery"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153703/f5c78a55-42ea-41f8-85d9-9b043a3d02fe.jpg?class=venue-gallery-large" alt="Beach Road Beauty work" loading="lazy"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153704/3fe4c92e-6623-4781-9da6-efd24aa648c3.jpg?class=venue-gallery-large" alt="Beach Road Beauty work" loading="lazy"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153705/c4f0c1c4-266d-4962-9c63-3158bdfbd1b9.jpg?class=venue-gallery-large" alt="Beach Road Beauty work" loading="lazy"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153706/2e2bac0f-9d10-4e04-890b-44a7929ed55b.jpg?class=venue-gallery-large" alt="Beach Road Beauty work" loading="lazy"><img src="https://images.fresha.com/locations/location-profile-images/105594/2153707/2be47323-4167-47f5-bc40-ea80adc4ab1b.jpg?class=venue-gallery-large" alt="Beach Road Beauty work" loading="lazy"></div></div></section>
+<section id="reviews"><div class="wrap"><h2>What clients say</h2><p class="lead"><span class="stars">★★★★★</span> 5.0 average from 1,153 reviews.</p><div class="revs"><figure class="rev"><div class="stars">★★★★★</div><blockquote>“Talk about being looked after and pampered. I came in very tired to have my lashes done, so Tracey put on some sleeping music and worked like a treat. Always going the extra mile.”</blockquote><figcaption>Annette T</figcaption></figure><figure class="rev"><div class="stars">★★★★★</div><blockquote>“Lovely lady, lovely service. Went in feeling anxious but so happy with my new brows!”</blockquote><figcaption>Hannah M</figcaption></figure><figure class="rev"><div class="stars">★★★★★</div><blockquote>“Absolutely love my tan, extremely helpful and made me feel comfortable getting a full tan.”</blockquote><figcaption>Kim W</figcaption></figure></div></div></section>
+<section id="visit"><div class="wrap"><h2>Visit</h2><p class="lead">Shop 7/24 Beach Road, Christies Beach SA 5165</p>
+ <div class="visit"><div class="box"><h3>Opening hours</h3><table><tr><td>Mon</td><td>Closed</td></tr><tr><td>Tue</td><td>09:00 – 19:00</td></tr><tr><td>Wed</td><td>09:00 – 19:00</td></tr><tr><td>Thu</td><td>09:00 – 19:00</td></tr><tr><td>Fri</td><td>09:00 – 19:00</td></tr><tr><td>Sat</td><td>10:00 – 16:00</td></tr><tr><td>Sun</td><td>Closed</td></tr></table></div>
+ <div class="box"><h3>Find us</h3><p>Shop 7/24 Beach Road, Christies Beach SA 5165</p><p><a href="tel:+61434232981">+61 434 232 981</a></p><p><a href="https://www.facebook.com/beachroadbeauty/" target="_blank" rel="noopener">Beach Road Beauty on Facebook</a></p>
+ <div class="cta" style="margin-top:18px"><a class="btn" href="https://maps.google.com/?daddr=24%20Beach%20Road%2C%20Shop%207%2C%20Christies%20Beach%2C%205165%2C%20South%20Australia" target="_blank" rel="noopener">Get directions</a><a class="btn ghost" href="tel:+61434232981">Call</a></div></div></div>
+</div></section>
+<section class="final"><div class="wrap"><h2>Ready when you are.</h2><p class="lead" style="margin:0 auto">Pick a time that suits you and book online.</p>
+<div class="cta"><a class="btn" href="https://www.fresha.com/a/beach-road-beauty-christies-beach-24-beach-road-bcia98ie" target="_blank" rel="noopener">Book now</a></div></div></section>
+</main>
+<footer><div class="wrap">© Beach Road Beauty · Concept preview only. Photos, prices and reviews are from the business's public booking page.</div></footer>
+<div class="mbar"><a class="btn" href="https://www.fresha.com/a/beach-road-beauty-christies-beach-24-beach-road-bcia98ie" target="_blank" rel="noopener">Book now</a><a class="btn ghost" href="tel:+61434232981">Call</a></div>
+</body></html>
