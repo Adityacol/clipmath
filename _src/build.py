@@ -10,6 +10,7 @@ CONFIG = {
     "ga_id": os.environ.get("GA_ID", ""),                     # optional Google Analytics 4 id
     "store_url": "https://launchmotion.gumroad.com",
     "contact_email": os.environ.get("CONTACT_EMAIL", ""),
+    "amazon_tag": os.environ.get("AMAZON_TAG", ""),           # Amazon Associates tracking id, e.g. clipmath-20 (empty = plain links)
 }
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
@@ -517,6 +518,63 @@ guide(slug="free-music-for-youtube-videos", h1="Where to Get Free Music for YouT
 <p>Once the music's in, mix to the right loudness with the <a href="../loudness-targets/">LUFS targets</a> page.</p>''',
  promo="video")
 
+# Amazon links: search links (no invented product claims). Tag added only once AMAZON_TAG is set.
+from urllib.parse import quote_plus
+def AMZ(q, text=None):
+    tag = CONFIG["amazon_tag"]
+    url = "https://www.amazon.com/s?k=" + quote_plus(q) + (f"&tag={tag}" if tag else "")
+    rel = "sponsored nofollow noopener" if tag else "nofollow noopener"
+    return f'<a href="{url}" rel="{rel}" target="_blank">{html.escape(text or q)}</a>'
+
+def GIFT(name, price, why, q):
+    return f'<div class="card"><h3>{name}</h3><p><b>{price}</b> · {why}</p><p style="margin-top:8px">{AMZ(q, "See options on Amazon →")}</p></div>'
+
+guide(slug="gifts-for-video-editors", h1="Gifts for Video Editors and YouTubers (2026)",
+ title="20+ Gifts for Video Editors & YouTubers They'll Actually Use (2026) | ClipMath",
+ desc="Gift ideas for video editors, YouTubers and content creators picked by a working editor: from $10 stocking stuffers to the upgrades they keep putting off. Grouped by budget.",
+ body=lambda: f'''<p class="tool" style="font-size:14px"><b>Disclosure:</b> some links on this page are affiliate links. If you buy through them we may earn a small commission at no extra cost to you.{" As an Amazon Associate ClipMath earns from qualifying purchases." if CONFIG["amazon_tag"] else ""}</p>
+<p>Buying for someone who edits videos or runs a channel is hard because the gear they talk about costs a fortune. The good news: most editors are short on the boring stuff (storage, cables, light, comfort), and that's where a gift really gets used. These are grouped by budget. Links open a search so you can pick the brand and price that suits you; check reviews and that it works with their computer and camera.</p>
+<p><b>Shipping:</b> order by mid-December for Christmas delivery, and check the delivery date on the product page before you buy.</p>
+
+<h2>Under $25: stocking stuffers</h2><div class="grid">
+{GIFT("Fast microSD / SD card","$10-25","Every creator runs out of card space. Get V30 or faster for 4K.", "V30 SD card 128GB")}
+{GIFT("USB-C SD card reader","$10-20","Offloading footage is half the job. A fast reader saves real time.", "USB-C SD card reader UHS-II")}
+{GIFT("Clip-on lavalier mic","$15-25","Better audio does more for a video than a better camera.", "lavalier microphone for phone and camera")}
+{GIFT("Phone tripod with remote","$15-25","For behind-the-scenes clips, Reels and talking-head shots.", "phone tripod with bluetooth remote")}
+{GIFT("Cable organiser kit","$10-20","Editing desks are cable spaghetti. Clips, ties and sleeves fix it.", "desk cable management kit")}
+{GIFT("Lens and screen cleaning kit","$8-15","Smudges show up in every shot and on every monitor.", "camera lens cleaning kit")}
+{GIFT("Blue light / screen glasses","$15-25","For the 2 AM export sessions.", "blue light glasses")}
+</div>
+
+<h2>$25 to $75: the useful upgrades</h2><div class="grid">
+{GIFT("Editing keyboard shortcut cover","$20-35","Printed shortcuts for Premiere, Resolve or Final Cut. Pick the one they use.", "keyboard cover premiere pro shortcuts")}
+{GIFT("LED key light or ring light","$30-70","Even lighting makes cheap cameras look expensive.", "LED video light for youtube desk")}
+{GIFT("Wireless mic set","$40-75","Two clip-on transmitters and a receiver for phone or camera. Huge upgrade for vlogs and interviews.", "wireless lavalier microphone dual")}
+{GIFT("Portable SSD (1TB)","$60-90","Project files and footage that open fast and travel. The gift editors never buy themselves.", "portable SSD 1TB USB-C")}
+{GIFT("Large desk mat","$20-35","Simple, used every day, makes the setup look tidy on camera.", "large desk mat")}
+{GIFT("Monitor light bar","$30-60","Lights the desk without glare on the screen. Great for night edits.", "monitor light bar")}
+{GIFT("Studio headphones","$50-100","Closed-back headphones for mixing dialogue and music accurately.", "closed back studio headphones")}
+</div>
+
+<h2>$75 to $200: things they'll be thrilled about</h2><div class="grid">
+{GIFT("Editing controller / macro pad","$80-200","Physical buttons and dials for cutting and scrubbing. Speeds up long edits.", "video editing controller macro pad")}
+{GIFT("USB microphone","$80-150","For voiceovers and podcasts. Plug in and record.", "USB microphone for podcast voiceover")}
+{GIFT("Ergonomic mouse","$70-110","Hours of timeline dragging is rough on wrists.", "ergonomic mouse")}
+{GIFT("Gimbal stabiliser","$80-150","Smooth walking shots from a phone or small camera.", "phone gimbal stabilizer")}
+{GIFT("2TB external SSD or RAID drive","$120-200","Backups for client footage. Every editor has lost a drive once.", "external SSD 2TB")}
+{GIFT("Softbox lighting kit","$70-150","Proper soft light for interviews and product shots.", "softbox lighting kit")}
+</div>
+
+<h2>Gifts that aren't gear</h2>
+<p><b>A music or stock footage subscription.</b> Editors spend hours hunting for safe tracks. A year of {L("Epidemic Sound")}, {L("Artlist")} or {L("Uppbeat")} saves that time and avoids copyright claims. See <a href="../free-music-for-youtube-videos/">free vs paid music</a>.</p>
+<p><b>Templates and presets.</b> Motion templates, LUT packs and transitions are cheap and used straight away. <a href="{CONFIG["store_url"]}" rel="noopener" target="_blank">ClipMath's own template store</a> starts at $9.99.</p>
+<p><b>Software licence.</b> If they use DaVinci Resolve's free version, the paid Studio upgrade is a one-off purchase they'll appreciate. Compare in <a href="../premiere-pro-vs-davinci-resolve/">Premiere Pro vs DaVinci Resolve</a>.</p>
+
+<h2>How to pick without asking them</h2>
+<p>Look at their desk or their videos. Bad audio? A mic. Dark or noisy footage? A light. Always deleting files? Storage. Camera or phone? Check the connection (USB-C, Lightning, 3.5mm) before buying anything that plugs in. When in doubt, storage and lighting are the safest bets.</p>
+<p>Gift for yourself? Work out whether a new drive will hold your next shoot with the <a href="../memory-card-recording-time/">recording time calculator</a> and size your exports with the <a href="../video-file-size-calculator/">file size calculator</a>.</p>''',
+ promo="video")
+
 TOOLMAP = {t["slug"]: t for t in TOOLS}
 
 def build():
@@ -550,7 +608,7 @@ def build():
     cards = "".join(f'<a class="card" href="{t["slug"]}/"><h3>{t["h1"]}</h3><p>{t["desc"][:110]}…</p></a>' for t in TOOLS)
     home = f'''<h1>Free calculators for video editors and creators</h1>
 <p class="lead">File sizes, bitrates, timecode, aspect ratios, script length, pricing and more. No sign-up, nothing uploaded, works on your phone.</p>
-<a class="card" href="wedding-invitation-video-maker/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: Invite Reel, wedding invite and New Year greeting videos</h3><p>Make a wedding video invitation, save the date or a New Year 2027 greeting for your business. Hindi or English, your photo and song, ready for WhatsApp.</p></a><a class="card" href="address-labels/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: LabelSheet, address labels from a spreadsheet</h3><p>Paste your holiday card list from Excel, Google Sheets or Numbers and download print-ready Avery 5160 or A4 label sheets. No mail merge.</p></a><a class="card" href="year-reel/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: Year Reel, a free year in review video maker</h3><p>Type your 2026 numbers, pick a style and download a recap video for Reels, TikTok, Shorts and LinkedIn. Runs in your browser.</p></a><div class="grid" id="tools">{cards}</div>{ad_slot("home")}<h2>Guides</h2><div class="grid">{gcards}</div>{promo("video")}'''
+<a class="card" href="gifts-for-video-editors/" style="display:block;margin:18px 0;border:2px solid var(--acc)"><h3>Holiday gift guide: gifts for video editors and YouTubers</h3><p>20+ gift ideas from $10 stocking stuffers to the upgrades they keep putting off, picked by a working editor.</p></a><a class="card" href="wedding-invitation-video-maker/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: Invite Reel, wedding invite and New Year greeting videos</h3><p>Make a wedding video invitation, save the date or a New Year 2027 greeting for your business. Hindi or English, your photo and song, ready for WhatsApp.</p></a><a class="card" href="address-labels/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: LabelSheet, address labels from a spreadsheet</h3><p>Paste your holiday card list from Excel, Google Sheets or Numbers and download print-ready Avery 5160 or A4 label sheets. No mail merge.</p></a><a class="card" href="year-reel/" style="display:block;margin:18px 0;border:2px solid var(--ink)"><h3>New: Year Reel, a free year in review video maker</h3><p>Type your 2026 numbers, pick a style and download a recap video for Reels, TikTok, Shorts and LinkedIn. Runs in your browser.</p></a><div class="grid" id="tools">{cards}</div>{ad_slot("home")}<h2>Guides</h2><div class="grid">{gcards}</div>{promo("video")}'''
     urls.insert(0, page("index.html", f'{CONFIG["name"]}: {CONFIG["tagline"]}', "Free online calculators for video editors, motion designers and content creators: file size, bitrate, timecode, aspect ratio, script length, editing rates and more.", home,
         [{"@context": "https://schema.org", "@type": "WebSite", "name": CONFIG["name"], "url": CONFIG["base_url"] + "/"}]))
 
