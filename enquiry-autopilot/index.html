@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiry Autopilot</title>
+<meta name="description" content="Every wedding enquiry gets a warm, personal reply in under 5 minutes, with your real availability, and a gentle follow-up if the couple goes quiet. Set up in your own Google account in 48 hours.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--card:#fff;--ink:#1b1a18;--mute:#6b665e;--line:#e6e0d6;--acc:#7a3b2e;--soft:#f1e6dc;--ok:#1d7a48;--no:#a33a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--card:#1c1a18;--ink:#f1ede6;--mute:#a59f95;--line:#2e2b27;--acc:#e0a58f;--soft:#2a2320;--ok:#5ccf8d;--no:#f08a77}}
+:root[data-theme="dark"]{--bg:#121110;--card:#1c1a18;--ink:#f1ede6;--mute:#a59f95;--line:#2e2b27;--acc:#e0a58f;--soft:#2a2320;--ok:#5ccf8d;--no:#f08a77}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(38px,6vw,60px);margin:56px 0 14px}
+h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px}
+.lead{font-size:19px;color:var(--mute);max-width:640px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{margin-top:16px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--acc);color:var(--card);font:600 16px "Inter Tight",sans-serif;cursor:pointer}
+.mail{font-size:15px;white-space:pre-wrap}
+.meta{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.free{color:var(--ok)}.booked{color:var(--no)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{padding:10px 0 10px 18px;border-left:2px solid var(--line);position:relative}
+.tl li:before{content:"";position:absolute;left:-6px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tl b{display:block}
+.price{font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:600;line-height:1}
+ul.ck{padding-left:20px}ul.ck li{margin:4px 0}
+.small{font-size:13px;color:var(--mute)}
+footer{padding:30px 0 60px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The couple who hears back first usually books.</h1>
+<p class="lead">Engagement season starts on Christmas Day. Couples send the same enquiry to five or six photographers and book whoever makes them feel looked after first. Enquiry Autopilot answers every one in under 5 minutes, checks your real calendar, and follows up kindly if they go quiet. Even when you're mid-ceremony or asleep.</p>
+
+<section>
+<h2>Try it: send yourself a fake enquiry</h2>
+<p class="small">This demo uses a pretend calendar where most Saturdays in June 2027 are already booked. Pick any date to see both replies.</p>
+<div class="grid">
+<div class="card">
+<label for="n">Your names</label><input id="n" value="Emma & Josh">
+<label for="d">Wedding date</label><input id="d" type="date" value="2027-06-19">
+<label for="v">Venue</label><input id="v" value="Hengrave Hall">
+<button id="go">Send enquiry</button>
+<p class="small" style="margin-top:12px">In real life this comes from the contact form already on your website. Nothing to change there.</p>
+</div>
+<div class="card" aria-live="polite">
+<div class="meta" id="meta">Reply lands here</div>
+<div class="mail" id="mail">Hit "Send enquiry" and watch the reply your couple would get.</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>What happens to every enquiry</h2>
+<ul class="tl">
+<li><b>Minute 0</b>Couple fills in your website form, same as now.</li>
+<li><b>Under 5 minutes</b>Their date is checked against your Google Calendar. Free date: a warm reply in your words with your pricing guide and a link to book a call. Booked: a kind note offering to recommend someone, so nobody is left hanging.</li>
+<li><b>Day 3</b>No reply yet? A friendly "did this get lost in the planning chaos?" nudge.</li>
+<li><b>Day 7</b>One last gentle note. It stops the moment they reply.</li>
+<li><b>Always</b>Every enquiry logged in a Google Sheet: names, date, venue, free or booked, replied or not.</li>
+</ul>
+</section>
+
+<section class="grid">
+<div>
+<h2>Done for you in 48 hours</h2>
+<ul class="ck">
+<li>Works with the form you already have (Squarespace, Showit, Wix, WordPress, Pixieset, anything that emails you)</li>
+<li>Runs inside your own Google account. No new app, no monthly subscription</li>
+<li>Emails written in your voice, from your own address</li>
+<li>First week in "drafts" mode so you see every reply before it goes</li>
+<li>30 days of tweaks after it's live</li>
+</ul>
+</div>
+<div class="card">
+<p class="small" style="margin:0">One-off setup</p>
+<p class="price">$350</p>
+<p class="small">Half to start, half once it's live and you've seen it work. Want it in before the Christmas rush? Just reply to my message.</p>
+</div>
+</section>
+
+<footer>Enquiry Autopilot · set up by Aditya</footer>
+</div>
+<script>
+const booked=new Set();
+for(let d=new Date(2027,3,1);d<new Date(2027,9,31);d.setDate(d.getDate()+1)){if(d.getDay()===6&&d.getDate()%3!==0)booked.add(d.toISOString().slice(0,10))}
+function fmt(s){const d=new Date(s+"T12:00:00");return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+document.getElementById("go").onclick=()=>{
+ const n=document.getElementById("n").value.trim()||"there",d=document.getElementById("d").value,v=document.getElementById("v").value.trim();
+ const first=n.split(/[\s&,]+/)[0];const meta=document.getElementById("meta"),mail=document.getElementById("mail");
+ meta.textContent="Sending...";mail.textContent="";
+ setTimeout(()=>{
+  const now=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  if(!d){meta.innerHTML='From: Sam at Willow & Light · '+now+' <span class="tag">no date yet</span>';mail.textContent=`Hi ${first},\n\nThank you so much for getting in touch, and congratulations! Have you set a date yet? Send it over and I'll check my calendar straight away.\n\nIn the meantime, here's my pricing guide: [your pricing PDF]\n\nSam`;return}
+  const free=!booked.has(d);
+  meta.innerHTML='From: Sam at Willow & Light · '+now+' · checked calendar: <span class="tag '+(free?'free">date free':'booked">date booked')+'</span>';
+  mail.textContent=free?`Hi ${first},\n\nThank you so much for getting in touch, and congratulations! Good news: ${fmt(d)} is still free in my calendar${v?` and I'd love to be at ${v}`:""}.\n\nHere's my pricing guide with all the collections: [your pricing PDF]\n\nIf you'd like to chat it through, grab a time that suits you here: [your booking link]\n\nSam`:`Hi ${first},\n\nThank you so much for thinking of me, and congratulations! I'm really sorry, ${fmt(d)} is already booked.\n\nI'd be happy to point you towards a couple of lovely photographers I trust, just reply and I'll send names over.\n\nSam`;
+ },900)};
+</script>
+</body>
+</html>
