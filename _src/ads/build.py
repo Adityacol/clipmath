@@ -11,7 +11,7 @@ def ad_quote(a, b):
     return f'''<div class="ad" style="background:{b['bg']};color:{b['ink']}">
   <div class="ph" style="inset:0 0 38% 0;background-image:url({img(a['photo'])});background-position:{a.get('pos','center')}"></div>
   <div class="band" style="background:{b['bg']}">
-    <div class="stars" style="color:{b['accent']}">★★★★★</div>
+    <div class="stars" style="color:{b['ink']}">★★★★★</div>
     <div class="h q">“{E(a['quote'])}”</div>
     <div class="m">— {E(a['source'])}</div>
   </div>
@@ -24,7 +24,7 @@ def ad_versus(a, b):
     return f'''<div class="ad" style="background:{b['bg']};color:{b['ink']}">
   <div class="h vt">{E(a['title'])}</div>
   <div class="vs">
-    <div class="vc"><div class="ph2" style="background-image:url({img(L['photo'],700)});filter:grayscale(.85) brightness(.95)"></div><div class="m vl">{E(L['label'])}</div></div>
+    <div class="vc"><div class="ph2" style="background-image:url({img(L['photo'],700)});{L.get('style','')}"></div><div class="m vl">{E(L['label'])}</div></div>
     <div class="vc"><div class="ph2" style="background-image:url({img(R['photo'],700)})"></div><div class="m vl" style="background:{b['ink']};color:{b['bg']}">{E(R['label'])}</div></div>
   </div>
   <div class="vrows m">{rows}</div>
@@ -42,10 +42,10 @@ def ad_hook(a, b):
 </div>'''
 
 def ad_callouts(a, b):
-    pts = ''.join(f'<div class="co m" style="top:{p[1]}%;{p[2]}:5%;border-color:{b["ink"]}">{E(p[0])}</div>' for p in a['points'])
+    pts = '<div class="fg">' + ''.join(f'<div class="co m" style="border-color:{b["ink"]}">{E(p)}</div>' for p in a['points']) + '</div>'
     return f'''<div class="ad" style="background:{a.get('bg', b['bg2'])};color:{b['ink']}">
   <div class="h ct">{a['title']}</div>
-  <div class="ph" style="inset:24% 22% 6% 22%;background-image:url({img(a['photo'])});background-size:contain;background-repeat:no-repeat"></div>
+  <div class="ph" style="top:21%;left:6cqw;right:6cqw;height:42%;border-radius:2cqw;background-image:url({img(a['photo'])});background-position:{a.get('pos','center')}"></div>
   {pts}
   <div class="price m" style="background:{b['ink']};color:{b['bg']}">{E(a['price'])}</div>
 </div>'''
@@ -99,7 +99,7 @@ def build(path):
 <header><p class="eyebrow">spec work for {E(b['name'])}</p><h1>{E(d['headline'])}</h1>
 <p>{E(d['intro'])}</p></header>
 <main class="grid">{cards}</main>
-<section class="storywrap"><div>{st}</div><div class="storytext"><b>{E(d['story']['name'])}</b><p>{E(d['story']['why'])}</p></div></section>
+<section class="storywrap"><div class="storybox">{st}</div><div class="storytext"><b>{E(d['story']['name'])}</b><p>{E(d['story']['why'])}</p></div></section>
 <footer><p>{E(d['footer'])}</p></footer>
 </body></html>'''
     slug = d['slug']

@@ -1,44 +1,132 @@
 {
  "slug": "golde",
- "brand": {"name": "GOLDE", "bg": "#FFF7EF", "bg2": "#F2E8DF", "ink": "#322113", "accent": "#E9E07A",
-   "hfont": "'Instrument Serif',Georgia,serif", "mfont": "'DM Mono',ui-monospace,monospace",
-   "gfonts": "family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500"},
+ "brand": {
+  "name": "GOLDE",
+  "bg": "#FFF7EF",
+  "bg2": "#F2E8DF",
+  "ink": "#322113",
+  "accent": "#E9E07A",
+  "hfont": "'Instrument Serif',Georgia,serif",
+  "mfont": "'DM Mono',ui-monospace,monospace",
+  "gfonts": "family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500"
+ },
  "headline": "6 January ad ideas for GOLDE",
- "intro": "Statics for Meta and TikTok plus one story ad, all built from photos already on golde.co. January is when people actually change their morning routine, so most of these lean into that. Click nothing, just scroll.",
+ "intro": "Statics for Meta and TikTok plus one story ad, all built from photos already on golde.co. January is when people actually change their morning routine, so most of these lean into that.",
  "ads": [
-  {"kind":"quote","name":"1. Press quote","why":"Third-party proof up front. Works as a cold-audience opener.",
-   "photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08350250821.jpg","pos":"center 35%",
-   "quote":"Best matcha powder for lattes.","source":"New York Magazine",
-   "text":"Shade-grown in Uji, cold-processed, whisked in 10 seconds. Your new morning, sorted."},
-  {"kind":"hook","name":"2. New year swap","why":"Resolution-season hook, aimed at coffee drinkers who want off the jitters.",
-   "photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08768_round_6.jpg","pos":"center 40%",
-   "lines":["New year,","<em>same morning</em>","minus the crash."],"cta":"Shop Pure Matcha",
-   "text":"Swapping your second coffee for a matcha latte is the easiest resolution you'll keep. Calm energy, no 3pm dip."},
-  {"kind":"versus","name":"3. Café vs home","why":"Price-anchoring format. Lets the kit feel like it pays for itself without saying a number we can't back.",
-   "title":"Same latte. Your kitchen.",
-   "left":{"photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08643_round_6.jpg","label":"café run"},
-   "right":{"photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08618_round_6.jpg","label":"GOLDE kit"},
-   "rows":[["queue + $7","10 seconds"],["sweet syrup","Uji matcha"],["once a day","every morning"]],
-   "text":"Superwhisk + Pure Matcha: everything for a café-worthy latte at home. Just add milk."},
-  {"kind":"callouts","name":"4. Superwhisk feature card","why":"Product-detail static for warm audiences and retargeting.",
-   "title":"Meet <em>Superwhisk</em> 2.0","bg":"#F2E8DF",
-   "photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08684_round_6.jpg",
-   "points":[["USB rechargeable",30,"left"],["Froths in seconds",58,"left"],["Travel friendly",34,"right"],["One-touch off",62,"right"]],
-   "price":"$49 · shipping Dec 15",
-   "text":"\"Best rechargeable milk frother.\" New York Magazine. Coffee, matcha, cocoa, steamed milk: all of it."},
-  {"kind":"notes","name":"5. Notes-app routine (UGC style)","why":"Looks like a customer post, not an ad. These usually get the cheapest clicks.",
-   "photo":"https://cdn.shopify.com/s/files/1/1217/2268/products/IMG_4870.jpg","pos":"center 30%",
-   "title":"sunday reset ✨","items":["laundry","meal prep","10 min green mask","text mum back"],
-   "text":"Clean Greens: a green smoothie for your skin. Chlorella + spirulina, no fragrance, no fillers."},
-  {"kind":"offer","name":"6. Gift / holiday sale","why":"Runs now through Dec, then swaps to a January 'treat yourself' line with the same layout.",
-   "photo":"https://cdn.shopify.com/s/files/1/1217/2268/files/Superwhisk_PM40.png","pos":"center",
-   "tag":"Holiday Sale","title":"The gift that gets used <em>every morning</em>","sub":"Superwhisk + Matcha Kit · $80",
-   "text":"Matcha, meet frother. The one gift on their list they'll actually use daily."}
+  {
+   "kind": "quote",
+   "name": "1. Press quote",
+   "why": "Third-party proof up front. Works as a cold-audience opener.",
+   "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08350250821.jpg",
+   "pos": "center 35%",
+   "quote": "Best matcha powder for lattes.",
+   "source": "New York Magazine",
+   "text": "Shade-grown in Uji, cold-processed, whisked in 10 seconds. Your new morning, sorted."
+  },
+  {
+   "kind": "hook",
+   "name": "2. New year swap",
+   "why": "Resolution-season hook, aimed at coffee drinkers who want off the jitters.",
+   "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08768_round_6.jpg",
+   "pos": "center 40%",
+   "lines": [
+    "New year,",
+    "<em>same morning</em>",
+    "minus the crash."
+   ],
+   "cta": "Shop Pure Matcha",
+   "text": "Swapping your second coffee for a matcha latte is the easiest resolution you'll keep. Calm energy, no 3pm dip."
+  },
+  {
+   "kind": "versus",
+   "name": "3. Ten-second demo",
+   "why": "Shows the product doing its one job. Demo statics like this pull well with people who have never tried a frother.",
+   "title": "Café foam. Your kitchen.",
+   "left": {
+    "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08684_round_6.jpg",
+    "label": "0:00"
+   },
+   "right": {
+    "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08768_round_6.jpg",
+    "label": "0:10"
+   },
+   "rows": [
+    [
+     "flat milk",
+     "café-style foam"
+    ],
+    [
+     "café queue",
+     "your counter"
+    ],
+    [
+     "works with",
+     "matcha, coffee, cocoa"
+    ]
+   ],
+   "text": "Superwhisk + Pure Matcha: everything for a café-worthy latte at home. Just add milk."
+  },
+  {
+   "kind": "callouts",
+   "name": "4. Superwhisk feature card",
+   "why": "Product-detail static for warm audiences and retargeting.",
+   "title": "Meet <em>Superwhisk</em> 2.0",
+   "bg": "#F2E8DF",
+   "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08618_round_6.jpg",
+   "points": [
+    "USB rechargeable",
+    "Froths in seconds",
+    "Travel friendly",
+    "One-touch off"
+   ],
+   "price": "$49 · shipping Dec 15",
+   "text": "\"Best rechargeable milk frother.\" New York Magazine. Coffee, matcha, cocoa, steamed milk: all of it.",
+   "pos": "center 55%"
+  },
+  {
+   "kind": "notes",
+   "name": "5. Notes-app routine (UGC style)",
+   "why": "Looks like a customer post, not an ad. These usually get the cheapest clicks.",
+   "photo": "https://cdn.shopify.com/s/files/1/1217/2268/products/IMG_4870.jpg",
+   "pos": "center 30%",
+   "title": "sunday reset ✨",
+   "items": [
+    "laundry",
+    "meal prep",
+    "10 min green mask",
+    "text mum back"
+   ],
+   "text": "Clean Greens: a green smoothie for your skin. Chlorella + spirulina, no fragrance, no fillers."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Gift / holiday sale",
+   "why": "Runs now through Dec, then swaps to a January 'treat yourself' line with the same layout.",
+   "photo": "https://cdn.shopify.com/s/files/1/1217/2268/files/Superwhisk_PM40.png",
+   "pos": "center",
+   "tag": "Holiday Sale",
+   "title": "The gift that gets used <em>every morning</em>",
+   "sub": "Superwhisk + Matcha Kit · $80",
+   "text": "Matcha, meet frother. The one gift on their list they'll actually use daily."
+  }
  ],
- "story": {"name":"Story / Reel ad (9:16, loops)","why":"Plays here as a preview. The real version gets a quick-cut edit with whisk and pour sound, captions and a 2 s end card.",
-   "beat": 2.2,
-   "photos":["https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08238_4x5_406ca893-0b45-4763-8d47-e58c33ee56ab.jpg","https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08643_round_6.jpg","https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08768_round_6.jpg","https://cdn.shopify.com/s/files/1/1217/2268/files/PureMatcha40_LifestyleProduct.png"],
-   "lines":["Your 3pm crash?","<em>Whisk it away.</em>","10 seconds. Café foam.","Pure Matcha from Uji."],
-   "cta":"Shop the kit"},
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with whisk and pour sound, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08238_4x5_406ca893-0b45-4763-8d47-e58c33ee56ab.jpg",
+   "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08643_round_6.jpg",
+   "https://cdn.shopify.com/s/files/1/1217/2268/files/IKH08768_round_6.jpg",
+   "https://cdn.shopify.com/s/files/1/1217/2268/files/PureMatcha40_LifestyleProduct.png"
+  ],
+  "lines": [
+   "Your 3pm crash?",
+   "<em>Whisk it away.</em>",
+   "10 seconds. Café foam.",
+   "Pure Matcha from Uji."
+  ],
+  "cta": "Shop the kit"
+ },
  "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
 }
