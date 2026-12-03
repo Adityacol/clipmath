@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Resume Checker: match your resume to a job description</title>
+<meta name="description" content="Paste your resume and the job description. Get a match score, the keywords you're missing, weak bullet points to fix and an ATS formatting check. Free, no sign up, your resume never leaves your browser.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/resume-checker/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="ResumeFit: free resume vs job description checker">
+<meta property="og:description" content="Match score, missing keywords and weak bullets in 10 seconds. No sign up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/resume-checker/">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/resume-checker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231f3a5f%22/><rect x=%2226%22 y=%2220%22 width=%2248%22 height=%2260%22 rx=%226%22 fill=%22%23fff%22/><rect x=%2234%22 y=%2232%22 width=%2232%22 height=%225%22 rx=%222%22 fill=%22%23f2b84b%22/><rect x=%2234%22 y=%2244%22 width=%2226%22 height=%224%22 rx=%222%22 fill=%22%231f3a5f%22/><rect x=%2234%22 y=%2254%22 width=%2230%22 height=%224%22 rx=%222%22 fill=%22%231f3a5f%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ResumeFit resume checker","url":"https://adityacol.github.io/clipmath/resume-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare a resume to a job description: match score, missing keywords, weak bullet points and ATS formatting checks."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I check if my resume matches a job description?","acceptedAnswer":{"@type":"Answer","text":"Paste your resume text and the full job posting into ResumeFit. It pulls the skills and terms the posting repeats, shows which ones your resume already uses and which are missing, and gives a match score. Add the missing terms only where they are true for you."}},
+{"@type":"Question","name":"What is a good resume match score?","acceptedAnswer":{"@type":"Answer","text":"Aim for 70% or more of the job's key terms. Below 50% usually means the resume is written for a different role and the first screen, human or software, will pass over it."}},
+{"@type":"Question","name":"Is my resume uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The check runs in your browser. Nothing you paste is sent to a server."}},
+{"@type":"Question","name":"Why does my resume get no replies?","acceptedAnswer":{"@type":"Answer","text":"The usual causes are a resume that lists duties instead of results, missing the exact words the job posting uses, and formatting that applicant tracking systems read badly (tables, text boxes, headers and footers, images). ResumeFit flags all three."}}]}</script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#141b24;--mute:#5a6472;--line:#e1ded6;--acc:#1f3a5f;--acc2:#f2b84b;--soft:#edf1f6;--good:#1d6b45;--warn:#a2421c;--goodbg:#e6f3ec;--warnbg:#fbeee7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1218;--card:#161c25;--ink:#e9eef5;--mute:#9aa6b5;--line:#28313d;--acc:#9cc0ec;--soft:#1b2430;--good:#7fd3a4;--warn:#f2a383;--goodbg:#15261d;--warnbg:#2b1c15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo i{display:inline-grid;gap:3px;padding:5px 6px;background:#1f3a5f;border-radius:6px}
+.logo i b{display:block;width:14px;height:3px;border-radius:2px;background:#fff}.logo i b:first-child{background:#f2b84b}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+.hero{padding:34px 0 6px}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;letter-spacing:-.035em;margin:0 0 12px;font-weight:800;max-width:19ch}
+.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--acc)}
+.hero p{color:var(--mute);font-size:18px;margin:0;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+@media (max-width:860px){.inputs{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:0 0 12px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--card);font-size:14px}
+textarea{font:14px/1.5 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:300px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn.big{padding:13px 22px;font-size:17px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.go{display:flex;justify-content:center;margin:18px 0 8px}
+#results{display:none;margin:18px 0 10px}
+.top{display:grid;grid-template-columns:220px 1fr;gap:16px}
+@media (max-width:700px){.top{grid-template-columns:1fr}}
+.score{text-align:center}
+.ring{width:150px;height:150px;margin:4px auto 6px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800;letter-spacing:-.03em}
+.score p{margin:0;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14.5px}
+.bars i{display:block;height:9px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bars i b{display:block;height:100%;background:var(--acc);border-radius:9px}
+.bars em{font-style:normal;color:var(--mute);text-align:right}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:860px){.res{grid-template-columns:1fr}}
+.res h3{margin:0 0 10px;font-size:17px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:13.5px;padding:3px 9px;border-radius:99px}
+.kw .y{background:var(--goodbg);color:var(--good)}
+.kw .n{background:var(--warnbg);color:var(--warn)}
+ul.issues{list-style:none;padding:0;margin:0}
+ul.issues li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ul.issues li:last-child{border:0}
+ul.issues b{display:block}
+ul.issues q{display:block;color:var(--mute);font-size:13.5px;margin-top:3px;quotes:"\201C" "\201D"}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:5px;margin-right:6px}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.g{background:var(--goodbg);color:var(--good)}
+.cta{margin-top:16px;background:var(--acc);color:#fff;border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{background:#1f3a5f}}
+.cta h3{margin:0 0 4px;font-size:20px}.cta p{margin:0;opacity:.85}
+.cta .btn{background:#f2b84b;border-color:#f2b84b;color:#1d1400}
+@media (max-width:700px){.cta{grid-template-columns:1fr}}
+section.info{padding:34px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 14px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.price.hl{border:2px solid var(--acc)}
+.price h3{margin:0;font-size:18px}.price .amt{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.price .amt small{font-size:15px;font-weight:500;color:var(--mute)}
+.price ul{padding-left:18px;margin:10px 0 16px;color:var(--mute)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.ba{grid-template-columns:1fr}}
+.ba div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ba h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ba ul{margin:0;padding-left:18px}.ba li{margin:4px 0;font-size:15px}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{color:var(--mute);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><i><b></b><b></b><b></b></i>ResumeFit</a>
+<nav><a href="#how">How it works</a><a href="#rewrite" class="keep">Rewrite service</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Does your resume <em>match the job?</em> Check in 10 seconds</h1>
+<p>Paste your resume and the job posting. See your match score, the exact keywords you're missing, the bullet points that read like a duty list, and anything that trips up applicant tracking systems. Free, no sign up, and nothing leaves your browser.</p>
+<div class="chips"><span>Keyword match vs the posting</span><span>Weak bullets flagged</span><span>Numbers and results check</span><span>ATS formatting check</span></div>
+</div>
+
+<div class="inputs">
+<div class="panel">
+<p class="step"><b>1</b>Your resume</p>
+<textarea id="resume" spellcheck="false" placeholder="Open your resume, select all (Ctrl/Cmd + A), copy and paste it here."></textarea>
+<div class="tools"><button class="btn" id="sample" type="button">Try a sample</button><button class="btn" id="clear" type="button">Clear</button><span class="note" id="rwc"></span></div>
+</div>
+<div class="panel">
+<p class="step"><b>2</b>The job description</p>
+<textarea id="jd" spellcheck="false" placeholder="Paste the full job posting: responsibilities, requirements, nice-to-haves. Optional, but the match score needs it."></textarea>
+<div class="tools"><span class="note" id="jwc"></span></div>
+</div>
+</div>
+<div class="go"><button class="btn primary big" id="run" type="button">Check my resume</button></div>
+
+<div id="results" aria-live="polite">
+<div class="top">
+<div class="panel score"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--soft)" stroke-width="13"/><circle id="arc" cx="75" cy="75" r="64" fill="none" stroke="var(--acc)" stroke-width="13" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/></svg><span id="scoreNum">0</span></div><p id="scoreLbl">Overall score</p></div>
+<div class="panel"><div class="bars" id="bars"></div><p class="note" id="verdict"></p></div>
+</div>
+<div class="res">
+<div class="panel"><h3>Job keywords</h3><p class="note" style="margin:-4px 0 10px">Green: already in your resume. Orange: in the posting but not your resume. Add the ones that are true for you, in your own bullets, not as a list.</p><div class="kw" id="kw"></div></div>
+<div class="panel"><h3>Fix these first</h3><ul class="issues" id="issues"></ul></div>
+</div>
+<div class="cta" id="cta">
+<div><h3 id="ctaH">Want it rewritten for this job?</h3><p>Send your resume and the posting. You get a rewritten, ATS-safe resume in Word and PDF within 48 hours, plus one round of edits.</p></div>
+<a class="btn big" href="https://launchmotion.gumroad.com/l/resumefit" target="_blank" rel="noopener">Rewrite it for $39</a>
+</div>
+</div>
+
+<section class="info" id="how">
+<h2>What the check looks at</h2>
+<div class="prices">
+<div class="price"><h3>Keyword match</h3><p style="color:var(--mute)">Pulls the skills, tools and phrases the posting leans on (the ones that show up in requirements and repeat) and checks your resume for each. Screeners, human or software, look for these words first.</p></div>
+<div class="price"><h3>Bullet strength</h3><p style="color:var(--mute)">Flags bullets that start with "Responsible for", "Helped", "Worked on" or that have no number in them. Recruiters skim for results: how much, how many, how fast.</p></div>
+<div class="price"><h3>ATS safety</h3><p style="color:var(--mute)">Checks for contact details, standard section names, length and characters that often break when a tracking system reads your file. Fancy two-column templates are the usual culprit.</p></div>
+</div>
+</section>
+
+<section class="info" id="rewrite">
+<h2>Rather have it done for you?</h2>
+<p style="color:var(--mute);max-width:66ch;margin:0 0 18px">January is the busiest hiring month of the year. If your resume isn't getting replies, we'll rewrite it around the job you want: results-first bullets, the posting's keywords worked in naturally, and a clean one-column layout every tracking system reads.</p>
+<div class="ba">
+<div><h3>Before</h3><ul><li>Responsible for managing social media accounts</li><li>Helped with ad campaigns</li><li>Worked on content calendar</li></ul></div>
+<div><h3>After</h3><ul><li>Grew a cafe's Instagram from 1.2k to 6.8k followers in 4 months with 5 reels a week</li><li>Ran 3 Meta ad tests on a ₹6,000 budget; best ad drove 140 table bookings</li><li>Built a monthly content calendar that cut posting gaps to zero</li></ul></div>
+</div>
+<div class="prices" style="margin-top:18px">
+<div class="price hl"><h3>Resume rewrite</h3><div class="amt">$39</div>
+<ul><li>Rewritten for one target role</li><li>ATS-safe Word + PDF</li><li>Delivered in 48 hours</li><li>One round of edits</li></ul>
+<a class="btn primary" href="https://launchmotion.gumroad.com/l/resumefit" target="_blank" rel="noopener">Order the rewrite</a></div>
+<div class="price"><h3>Resume + LinkedIn</h3><div class="amt">$59</div>
+<ul><li>Everything in the rewrite</li><li>LinkedIn headline + About section</li><li>Experience entries to paste in</li><li>Delivered in 72 hours</li></ul>
+<a class="btn" href="https://launchmotion.gumroad.com/l/resumefit" target="_blank" rel="noopener">Order resume + LinkedIn</a></div>
+</div>
+<p class="note">After checkout you answer a few questions (target role, a link to the job post) and email your current resume to the address on your receipt. Not happy after the edit round? Full refund.</p>
+</section>
+
+<section class="info" id="faq">
+<h2>FAQ</h2>
+<details class="faq"><summary>What is a good resume match score?</summary><p>Aim for 70% or more of the job's key terms. Under 50% usually means the resume is written for a different role and the first screen passes over it.</p></details>
+<details class="faq"><summary>Should I just paste in every missing keyword?</summary><p>No. Keyword stuffing reads badly to the person who opens your resume after the software. Add a missing term only where it's true, inside a bullet that says what you did with it.</p></details>
+<details class="faq"><summary>Is my resume uploaded anywhere?</summary><p>No. Everything runs in your browser. Nothing you paste is sent to a server or saved.</p></details>
+<details class="faq"><summary>Can it read my PDF or Word file?</summary><p>Copy the text out of the file and paste it. If text comes out scrambled or in the wrong order when you copy it, a tracking system will likely read it that way too, which is worth knowing.</p></details>
+<details class="faq"><summary>Why does my resume get no replies?</summary><p>Most often: it lists duties instead of results, it doesn't use the posting's words, or the layout (tables, text boxes, columns, icons) confuses tracking software. The check flags all three.</p></details>
+</section>
+</main>
+<footer><div class="wrap">ResumeFit is part of <a href="../">ClipMath</a>, a set of small free tools. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const STOP=new Set(('a about above across after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each etc few for from further had has have having he her here hers him his how i if in into is it its itself just me more most must my no nor not now of off on once only or other our ours out over own per same she should so some such than that the their them then there these they this those through to too under until up upon us very via was we were what when where which while who whom why will with within without would you your yours yourself able across ability looking join joining team teams role roles work working company candidate candidates ideal including include includes new using use used well strong good great excellent plus preferred required requirements requirement responsibilities responsibility year years experience experienced minimum least day days week weeks month months time based like make making help helping ensure across within opportunity opportunities apply position job related relevant other others one two three four five also may might per etc e.g i.e we\'re you\'ll you\'re it\'s what\'s our we\'ll who\'ll benefits salary pay paid equal employer status gender race religion disability veteran location remote hybrid office full part').split(/\s+/));
+const PHRASES=['project management','product management','stakeholder management','data analysis','data analytics','machine learning','customer service','customer success','customer support','account management','business development','social media','content calendar','email campaigns','influencer marketing','content marketing','email marketing','digital marketing','paid social','google analytics','google ads','meta ads','search engine optimization','user research','user experience','problem solving','cross-functional','time management','attention to detail','supply chain','financial modeling','financial analysis','sales pipeline','lead generation','power bi','microsoft excel','excel','sql','python','javascript','typescript','react','node.js','aws','azure','gcp','docker','kubernetes','figma','salesforce','hubspot','tableau','jira','agile','scrum','crm','seo','sem','ci/cd','rest api','api','b2b','saas','kpi','kpis','okrs','a/b testing','copywriting','budget','forecasting','onboarding','negotiation','leadership','mentoring','training','reporting','presentation','communication','compliance','quickbooks','accounts payable','accounts receivable','payroll','recruiting','scheduling','inventory','logistics','procurement','quality assurance','testing','unit testing','devops','linux','java','c#','c++','go','swift','kotlin','php','ruby','html','css','photoshop','illustrator','premiere pro','after effects','canva','notion','shopify','wordpress'];
+const WEAK=[[/^\s*(responsible for|in charge of)\b/i,'Starts with "Responsible for". Say what you did and what changed.'],[/^\s*(helped|assisted( with)?|aided|supported)\b/i,'Starts with a helper verb. Name your own part: built, ran, cut, grew.'],[/^\s*(worked on|worked with|involved in|participated in|tasked with|duties included?)\b/i,'Reads like a duty, not a result.'],[/^\s*(handled|managed|did|made)\b(?!.*\d)/i,'Vague verb and no number. How many, how much, how fast?']];
+const CLICHE=['hard-working','hardworking','team player','go-getter','results-driven','results driven','detail-oriented','detail oriented','self-starter','self starter','think outside the box','synergy','dynamic','passionate','motivated individual','proven track record','fast learner','quick learner','excellent communication skills','strong work ethic'];
+const SECTIONS={experience:/^(work |professional |relevant )?(experience|employment|work history|career history)\b/im,education:/^(education|academic|qualifications)\b/im,skills:/^(skills|technical skills|core skills|key skills|core competencies|competencies|tools)\b/im,summary:/^(summary|professional summary|profile|about( me)?|objective|career objective)\b/im};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const words=t=>(t.match(/[A-Za-z][A-Za-z0-9+#./-]*/g)||[]);
+const norm=t=>' '+t.toLowerCase().replace(/[^a-z0-9+#./\s-]/g,' ').replace(/\s+/g,' ')+' ';
+const stem=w=>w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,'');
+function count(){ $('rwc').textContent=$('resume').value.trim()?words($('resume').value).length+' words':''; $('jwc').textContent=$('jd').value.trim()?words($('jd').value).length+' words':''; }
+$('resume').addEventListener('input',count);$('jd').addEventListener('input',count);
+
+function keywords(jd){
+  const n=norm(jd); const found=new Map();
+  for(const p of PHRASES){ const re=new RegExp('(^|[^a-z0-9])'+p.replace(/[.+*?^$()|[\]\\/]/g,'\\$&')+'(?=[^a-z0-9]|$)','g'); const m=n.match(re); if(m) found.set(p,(m.length)*3); }
+  // capitalised tokens & acronyms in original text (tools, product names)
+  const caps=jd.match(/\b([A-Z][a-z]+[A-Z][A-Za-z]*|[A-Z]{2,}[a-z]?s?|[A-Z][a-z]+(?:\.js|\.io))\b/g)||[];
+  for(const c of caps){ const k=c.toLowerCase(); if(STOP.has(k)||k.length<2)continue; found.set(k,(found.get(k)||0)+2); }
+  // frequent content words
+  const freq=new Map();
+  for(const w of words(jd)){ const k=w.toLowerCase().replace(/[.,]+$/,''); if(k.length<4||STOP.has(k)||/^\d/.test(k))continue; const s=stem(k); const e=freq.get(s)||{w:k,c:0}; e.c++; freq.set(s,e); }
+  for(const {w,c} of freq.values()){ if(c>=2){ const covered=[...found.keys()].some(f=>f.includes(w)); if(!covered) found.set(w,(found.get(w)||0)+c); } }
+  return [...found.entries()].sort((a,b)=>b[1]-a[1]).slice(0,28).map(e=>e[0]);
+}
+function hasTerm(resN,k){ if(resN.includes(' '+k+' ')||resN.includes(' '+k+',')) return true; const s=stem(k); if(s.length>=4){ return new RegExp('[ /-]'+s.replace(/[.+*?^$()|[\]\\/]/g,'\\$&')+'[a-z]{0,4}[ ,./-]').test(resN); } return resN.includes(k); }
+
+function analyse(){
+  const res=$('resume').value, jd=$('jd').value;
+  if(words(res).length<40){ alert_('Paste your full resume first (at least a few lines).'); return; }
+  const resN=norm(res); const lines=res.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  const issues=[]; const add=(sev,title,quote)=>issues.push({sev,title,quote});
+  // bullets = lines starting with bullet chars or lines 6-40 words under experience
+  const bulletish=lines.filter(l=>/^[•\-*–·▪●◦‣]\s*/.test(l)||(/^[A-Z][a-z]+(ed|ing)?\b/.test(l)&&words(l).length>=6&&words(l).length<=45&&!/[:]$/.test(l)));
+  const bl=bulletish.map(l=>l.replace(/^[•\-*–·▪●◦‣]\s*/,''));
+  let weakN=0; const weakEx=[];
+  for(const b of bl){ for(const [re,msg] of WEAK){ if(re.test(b)){ weakN++; if(weakEx.length<4) weakEx.push([msg,b]); break; } } }
+  const withNum=bl.filter(b=>/\d|%|\$|₹|£|€/.test(b)).length;
+  const numPct=bl.length?withNum/bl.length:0;
+  weakEx.forEach(([m,b])=>add('w',m,b.slice(0,140)));
+  if(bl.length&&numPct<0.4) add('w',`Only ${withNum} of ${bl.length} bullets have a number in them`,'Add a figure to at least half: team size, budget, %, time saved, customers, revenue.');
+  // first person
+  const fp=(res.match(/\b(I|me|my)\b/g)||[]).length; if(fp>=3) add('w',`Uses "I / my" ${fp} times`,'Resumes drop the pronoun: "Led a team of 4", not "I led a team of 4".');
+  // cliches
+  const cl=CLICHE.filter(c=>resN.includes(' '+c+' ')||resN.includes(' '+c+','));
+  if(cl.length) add('w','Filler phrases recruiters skip: '+cl.slice(0,5).join(', '),'Swap each one for proof: a result that shows it.');
+  // sections
+  const miss=Object.entries(SECTIONS).filter(([k,re])=>!re.test(res)).map(([k])=>k);
+  if(miss.length) add('w','No clear section heading for: '+miss.join(', '),'Use plain headings like "Experience", "Education", "Skills" so tracking systems file your details correctly.');
+  // contact
+  const email=/[\w.+-]+@[\w-]+\.[\w.]+/.test(res), phone=/(\+?\d[\d\s().-]{8,}\d)/.test(res), li=/linkedin\.com\/in\//i.test(res);
+  if(!email) add('w','No email address found','Put your email in the body text at the top, not in a header or footer.');
+  if(!phone) add('w','No phone number found','Add a phone number with country code if you apply abroad.');
+  if(!li) add('g','No LinkedIn URL','Optional, but most recruiters check it. Add linkedin.com/in/yourname.');
+  // length
+  const wc=words(res).length;
+  if(wc>900) add('w',`Long: ${wc} words`,'Most roles under 10 years of experience fit on one page (about 450-650 words). Cut the oldest and least relevant bullets.');
+  else if(wc<250) add('w',`Short: ${wc} words`,'Thin resumes get skipped. Add results to each role and a skills section that mirrors the posting.');
+  // ATS chars
+  const odd=(res.match(/[─-➿-\u{1F300}-\u{1FAFF}]/gu)||[]).filter(c=>!'•▪●◦‣'.includes(c));
+  if(odd.length>2) add('w','Icons or special symbols found','Symbols and icon fonts often turn into junk characters in tracking systems. Use plain text labels.');
+  if(/\t.*\t/.test(res)||/ {6,}\S/.test(res)) add('g','Looks like a multi-column or table layout','Columns and tables are read out of order by many systems. A single column is safest.');
+  // repeated verbs
+  const starts={}; bl.forEach(b=>{const v=(b.match(/^[A-Za-z]+/)||[''])[0].toLowerCase(); if(v.length>3) starts[v]=(starts[v]||0)+1;});
+  const rep=Object.entries(starts).filter(([v,c])=>c>=3).map(([v,c])=>`"${v}" ×${c}`);
+  if(rep.length) add('g','Same opening verb repeated: '+rep.join(', '),'Vary them: launched, cut, grew, built, negotiated, automated.');
+
+  // keyword score
+  let kwScore=null, kwHtml='';
+  if(words(jd).length>=30){
+    const ks=keywords(jd); const hit=ks.filter(k=>hasTerm(resN,k)); kwScore=ks.length?Math.round(hit.length/ks.length*100):0;
+    kwHtml=ks.map(k=>`<span class="${hit.includes(k)?'y':'n'}">${esc(k)}</span>`).join('');
+    const missing=ks.filter(k=>!hit.includes(k));
+    if(missing.length) add('w',`Missing ${missing.length} of the posting's key terms`,missing.slice(0,8).join(', '));
+  } else kwHtml='<p class="note" style="margin:0">Paste the job description to see which of its keywords your resume covers.</p>';
+
+  const bulletScore=bl.length?Math.round(Math.max(0,100-weakN/bl.length*120)):40;
+  const impact=Math.round(Math.min(100,numPct/0.6*100));
+  let fmt=100; if(!email)fmt-=25; if(!phone)fmt-=15; fmt-=miss.length*12; if(odd.length>2)fmt-=12; if(wc>900||wc<250)fmt-=12; if(fp>=3)fmt-=6; if(cl.length)fmt-=Math.min(15,cl.length*4); fmt=Math.max(0,fmt);
+  const parts=[['Keyword match',kwScore],['Bullet strength',bulletScore],['Numbers & results',impact],['ATS & format',fmt]];
+  const used=parts.filter(p=>p[1]!==null); const weights={ 'Keyword match':.4,'Bullet strength':.2,'Numbers & results':.2,'ATS & format':.2 };
+  const tw=used.reduce((s,p)=>s+weights[p[0]],0); const total=Math.round(used.reduce((s,p)=>s+p[1]*weights[p[0]],0)/tw);
+
+  $('bars').innerHTML=parts.map(([n,v])=>`<div><span>${n}</span><i><b style="width:${v===null?0:v}%"></b></i><em>${v===null?'n/a':v+'%'}</em></div>`).join('');
+  $('scoreNum').textContent=total; $('arc').style.strokeDashoffset=402-402*total/100;
+  $('arc').style.stroke=total>=75?'var(--good)':total>=55?'var(--acc)':'var(--warn)';
+  $('scoreLbl').textContent=kwScore===null?'Resume score (no job description)':'Match score for this job';
+  $('verdict').textContent=total>=75?'Strong. Tidy the flagged items and send it.':total>=55?'Close. Fixing the items on the right should move you into the 70s.':'Likely to be screened out for this role as it stands. Start with the missing keywords and the weakest bullets.';
+  $('kw').innerHTML=kwHtml;
+  issues.sort((a,b)=>(a.sev===b.sev?0:a.sev==='w'?-1:1));
+  $('issues').innerHTML=issues.length?issues.slice(0,9).map(i=>`<li><b><span class="tag ${i.sev}">${i.sev==='w'?'Fix':'Tip'}</span>${esc(i.title)}</b><q>${esc(i.quote)}</q></li>`).join(''):'<li><b><span class="tag g">Nice</span>Nothing major flagged.</b></li>';
+  $('ctaH').textContent=total<70?'Want us to fix all of this for you?':'Want a final polish for this job?';
+  $('results').style.display='block'; $('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function alert_(m){ const r=$('rwc'); r.textContent=m; r.style.color='var(--warn)'; setTimeout(()=>{r.style.color='';count();},3500); }
+$('run').addEventListener('click',analyse);
+$('clear').addEventListener('click',()=>{$('resume').value='';$('jd').value='';count();$('results').style.display='none';});
+$('sample').addEventListener('click',()=>{
+$('resume').value=`Jordan Lee
+Austin, TX | jordan.lee@email.com | (512) 555-0147
+
+Summary
+Hard-working and passionate marketing professional and team player with experience in social media and content.
+
+Experience
+Marketing Coordinator, Brightside Coffee Co.   2023 - Present
+- Responsible for managing social media accounts
+- Helped with paid ad campaigns on Facebook and Instagram
+- Worked on the monthly content calendar
+- Grew newsletter list from 2,100 to 5,400 subscribers in 9 months
+- Managed influencer outreach
+
+Marketing Intern, Northpoint Realty   2022 - 2023
+- Assisted with email campaigns
+- Created graphics in Canva for listings
+- Handled reporting
+
+Education
+B.A. Communications, Texas State University, 2022
+
+Skills
+Canva, Instagram, Facebook, Mailchimp, Microsoft Office`;
+$('jd').value=`Social Media Manager (Full-time)
+We're looking for a Social Media Manager to own our organic and paid social channels across Instagram, TikTok and LinkedIn.
+
+Responsibilities
+- Plan and run the content calendar across Instagram, TikTok and LinkedIn
+- Launch and optimize paid social campaigns in Meta Ads Manager and TikTok Ads, with A/B testing of creative
+- Report weekly on KPIs (reach, engagement rate, CTR, CPA) using Google Analytics and native dashboards
+- Work with creators and influencers on UGC and partnerships
+- Write copy and brief designers; edit short-form video
+- Collaborate cross-functional with sales and product on launches
+
+Requirements
+- 2+ years in social media marketing, ideally B2C or DTC
+- Hands-on experience with Meta Ads, TikTok Ads, Google Analytics
+- Strong copywriting and short-form video editing (CapCut or Premiere Pro)
+- Comfortable owning a budget and reporting on ROAS
+- Familiar with HubSpot or a similar CRM`;
+count(); analyse();});
+})();
+</script>
+</body>
+</html>
