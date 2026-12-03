@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShotSheet: save video frames and make contact sheets in Chrome</title>
+<meta name="description" content="ShotSheet is a Chrome extension that saves any video frame as a full-resolution PNG and turns a whole video into a timecoded contact sheet or a ZIP of frames. Works on YouTube, Vimeo, course sites and most HTML5 players.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/shotsheet/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="ShotSheet: video frame grabber and contact sheets">
+<meta property="og:description" content="Full-res frame grabs and timecoded contact sheets from any web video.">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/shotsheet/promo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--line:#273149;--fg:#e8ecf5;--mut:#93a0bd;--acc:#ffb547}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:12px 0}h2{margin-top:48px}
+.lead{color:var(--mut);font-size:18px}.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand img{width:32px;height:32px}
+.btn{display:inline-block;background:var(--acc);color:#1a1205;font-weight:700;padding:12px 18px;border-radius:9px;text-decoration:none;margin:8px 8px 0 0}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line)}
+img.shot{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:28px}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+a{color:var(--acc)}.muted{color:var(--mut)}footer{margin-top:60px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body><main>
+<div class="brand"><img src="icon.png" alt="">ShotSheet</div>
+<h1>Save any video frame. Turn a whole video into a contact sheet.</h1>
+<p class="lead">A small Chrome extension for editors, thumbnail designers and anyone pulling references. Full-resolution frame grabs, one-click contact sheets with timecodes, and ZIP frame sets. Works on YouTube, Vimeo, course sites and most HTML5 players.</p>
+<span class="btn" id="store" style="opacity:.75;cursor:default">Chrome Web Store: coming soon</span><a class="btn ghost" href="https://launchmotion.gumroad.com/l/shotsheet">Get Pro, $7 once</a>
+<img class="shot" src="shot1.jpg" alt="ShotSheet popup over a playing video">
+<h2>What it does</h2>
+<ul>
+<li><b>Save frame</b>: the exact frame on screen as a PNG at the video's real resolution (not a blurry screenshot of the player).</li>
+<li><b>Copy</b>: put the frame straight on your clipboard for Figma, Photoshop, Slack or Docs.</li>
+<li><b>Contact sheet</b>: evenly spaced frames from the whole video on one image, with timecodes. Great for storyboards, client reviews, shot lists and reference boards.</li>
+<li><b>Frame set</b> (Pro): the same frames as separate images in one ZIP, named by timecode.</li>
+</ul>
+<h2>Free and Pro</h2>
+<table>
+<tr><th></th><th>Free</th><th>Pro ($7 one-time)</th></tr>
+<tr><td>Full-res frame grabs + copy</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><td>Contact sheets</td><td>6 frames, small footer</td><td>Up to 96 frames, no footer</td></tr>
+<tr><td>Frame set ZIP</td><td>No</td><td>Yes</td></tr>
+<tr><td>Formats</td><td>PNG</td><td>PNG, JPG, WebP</td></tr>
+</table>
+<p class="muted">After buying, Gumroad emails you a license key. Open ShotSheet, paste the key, click Activate.</p>
+<img class="shot" src="shot2.jpg" alt="A 24-frame contact sheet with timecodes">
+<h2>Good to know</h2>
+<p>Streaming services that use DRM (Netflix, Prime Video, Disney+ and similar) block frame capture in the browser, so ShotSheet can't grab frames there. Only capture video you have the right to use.</p>
+<h2 id="privacy">Privacy policy</h2>
+<p>ShotSheet runs entirely in your browser. It reads the video on the tab you open it on, only when you click the extension, and only to make the images you ask for. Images are saved straight to your computer or clipboard and are never uploaded.</p>
+<p>ShotSheet collects no personal data, no browsing history and no analytics. The only network request it makes is to Gumroad (api.gumroad.com) when you activate a Pro license key, and about once a week after that, to check the key is valid. The key is stored in Chrome's extension storage so Pro stays on across your devices. Gumroad's own privacy policy covers your purchase.</p>
+<p>Permissions: <b>activeTab</b> and <b>scripting</b> to read the video on the current tab after you click; <b>storage</b> to remember your license key. Questions: open an issue at <a href="https://github.com/adityacol/clipmath/issues">github.com/adityacol/clipmath/issues</a>.</p>
+<p class="muted">Last updated 3 December 2026.</p>
+<footer>Part of <a href="../">ClipMath</a>, free tools for video editors.</footer>
+</main></body></html>
