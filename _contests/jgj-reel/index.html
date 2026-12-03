@@ -1,0 +1,237 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:S;src:url(fonts/InstrumentSerif-Italic.woff2)}
+@font-face{font-family:M;src:url(fonts/JetBrainsMono.woff2)}
+:root{--bg:#0d0f1a;--ink:#f4f1ea;--red:#ff3b30;--lime:#d6ff3d;--mute:#8b8fa3;--paper:#f4f1ea}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:I;color:var(--ink)}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.c{left:50%;transform:translateX(-50%)}
+#grid{inset:-200px;background-image:linear-gradient(rgba(255,255,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.045) 2px,transparent 2px);background-size:90px 90px}
+#vig{inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.6) 100%)}
+#label{top:110px;left:70px;font:700 30px M;letter-spacing:.12em;color:var(--mute);display:flex;gap:18px;align-items:center}
+#label b{width:16px;height:16px;border-radius:50%;background:var(--red);display:inline-block}
+/* phone */
+#phone{position:absolute;left:50%;top:470px;width:640px;height:1180px;margin-left:-320px;border-radius:72px;background:#fff;box-shadow:0 0 0 14px #1d2030,0 60px 120px rgba(0,0,0,.6);overflow:hidden;color:#141414}
+#phone .bar{height:120px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;font:700 26px I;color:#777;border-bottom:2px solid #eee}
+#prod{margin:40px;height:360px;border-radius:30px;background:linear-gradient(135deg,#ffd9c2,#ffb48a);position:relative}
+#shoe{position:absolute;left:90px;top:120px;width:380px;height:140px;border-radius:70px 120px 30px 30px;background:#1f2a44}
+#shoe:after{content:'';position:absolute;left:0;right:0;bottom:-26px;height:34px;border-radius:12px;background:#fff}
+#pname{margin:0 40px;font:900 44px I}
+#pprice{margin:10px 40px;font:700 40px I;color:#141414}
+#urg{margin:26px 40px;padding:22px 26px;border-radius:22px;background:#ffe8e6;color:var(--red);font:900 38px I;display:flex;justify-content:space-between;align-items:center}
+#timer{font:700 46px M}
+#buy{position:absolute;left:40px;right:40px;bottom:50px;height:120px;border-radius:30px;background:var(--red);color:#fff;font:900 42px I;display:flex;align-items:center;justify-content:center}
+#flash{inset:0;background:#fff;opacity:0}
+/* big captions */
+.cap{left:70px;right:70px;font:900 92px/1.02 I;letter-spacing:-.03em}
+.cap em{font:400 110px/1 S;letter-spacing:0;color:var(--lime);font-style:normal}
+.cap .r{color:var(--red)}
+/* cards */
+.card{left:90px;width:900px;height:430px;border-radius:44px;background:var(--paper);color:#141414;padding:56px 60px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.card .n{font:700 30px M;color:#9a968c;letter-spacing:.1em}
+.card h2{font:900 70px/1.05 I;letter-spacing:-.03em;margin-top:18px}
+.card .demo{margin-top:34px;font:700 40px I;display:flex;align-items:center;gap:22px}
+.tick{width:58px;height:58px;border-radius:14px;border:5px solid #141414;display:flex;align-items:center;justify-content:center;font:900 40px I;color:#fff}
+.strike{position:relative}
+.strike i{position:absolute;left:-6px;right:-6px;top:50%;height:7px;background:var(--red);transform-origin:left}
+/* law */
+#law{left:70px;right:70px;top:640px}
+#law .big{font:900 300px/0.9 I;letter-spacing:-.06em;color:var(--lime)}
+#law .t{font:900 76px/1.05 I;letter-spacing:-.03em;margin-top:20px}
+#law .s{font:500 40px/1.3 I;color:var(--mute);margin-top:36px}
+/* report */
+#rep{left:0;right:0;top:0;bottom:0}
+#ring{left:50%;top:960px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:6px solid var(--lime)}
+#num{left:0;right:0;top:820px;text-align:center;font:900 250px/1 I;letter-spacing:-.05em}
+#numl{left:0;right:0;top:640px;text-align:center;font:700 34px M;letter-spacing:.14em;color:var(--mute)}
+#site{left:0;right:0;top:1340px;text-align:center;font:700 44px I}
+#site span{color:var(--lime)}
+#app{left:0;right:0;top:1420px;text-align:center;font:500 36px I;color:var(--mute)}
+/* end */
+#end{inset:0}
+.word{left:0;right:0;text-align:center;font:900 150px/1 I;letter-spacing:-.05em}
+#tag{left:0;right:0;top:1480px;text-align:center;font:400 96px S;color:var(--lime)}
+#foot{left:0;right:0;bottom:140px;text-align:center;font:500 32px I;color:var(--mute)}
+#glitch{inset:0;pointer-events:none}
+</style></head>
+<body><div id="stage">
+<div id="grid" class="abs"></div>
+<div id="label" class="abs"><b></b><span id="labtxt">DARK PATTERNS · CONSUMER AWARENESS</span></div>
+
+<div id="s1" class="abs" style="inset:0">
+  <div id="cap1" class="abs cap" style="top:220px"></div>
+  <div id="phone">
+    <div class="bar">shop.example</div>
+    <div id="prod"><div id="shoe"></div></div>
+    <div id="pname">Runner Pro 2</div>
+    <div id="pprice">₹2,499</div>
+    <div id="urg"><span id="urgt">ONLY 1 LEFT!</span><span id="timer">00:59</span></div>
+    <div id="buy">BUY NOW</div>
+    <div id="flash" class="abs"></div>
+  </div>
+</div>
+
+<div id="s2" class="abs" style="inset:0">
+  <div id="cap2" class="abs cap" style="top:250px">That's a<br><em>dark pattern.</em></div>
+  <div id="cA" class="abs card"><div class="n">01 / FALSE URGENCY</div><h2>A countdown that never ends.</h2><div class="demo"><span style="font-family:M;color:var(--red)" id="cAt">09:59</span><span style="color:#777">resets every visit</span></div></div>
+  <div id="cB" class="abs card"><div class="n">02 / BASKET SNEAKING</div><h2>Extras ticked for you.</h2><div class="demo"><div class="tick" id="tk">✓</div><span>Protection plan +₹199</span></div></div>
+  <div id="cC" class="abs card"><div class="n">03 / DRIP PRICING</div><h2>The price grows at checkout.</h2><div class="demo"><span class="strike" id="p0">₹2,499<i id="st"></i></span><span id="p1" style="color:var(--red);font-weight:900">₹2,947</span></div></div>
+</div>
+
+<div id="s3" class="abs" style="inset:0">
+  <div id="law" class="abs"><div class="big" id="lawn">13</div><div class="t">dark patterns are <span style="color:var(--red)">banned</span> in India.</div><div class="s">CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023</div></div>
+</div>
+
+<div id="s4" class="abs" style="inset:0">
+  <div id="cap4" class="abs cap" style="top:250px">Spotted one?<br><em>Report it.</em></div>
+  <div id="ring" class="abs"></div>
+  <div id="numl" class="abs">NATIONAL CONSUMER HELPLINE</div>
+  <div id="num" class="abs">1915</div>
+  <div id="site" class="abs">or <span>consumerhelpline.gov.in</span></div>
+  <div id="app" class="abs">complaints can also go to e-Jagriti</div>
+</div>
+
+<div id="s5" class="abs" style="inset:0">
+  <div id="w1" class="abs word" style="top:560px">Pause.</div>
+  <div id="w2" class="abs word" style="top:760px">Check.</div>
+  <div id="w3" class="abs word" style="top:960px;color:var(--lime)">Report.</div>
+  <div id="tag" class="abs">#JagoGrahakJago</div>
+  <div id="foot" class="abs">Call 1915 · consumerhelpline.gov.in</div>
+</div>
+<canvas id="glitch" class="abs" width="1080" height="1920"></canvas>
+<div id="vig" class="abs"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const expoOut=k=>k>=1?1:1-Math.pow(2,-10*k);
+const expoIn=k=>k<=0?0:Math.pow(2,10*k-10);
+const expoIO=k=>k<=0?0:k>=1?1:k<.5?Math.pow(2,20*k-10)/2:(2-Math.pow(2,-20*k+10))/2;
+const p3in=k=>k*k*k;
+const backOut=(k,s=1.6)=>1+(s+1)*Math.pow(k-1,3)+s*Math.pow(k-1,2);
+const sine=k=>-(Math.cos(Math.PI*k)-1)/2;
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function show(el,on){el.style.display=on?'':'none'}
+// word-by-word caption builder
+function words(el,html){el.innerHTML=html;}
+const gctx=$('glitch').getContext('2d');
+function glitch(amt,seed){
+  gctx.clearRect(0,0,1080,1920); if(amt<=0)return;
+  const r=rng(seed);
+  for(let i=0;i<14*amt;i++){const y=r()*1920,h=6+r()*60;gctx.fillStyle=r()<.5?'rgba(255,59,48,.55)':'rgba(214,255,61,.35)';gctx.fillRect((r()-.5)*120,y,1080,h*amt)}
+}
+const D=30;
+function render(t){
+  // background drift + camera
+  $('grid').style.transform=`translate(${(t*14)%90}px,${(t*22)%90}px)`;
+  // ---- scene 1 (0 - 7.2)
+  const s1=t<7.4; show($('s1'),s1);
+  if(s1){
+    const ph=$('phone');
+    const inK=expoOut(seg(t,0,0.7));
+    let sc=lerp(1.25,1,inK), y=lerp(380,0,inK);
+    // slow push between 0.7-3.0
+    sc*=lerp(1,1.04,sine(seg(t,0.7,3.0)));
+    // shake at refresh 3.2
+    const sh=t>3.15&&t<3.5?Math.sin(t*140)*10*(1-seg(t,3.15,3.5)):0;
+    // exit 6.8-7.4
+    const ex=expoIn(seg(t,6.8,7.35));
+    ph.style.transform=`translate(${sh}px,${y+ex*1400}px) scale(${sc}) rotate(${ex*-8}deg)`;
+    // timer: 0.4-3.1 counting fast down from 59 -> 3
+    let secs;
+    if(t<3.1) secs=Math.max(3,Math.round(59-seg(t,0.4,3.0)*56));
+    else if(t<3.45) secs=0;
+    else secs=599-Math.floor((t-3.45)*1.0);
+    const mm=String(Math.floor(secs/60)).padStart(2,'0'), ss=String(secs%60).padStart(2,'0');
+    $('timer').textContent=`${mm}:${ss}`;
+    // urgency pulse
+    const pulse=t<3.1?(Math.sin(t*12)*.5+.5):0;
+    $('urg').style.transform=`scale(${1+pulse*0.035})`;
+    $('urg').style.background=t<3.1?`rgba(255,${Math.round(232-pulse*60)},${Math.round(230-pulse*60)},1)`:'#ffe8e6';
+    // refresh flash at 3.2
+    $('flash').style.opacity=t>3.12&&t<3.6?(1-seg(t,3.15,3.6)):0;
+    // caption
+    const c=$('cap1');
+    if(t<3.15){words(c,'Only 1 left?<br><span class="r">Hurry!</span>');}
+    else if(t<5.0){words(c,'Refresh.<br><em>Timer resets.</em>');}
+    else {words(c,'The rush<br><em>was fake.</em>');}
+    const k1=t<3.15?expoOut(seg(t,0.15,0.6)):t<5?expoOut(seg(t,3.3,3.75)):expoOut(seg(t,5.0,5.45));
+    c.style.opacity=k1*(1-seg(t,6.8,7.1)); c.style.transform=`translateY(${(1-k1)*80}px)`;
+    glitch(t>3.1&&t<3.5?1-seg(t,3.1,3.5):(t>5&&t<5.2?.6:0),Math.floor(t*30));
+  } else glitch(0,0);
+  // ---- scene 2 (7.2 - 16.0)
+  const s2=t>=7.2&&t<16.2; show($('s2'),s2);
+  if(s2){
+    const c=$('cap2'); const k=expoOut(seg(t,7.3,7.9));
+    const cx=expoIn(seg(t,15.6,16.1));
+    c.style.opacity=k*(1-cx); c.style.transform=`translateY(${(1-k)*90}px) scale(${lerp(.94,1,k)})`;
+    // cards stack: each enters from below, previous pushes back
+    const ins=[8.3,10.7,13.1];
+    ['cA','cB','cC'].forEach((id,i)=>{
+      const el=$(id); const a=ins[i];
+      const kin=expoOut(seg(t,a,a+0.7));
+      let depth=0; for(let j=i+1;j<3;j++) depth+=expoOut(seg(t,ins[j],ins[j]+0.7));
+      const baseY=820+i*0; const y=lerp(1400,baseY,kin)-depth*70;
+      const sc=1-depth*0.06; const op=kin*(1-depth*0.35)*(1-cx);
+      el.style.top='0px';
+      el.style.transform=`translateY(${y+cx*900}px) scale(${sc}) rotate(${(1-kin)*6*(i%2?1:-1)}deg)`;
+      el.style.opacity=t<a?0:op; el.style.zIndex=10+i;
+      el.style.filter=`brightness(${1-depth*0.25})`;
+    });
+    // card A timer resets loop
+    const ta=t-8.3; const v=599-Math.floor((ta%1.2)/1.2*3);
+    $('cAt').textContent=`0${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;
+    // card B: tick pops at 11.5 (already ticked) - highlight it
+    const tk=$('tk'); const tkk=backOut(seg(t,11.3,11.6));
+    tk.style.background='#141414'; tk.style.transform=`scale(${t<11.3?0.6:tkk})`;
+    // card C: strike + new price
+    const sk=expoOut(seg(t,13.9,14.3)); $('st').style.transform=`scaleX(${sk})`;
+    const pk=backOut(seg(t,14.2,14.6)); $('p1').style.opacity=seg(t,14.2,14.35); $('p1').style.transform=`scale(${t<14.2?.5:pk})`;
+    $('p1').style.display='inline-block';
+  }
+  // ---- scene 3 law (16.0 - 20.2)
+  const s3=t>=16.0&&t<20.4; show($('s3'),s3);
+  if(s3){
+    const L=$('law'); const k=expoOut(seg(t,16.05,16.7)); const ex=expoIn(seg(t,19.8,20.3));
+    L.style.opacity=k*(1-ex); L.style.transform=`translateY(${(1-k)*120-ex*200}px)`;
+    const n=Math.round(lerp(0,13,expoOut(seg(t,16.1,17.1)))); $('lawn').textContent=n;
+    $('lawn').style.transform=`scale(${backOut(seg(t,16.1,16.6))})`;$('lawn').style.transformOrigin='left bottom';
+  }
+  // ---- scene 4 report (20.0 - 26.2)
+  const s4=t>=20.0&&t<26.4; show($('s4'),s4);
+  if(s4){
+    const ex=expoIn(seg(t,25.8,26.3));
+    const k=expoOut(seg(t,20.1,20.7)); const c=$('cap4');
+    c.style.opacity=k*(1-ex); c.style.transform=`translateY(${(1-k)*90}px)`;
+    const nk=backOut(seg(t,20.9,21.4),1.4);
+    $('num').style.transform=`scale(${t<20.9?0:nk})`; $('num').style.opacity=(t<20.9?0:1)*(1-ex);
+    $('numl').style.opacity=seg(t,21.3,21.6)*(1-ex);
+    // ring pulses
+    const rp=((t-21.0)%1.0)/1.0; const rk=t<21?0:1;
+    $('ring').style.transform=`scale(${lerp(.6,1.5,expoOut(rp))})`; $('ring').style.opacity=rk*(1-rp)*(1-ex);
+    $('site').style.opacity=seg(t,22.4,22.8)*(1-ex); $('site').style.transform=`translateY(${(1-expoOut(seg(t,22.4,23)))*40}px)`;
+    $('app').style.opacity=seg(t,23.2,23.6)*(1-ex)*.9;
+  }
+  // ---- scene 5 end (26.0 - 30)
+  const s5=t>=26.0; show($('s5'),s5);
+  if(s5){
+    [['w1',26.2],['w2',26.65],['w3',27.1]].forEach(([id,a])=>{const k=expoOut(seg(t,a,a+0.5));const el=$(id);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*80}px) scale(${lerp(1.15,1,k)})`;});
+    const tg=expoOut(seg(t,27.7,28.3)); $('tag').style.opacity=tg; $('tag').style.transform=`translateY(${(1-tg)*40}px) scale(${1+0.015*Math.sin(t*3)})`;
+    $('foot').style.opacity=seg(t,28.1,28.5);
+    // gentle drift keeps end card alive
+    $('w3').style.letterSpacing=`${-0.05+0.01*sine(seg(t,27.6,30))}em`;
+  }
+  // label dot blink
+  document.querySelector('#label b').style.opacity=(Math.sin(t*6)>0)?1:.25;
+}
+window.render=render; window.D=D;
+document.fonts.ready.then(()=>{window.ready=true;render(0)});
+</script></body></html>
