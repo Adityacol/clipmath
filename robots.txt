@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://adityacol.github.io/clipmath/sitemap.xml
+Disallow: /r/
