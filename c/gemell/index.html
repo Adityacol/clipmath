@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemell · homepage concept</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe6;--oat:#e9e1d2;--ink:#1d1f2b;--muted:#6d6a63;--indigo:#26346b;--madder:#b4432f;--line:rgba(29,31,43,.12);
+--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--ink);color:var(--paper);font:500 12px/1.4 var(--mono);text-align:center;padding:7px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:5px;background:repeating-linear-gradient(45deg,var(--indigo) 0 3px,var(--madder) 3px 6px)}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:500;font-size:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.line{border:1px solid var(--ink)}
+
+.hero{padding:72px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--madder)}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,6.6vw,92px);line-height:.95;letter-spacing:-.025em;margin:20px 0 26px}
+h1 em{font-style:italic;color:var(--indigo)}
+.lede{font-size:18px;color:var(--muted);max-width:500px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.backed{margin-top:42px;font:12px var(--mono);color:var(--muted);letter-spacing:.04em}
+.backed b{color:var(--ink);font-weight:500}
+
+.loom{position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;background:var(--oat);box-shadow:0 50px 90px -50px rgba(29,31,43,.55)}
+.loom canvas{width:100%;height:100%;display:block}
+.loom .lbl{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;gap:10px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.loom .lbl span{background:rgba(244,239,230,.92);padding:7px 11px;border-radius:999px}
+.loom .stage{position:absolute;top:16px;left:16px;background:var(--ink);color:var(--paper);font:500 11px var(--mono);padding:7px 11px;border-radius:999px;letter-spacing:.06em}
+
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.logos .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.logos b{color:var(--ink);font-weight:500}
+
+section{padding:110px 0}
+.kicker{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--madder);margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.02em;max-width:820px}
+h2 em{font-style:italic;color:var(--indigo)}
+.sub{color:var(--muted);font-size:17px;max-width:600px;margin-top:20px}
+
+.story{background:var(--ink);color:var(--paper)}
+.story .kicker{color:#e8a08f}
+.story h2 em{color:#c9b6ff}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px}
+.then,.now{border:1px solid rgba(244,239,230,.16);border-radius:20px;padding:32px}
+.now{background:rgba(244,239,230,.05);border-color:rgba(201,182,255,.45)}
+.then h3,.now h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9a59c}
+.now h3{color:#c9b6ff}
+.big{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;margin:18px 0 12px}
+.then p,.now p{color:#bdb8ae;font-size:15px}
+.then ol,.now ol{list-style:none;margin-top:22px;display:grid;gap:10px;font-size:15px}
+.then li::before{content:"— ";color:#a9a59c}
+.now li::before{content:"→ ";color:#c9b6ff}
+.cite{margin-top:30px;font:12px var(--mono);color:#a9a59c}
+
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
+.st{background:#fff8ee;border:1px solid var(--line);border-radius:18px;padding:22px 20px 26px;position:relative}
+.st .n{font:500 11px var(--mono);color:var(--madder)}
+.st svg{width:100%;height:90px;margin:14px 0}
+.st h4{font-family:var(--serif);font-weight:400;font-size:24px}
+.st p{font-size:14px;color:var(--muted);margin-top:6px}
+
+.blend{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.lab{background:#fff8ee;border:1px solid var(--line);border-radius:22px;padding:24px}
+.lab-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sw{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden}
+.sw span{position:absolute;left:10px;bottom:10px;font:500 10px var(--mono);background:rgba(255,248,238,.92);padding:4px 8px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+#mel{width:100%;height:100%;display:block}
+.bars{margin-top:18px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:80px 1fr 44px;gap:10px;align-items:center;font:12px var(--mono)}
+.bar .t{height:8px;border-radius:9px;background:var(--oat);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.timer{margin-top:16px;display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.timer b{color:var(--ink);font-weight:500}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
+.num{padding:28px 22px 0 0;border-right:1px solid var(--line)}
+.num:last-child{border-right:0}
+.num b{font-family:var(--serif);font-weight:300;font-size:56px;line-height:1;display:block}
+.num span{color:var(--muted);font-size:14px;display:block;margin-top:8px;max-width:220px}
+
+.fits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.fit{border:1px solid var(--line);border-radius:18px;padding:26px}
+.fit h4{font-family:var(--serif);font-weight:400;font-size:26px}
+.fit p{color:var(--muted);font-size:15px;margin-top:8px}
+
+.quote{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.15;max-width:980px}
+.quote em{font-style:italic;color:var(--indigo)}
+.who{margin-top:22px;font:12px var(--mono);color:var(--muted);letter-spacing:.06em}
+
+.end{background:var(--indigo);color:var(--paper);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.end h2 em{color:#ffc8b8}
+.end p{color:#c8cde6;margin-top:16px;max-width:520px}
+.end .btn{background:var(--paper);color:var(--ink)}
+footer{padding:40px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .hero .wrap,.story-grid,.blend,.end{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr 1fr}.fits{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}
+  .num:nth-child(2){border-right:0}
+  .links{display:none} section{padding:80px 0} .end{padding:40px 28px}
+}
+@media (max-width:560px){.wrap{padding:0 16px}.pipe,.nums{grid-template-columns:1fr}.num{border-right:0;padding-bottom:20px}nav .btn{display:none}}
+</style></head>
+<body>
+<div class="concept">Homepage concept for Gemell · not the live site · made by Aditya</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>Gemell</a>
+  <div class="links"><a href="#how">How it works</a><a href="#colour">Colour Lab</a><a href="#mills">For mills</a><a href="#about">About</a></div>
+  <a class="btn dark" href="#demo">Book a demo</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Digital twins of yarn &amp; fabric</div>
+    <h1>The sample, <em>without</em> the sample.</h1>
+    <p class="lede">Gemell rebuilds yarn and fabric from the fibre up, using the same specs that drive your spinning frames and looms. Photorealistic, colour-accurate and editable, in minutes rather than weeks.</p>
+    <div class="cta"><a class="btn dark" href="#demo">Book a demo →</a><a class="btn line" href="#how">See how it's made</a></div>
+    <div class="backed">BACKED BY <b>WAKE UP CAPITAL</b> · <b>ENTERPRISE IRELAND</b> · <b>DOGPATCH LABS</b></div>
+  </div>
+  <div class="loom reveal">
+    <canvas id="weave"></canvas>
+    <div class="stage" id="stage">01 · FIBRE</div>
+    <div class="lbl"><span id="spec">2/2 twill · 64 ends/in</span><span>ΔE &lt; 2</span></div>
+  </div>
+</div></header>
+
+<div class="logos"><div class="wrap"><span>Works inside</span><b>Browzwear</b><b>CLO3D</b><span>· or your own tools via our SDK</span></div></div>
+
+<section class="story"><div class="wrap">
+  <div class="kicker">Donegal Yarns</div>
+  <h2>A custom yarn order, done in <em>one afternoon.</em></h2>
+  <div class="story-grid">
+    <div class="then reveal"><h3>The old way</h3><div class="big">2–4 weeks</div><p>for every round of sampling.</p>
+      <ol><li>Blend fibres by hand</li><li>Spin and produce a physical sample</li><li>Ship it overseas</li><li>Wait, revise, repeat</li></ol></div>
+    <div class="now reveal"><h3>With Gemell</h3><div class="big">1 afternoon</div><p>from brief to confirmed order.</p>
+      <ol><li>Build the yarn digitally from its recipe</li><li>Show the customer a photoreal twin</li><li>Tweak colour and blend live</li><li>Confirmed order from an international customer</li></ol></div>
+  </div>
+  <div class="cite">AS REPORTED BY TECH.EU, DECEMBER 2026</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Not a picture of fabric. <em>The fabric itself</em>, rebuilt.</h2>
+  <p class="sub">Most digitisation scans a surface. Gemell starts with individual fibres and simulates every step a mill would take.</p>
+  <div class="pipe">
+    <div class="st reveal"><div class="n">01</div><svg viewBox="0 0 120 90" fill="none" stroke="#26346b" stroke-width="1.2"><path d="M5 30c30-10 50 10 110-4M5 45c35 8 60-12 110 2M5 60c25-6 70 12 110-6" /></svg><h4>Fibre</h4><p>Model fibres from known parameters or AFIS data.</p></div>
+    <div class="st reveal"><div class="n">02</div><svg viewBox="0 0 120 90" fill="none" stroke="#26346b" stroke-width="1.2"><path d="M5 45c10-18 20 18 30 0s20 18 30 0 20 18 30 0 15 12 20 0"/><path d="M5 45c10 18 20-18 30 0s20-18 30 0 20-18 30 0 15-12 20 0" stroke="#b4432f"/></svg><h4>Spin</h4><p>Count, twist, blend, slubs and neps, spun digitally.</p></div>
+    <div class="st reveal"><div class="n">03</div><svg viewBox="0 0 120 90"><g id="tw"></g></svg><h4>Weave or knit</h4><p>Driven by the same pattern data as your loom.</p></div>
+    <div class="st reveal"><div class="n">04</div><svg viewBox="0 0 120 90" fill="none" stroke="#26346b" stroke-width="1.2"><circle cx="60" cy="45" r="22"/><path d="M60 8v10M60 72v10M23 45h10M87 45h10M34 19l7 7M79 64l7 7M34 71l7-7M79 26l7-7"/></svg><h4>Light</h4><p>Physically based rendering of how the material catches light.</p></div>
+    <div class="st reveal"><div class="n">05</div><svg viewBox="0 0 120 90" fill="none" stroke="#26346b" stroke-width="1.2"><rect x="20" y="15" width="34" height="26" rx="3"/><rect x="66" y="15" width="34" height="26" rx="3"/><rect x="20" y="49" width="34" height="26" rx="3"/><rect x="66" y="49" width="34" height="26" rx="3" stroke="#b4432f"/></svg><h4>Export</h4><p>9 PBR maps, front and back, straight into CAD.</p></div>
+  </div>
+</div></section>
+
+<section id="colour" style="background:var(--oat)"><div class="wrap blend">
+  <div>
+    <div class="kicker">Gemell Colour Lab</div>
+    <h2>Hit a target colour in <em>ten seconds.</em></h2>
+    <p class="sub">Tell Gemell the shade you need and it calculates the blend of dyed fibres to get there. What used to take hours or days of trial and error, matched within commercial dyehouse tolerances.</p>
+  </div>
+  <div class="lab reveal">
+    <div class="lab-row">
+      <div class="sw" style="background:#7b5a4c"><span>Target</span></div>
+      <div class="sw"><canvas id="mel"></canvas><span>Gemell blend</span></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="timer"><span>Recipe calculated in <b id="secs">0.0</b> s</span><span>Illustrative</span></div>
+  </div>
+</div></section>
+
+<section id="mills"><div class="wrap">
+  <div class="kicker">Why mills switch</div>
+  <h2>Fewer samples. Faster yeses. <em>Less in landfill.</em></h2>
+  <div class="nums">
+    <div class="num reveal"><b>70%</b><span>less sampling waste reported by mills using Gemell</span></div>
+    <div class="num reveal"><b>Minutes</b><span>from yarn design to viewing in your CAD software</span></div>
+    <div class="num reveal"><b>4</b><span>patents pending, including colour recipes and reverse-engineering fabric from an image</span></div>
+    <div class="num reveal"><b>9</b><span>PBR maps per fabric, front and back</span></div>
+  </div>
+  <div class="fits">
+    <div class="fit reveal"><h4>Yarn &amp; textile mills</h4><p>Sell custom yarns and fabrics before you spin a metre. Show buyers the real thing on screen.</p></div>
+    <div class="fit reveal"><h4>Brands &amp; designers</h4><p>See fabric on-model, change the yarn, and watch the garment update. Commit only to what will go into production.</p></div>
+    <div class="fit reveal"><h4>Software teams</h4><p>Yarn and fabric simulation, real-time rendering, 3D export and colour science through the Gemell SDK.</p></div>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap">
+  <p class="quote reveal">“We're not generating an image of what a fabric might look like. <em>We're digitally recreating how that material is constructed</em> using real manufacturing specifications.”</p>
+  <div class="who">RATHE HOLLINGUM · CO-FOUNDER &amp; CTO &nbsp;·&nbsp; WITH ADAM HANKIN, CO-FOUNDER &amp; CEO · DUBLIN &amp; LONDON</div>
+</div></section>
+
+<section id="demo" style="padding-top:0"><div class="wrap"><div class="end reveal">
+  <div><h2>Bring us one yarn. <em>We'll twin it.</em></h2><p>Send the recipe for a yarn you sample often. We'll build its digital twin and show you on a call.</p></div>
+  <div style="justify-self:end"><a class="btn" href="#">Book a demo →</a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Gemell Technology Ltd · Dublin · London</span><span>Concept design by Aditya · not affiliated, not the live site</span></div></footer>
+
+<script>
+// hero weave: threads build up row by row, cycling palettes
+const cv=document.getElementById('weave'),cx=cv.getContext('2d');
+const stages=['01 · FIBRE','02 · SPIN','03 · WEAVE','04 · LIGHT'];
+const pals=[['#3f5a3a','#efe6d2','#c58a3a'],['#5b2b3a','#eadfd0','#2f4a6b'],['#26346b','#e9e1d2','#b4432f']];
+let W,H,cell,cols,rows,row=0,p=0;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;cell=Math.max(16,W/24);cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1}
+function thread(x,y,w,h,col,vert){const g=vert?cx.createLinearGradient(x,0,x+w,0):cx.createLinearGradient(0,y,0,y+h);
+  g.addColorStop(0,shade(col,-28));g.addColorStop(.45,shade(col,18));g.addColorStop(1,shade(col,-34));cx.fillStyle=g;
+  const r=Math.min(w,h)*.28;cx.beginPath();cx.roundRect(x+1,y+1,w-2,h-2,r);cx.fill();
+  cx.strokeStyle='rgba(0,0,0,.08)';cx.lineWidth=.6;for(let i=1;i<4;i++){cx.beginPath();if(vert){cx.moveTo(x+2,y+h*i/4-2);cx.lineTo(x+w-2,y+h*i/4+2)}else{cx.moveTo(x+w*i/4-2,y+2);cx.lineTo(x+w*i/4+2,y+h-2)}cx.stroke()}}
+function shade(hex,a){const n=parseInt(hex.slice(1),16);let r=(n>>16)+a,g=(n>>8&255)+a,b=(n&255)+a;r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));return`rgb(${r},${g},${b})`}
+function drawRow(y,pal){for(let x=0;x<cols;x++){const warpUp=((x+y)%4)<2;const accent=(x%9===0);
+  const warpC=accent?pal[2]:pal[0],weftC=(y%7===0)?pal[2]:pal[1];
+  if(warpUp){thread(x*cell,y*cell,cell,cell,weftC,false);thread(x*cell+cell*.12,y*cell,cell*.76,cell,warpC,true)}
+  else{thread(x*cell+cell*.12,y*cell,cell*.76,cell,warpC,true);thread(x*cell,y*cell+cell*.1,cell,cell*.8,weftC,false)}}}
+function frame(){const pal=pals[p%3];if(row<rows){for(let k=0;k<2&&row<rows;k++){drawRow(row,pal);row++}document.getElementById('stage').textContent=stages[Math.min(3,Math.floor(row/rows*4))]}
+  else{setTimeout(()=>{row=0;p++;document.getElementById('spec').textContent=['2/2 twill · 64 ends/in','2/1 twill · 58 ends/in','3/1 twill · 72 ends/in'][p%3];requestAnimationFrame(frame)},2600);return}
+  setTimeout(()=>requestAnimationFrame(frame),60)}
+size();for(let y=0;y<rows;y++)drawRow(y,pals[2]);frame();addEventListener('resize',()=>{size();for(let y=0;y<rows;y++)drawRow(y,pals[p%3]);row=rows});
+
+// small twill icon
+const tw=document.getElementById('tw');let s='';for(let y=0;y<6;y++)for(let x=0;x<8;x++){const up=((x+y)%4)<2;s+=`<rect x="${10+x*13}" y="${6+y*13}" width="12" height="12" rx="3" fill="${up?'#26346b':'#e9e1d2'}" stroke="#26346b" stroke-width=".6"/>`}tw.innerHTML=s;
+
+// colour lab
+const fibres=[['Rust','#a0482e',38],['Moss','#5d6b3a',22],['Navy','#2c3557',17],['Oat','#d8cbb2',23]];
+const bars=document.getElementById('bars');bars.innerHTML=fibres.map(f=>`<div class="bar"><span>${f[0]}</span><div class="t"><i style="background:${f[1]}" data-w="${f[2]}"></i></div><span>${f[2]}%</span></div>`).join('');
+const mel=document.getElementById('mel'),mx=mel.getContext('2d');
+function melange(){const r=mel.getBoundingClientRect(),d=devicePixelRatio||1;mel.width=r.width*d;mel.height=r.height*d;mx.scale(d,d);
+  mx.fillStyle='#7b5a4c';mx.fillRect(0,0,r.width,r.height);
+  for(let i=0;i<5200;i++){let k=Math.random()*100,acc=0,c=fibres[0][1];for(const f of fibres){acc+=f[2];if(k<acc){c=f[1];break}}
+    mx.strokeStyle=c;mx.globalAlpha=.7;mx.lineWidth=1.2;const x=Math.random()*r.width,y=Math.random()*r.height,a=-.6+Math.random()*.3;mx.beginPath();mx.moveTo(x,y);mx.lineTo(x+Math.cos(a)*7,y+Math.sin(a)*7);mx.stroke()}}
+let ran=false;melange();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  if(e.target.classList.contains('lab')&&!ran){ran=true;document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w*2+'%');
+    let t=0;const sv=document.getElementById('secs');const iv=setInterval(()=>{t+=.3;sv.textContent=Math.min(t,9.6).toFixed(1);if(t>=9.6)clearInterval(iv)},40)}
+  io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
