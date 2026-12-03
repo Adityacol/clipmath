@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year Reel: make a 2026 year in review video in 2 minutes</title>
+<meta name="description" content="Free year in review video maker for small businesses, creators and freelancers. Type your 2026 numbers, pick a style and download a recap video for Instagram, TikTok, LinkedIn and YouTube. No sign up.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/year-reel/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="Year Reel: your 2026 in numbers, as a video">
+<meta property="og:description" content="Type your numbers, pick a style, download a recap video for Reels, TikTok and LinkedIn. Free, no sign up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/year-reel/">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/year-reel/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23111%22/><rect x=%2222%22 y=%2260%22 width=%2214%22 height=%2218%22 rx=%224%22 fill=%22%23d4ff3a%22/><rect x=%2243%22 y=%2242%22 width=%2214%22 height=%2236%22 rx=%224%22 fill=%22%23d4ff3a%22/><rect x=%2264%22 y=%2222%22 width=%2214%22 height=%2256%22 rx=%224%22 fill=%22%23d4ff3a%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Year Reel","url":"https://adityacol.github.io/clipmath/year-reel/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free 720p export with a small watermark"},{"@type":"Offer","price":"12","priceCurrency":"USD","description":"HD 1080p export, no watermark, all formats, story slides"}],"description":"Make a year in review video from your numbers in the browser."}</script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#111214;--mute:#5d6370;--line:#e3e1da;--acc:#111214;--hi:#d4ff3a;--ok:#178a4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--card:#17191c;--ink:#eef0f3;--mute:#9aa1ad;--line:#2a2d33;--acc:#eef0f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo i{display:inline-flex;align-items:flex-end;gap:3px;height:20px;padding:4px 5px;background:#111;border-radius:6px}
+.logo i b{display:block;width:4px;background:var(--hi);border-radius:2px}
+nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}
+.hero{padding:36px 0 10px}
+.hero h1{font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.035em;margin:0 0 12px;font-weight:900;max-width:16ch}
+.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:18px;margin:0;max-width:60ch}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;margin:26px 0 10px;align-items:start}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{position:static!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600}
+.sec+.sec{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+label{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat{display:grid;grid-template-columns:120px 1fr 34px;gap:8px;margin-bottom:8px}
+.x{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:10px;cursor:pointer;font-size:18px}
+.ghost{border:1px dashed var(--line);background:none;color:var(--mute);border-radius:10px;padding:9px;width:100%;cursor:pointer;font:inherit;font-size:14px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sw{height:46px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.sw span{position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-radius:50%}
+.stage{position:sticky;top:14px}
+.screen{background:#000;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;max-height:72vh;margin:0 auto}
+.screen canvas{width:100%;height:100%;object-fit:contain;display:block}
+.ctrl{display:flex;gap:10px;align-items:center;margin:12px 0}
+.ctrl input[type=range]{flex:1;padding:0;accent-color:var(--ink)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btn.sm{width:auto;padding:9px 14px;font-size:14px}
+.btn.alt{background:var(--hi);color:#111}
+.btn:disabled{opacity:.55;cursor:wait}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.pro{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.pro b{font-size:15px}
+.pro .row{display:flex;gap:8px;margin-top:10px}
+.pro .row input{flex:1}
+.badge{display:inline-block;background:var(--hi);color:#111;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:2px}
+.okmsg{color:var(--ok);font-weight:600}
+.content{max-width:760px}
+.content h2{font-size:28px;letter-spacing:-.02em;margin:48px 0 10px}
+.content h3{margin:22px 0 4px}
+.content p,.content li{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .p{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.card ul{padding-left:18px;margin:8px 0 14px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var(--mute);font-size:14px}
+progress{width:100%;height:8px;accent-color:var(--ink)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><i><b style="height:5px"></b><b style="height:9px"></b><b style="height:13px"></b></i>Year Reel</a>
+<nav><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="../">More free tools</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<h1>Your 2026, <em>in numbers</em>. As a video, in 2 minutes.</h1>
+<p>Type the numbers that made your year, pick a style, and download a recap video for Reels, TikTok, Shorts and LinkedIn. Made for small businesses, creators and freelancers. Runs in your browser, no sign up, nothing uploaded.</p>
+</section>
+
+<section class="app" id="app">
+<div class="panel">
+  <div class="sec">
+    <h3>1. Who is it for</h3>
+    <div class="pills" id="presets">
+      <button class="pill" data-p="business" aria-pressed="true">Business / brand</button>
+      <button class="pill" data-p="creator" aria-pressed="false">Creator</button>
+      <button class="pill" data-p="freelancer" aria-pressed="false">Freelancer / agency</button>
+      <button class="pill" data-p="personal" aria-pressed="false">Just me</button>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>2. The basics</h3>
+    <div class="grid2">
+      <div><label for="brand">Name or brand</label><input id="brand" maxlength="32"></div>
+      <div><label for="year">Year</label><input id="year" maxlength="9" value="2026"></div>
+    </div>
+    <div style="margin-top:10px"><label for="tagline">Opening line</label><input id="tagline" maxlength="40"></div>
+  </div>
+  <div class="sec">
+    <h3>3. Your numbers <span style="text-transform:none;letter-spacing:0">(up to 6; things like 1,284 or $48k or 4.9★ or 312% work)</span></h3>
+    <div id="stats"></div>
+    <button class="ghost" id="addStat">+ Add a number</button>
+  </div>
+  <div class="sec">
+    <h3>4. The big moment and the ending</h3>
+    <label for="highlight">Biggest moment of the year</label>
+    <textarea id="highlight" maxlength="110"></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div><label for="thanks">Closing line</label><input id="thanks" maxlength="36"></div>
+      <div><label for="handle">Handle or website</label><input id="handle" maxlength="34"></div>
+    </div>
+    <div style="margin-top:10px"><label for="logo">Logo (optional, PNG or SVG)</label><input id="logo" type="file" accept="image/*"></div>
+  </div>
+  <div class="sec">
+    <h3>5. Style</h3>
+    <div class="themes" id="themes"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label for="format">Format</label>
+        <select id="format"><option value="story">9:16 Reels, TikTok, Shorts</option><option value="square">1:1 Feed post</option><option value="portrait">4:5 Instagram / LinkedIn</option><option value="wide">16:9 YouTube, website</option></select></div>
+      <div><label for="music">Sound</label>
+        <select id="music"><option value="beat">Built-in beat</option><option value="soft">Soft pad only</option><option value="off">No sound</option></select></div>
+    </div>
+    <div style="margin-top:10px"><label for="pace">Pace</label>
+      <select id="pace"><option value="1">Normal</option><option value="0.8">Fast</option><option value="1.25">Slow</option></select></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="panel">
+    <div class="screen" id="screen"><canvas id="cv" width="1080" height="1920" aria-label="Video preview"></canvas></div>
+    <div class="ctrl">
+      <button class="btn sm" id="play">Play</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="time" style="font-size:13px;color:var(--mute);min-width:42px;text-align:right">0:00</span>
+    </div>
+    <button class="btn" id="export">Download free video (720p)</button>
+    <div id="exportProg" class="hide" style="margin-top:10px"><progress id="prog" max="1" value="0"></progress><p class="note" id="progTxt">Recording… keep this tab open and visible.</p></div>
+    <p class="note" id="fmtNote"></p>
+
+    <div class="pro" id="proBox">
+      <div><b>Year Reel HD</b><span class="badge">$12 once</span></div>
+      <p class="note" style="margin-top:4px">1080p, no watermark, every format (9:16, 1:1, 4:5, 16:9) and the stats as still images for carousels and stories. Use it for as many videos as you like.</p>
+      <div class="row"><a class="btn alt sm" id="buy" href="https://launchmotion.gumroad.com/l/yearreel" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;flex:0 0 auto">Get HD</a>
+      <input id="key" placeholder="Paste your license key" autocomplete="off"><button class="btn sm" id="unlock">Unlock</button></div>
+      <p class="note" id="keyMsg"></p>
+    </div>
+    <div class="pro hide" id="proOn">
+      <div class="okmsg">HD unlocked. Thank you!</div>
+      <button class="btn alt" id="slides" style="margin-top:10px">Download stat images (PNG)</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="content">
+<h2>How it works</h2>
+<p><b>1.</b> Pick who the video is for and type your numbers: orders shipped, new customers, videos posted, clients served, anything you are proud of. <b>2.</b> Choose a colour style and a format. <b>3.</b> Press play to watch it, then download. The video records right in your browser, so your numbers never leave your computer.</p>
+
+<h2 id="pricing">Pricing</h2>
+<div class="cards">
+  <div class="card"><div>Free</div><div class="p">$0</div><ul><li>All styles and formats</li><li>720p video</li><li>Small "Made with Year Reel" tag</li></ul></div>
+  <div class="card"><div>HD</div><div class="p">$12 <span style="font-size:15px;font-weight:500;color:var(--mute)">once</span></div><ul><li>1080p, no watermark</li><li>Unlimited videos, all formats</li><li>Stat images for carousels</li></ul><a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="https://launchmotion.gumroad.com/l/yearreel" target="_blank" rel="noopener">Get HD</a></div>
+  <div class="card"><div>Made for you</div><div class="p">$149</div><ul><li>A motion designer makes a custom recap with your brand, footage and fonts</li><li>Ready in 48 hours, 2 rounds of changes</li></ul><a class="btn" style="display:block;text-align:center;text-decoration:none" href="https://launchmotion.gumroad.com/l/recap-video" target="_blank" rel="noopener">Order</a></div>
+</div>
+
+<h2>Ideas for numbers to show</h2>
+<h3>Shops and small businesses</h3>
+<p>Orders shipped, new customers, 5-star reviews, countries or cities shipped to, best-selling product, repeat customers, cups of coffee poured, haircuts given, events hosted.</p>
+<h3>Creators</h3>
+<p>New followers, videos posted, total views, hours watched, comments, collabs, your most viewed post.</p>
+<h3>Freelancers and agencies</h3>
+<p>Clients, projects delivered, countries clients came from, repeat clients, hours of footage edited, lines of code, launches shipped.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Is it really free?</h3>
+<p>Yes. The free version has every style and format. It exports 720p with a small tag in the corner. HD removes the tag and exports 1080p.</p>
+<h3>What file do I get?</h3>
+<p>An MP4 in Chrome, Edge and Safari. Older Firefox versions save a WebM file, which YouTube and LinkedIn accept. For Instagram, use Chrome or Safari.</p>
+<h3>Why does the download take as long as the video?</h3>
+<p>The video is recorded live in your browser so nothing is uploaded to a server. Keep the tab open and visible until it finishes (about 20-30 seconds).</p>
+<h3>Can I use it for clients?</h3>
+<p>Yes. HD is a one-time purchase and you can make as many videos as you like, for yourself or for clients.</p>
+<h3>Where is my data stored?</h3>
+<p>Nowhere. Your numbers and logo stay in your browser. Your settings are saved on your own device so you can come back later.</p>
+<h3>I bought HD. Where is my key?</h3>
+<p>It is on your Gumroad receipt email and on the product page in your Gumroad library. Paste it into the box under the preview.</p>
+</section>
+</main>
+<footer><div class="wrap">Year Reel is part of <a href="../">ClipMath</a>, free tools for video editors and creators. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+
+<script>
+(()=>{
+'use strict';
+// ====== Config ======
+const GUMROAD_PRODUCT_ID = '7RwTsuSmiMkpmFb3ZohUrg==';
+const STORE_KEY='yearreel.v1';
+
+// ====== Presets ======
+const PRESETS={
+ business:{tagline:'Our year in numbers',stats:[['12,480','orders shipped'],['3,906','new customers'],['4.9★','average review'],['38','countries shipped to']],highlight:'We opened our second store and sold out the holiday collection in 6 days.',thanks:'Thank you for an amazing year',handle:'@yourbrand'},
+ creator:{tagline:'My year in numbers',stats:[['48.2k','new followers'],['212','videos posted'],['9.6M','views'],['1,880','hours watched']],highlight:'One video hit 2 million views and changed everything.',thanks:'Thanks for watching',handle:'@yourhandle'},
+ freelancer:{tagline:'A year of work, in numbers',stats:[['31','clients'],['74','projects delivered'],['9','countries'],['92%','came back for more']],highlight:'Shipped launch videos for 6 startups that went live on Product Hunt.',thanks:'Here’s to 2027',handle:'yourstudio.com'},
+ personal:{tagline:'My year, wrapped',stats:[['1,204','km walked'],['36','books read'],['12','new cities'],['1','big leap']],highlight:'Moved to a new city and started something of my own.',thanks:'Bring on next year',handle:'@me'}
+};
+const THEMES={
+ midnight:{name:'Midnight',bg:'#0b0d12',bg2:'#1a2140',ink:'#f4f5f7',mute:'#8f97ab',acc:'#d4ff3a',blob:'#3a4bff'},
+ ember:{name:'Ember',bg:'#160b10',bg2:'#4a1730',ink:'#fff3ea',mute:'#c79a8f',acc:'#ff7a3d',blob:'#ff2f6d'},
+ paper:{name:'Paper',bg:'#f4efe6',bg2:'#e9dfcc',ink:'#141414',mute:'#6b665d',acc:'#ff4d2e',blob:'#ffc94d'},
+ mint:{name:'Mint',bg:'#06231c',bg2:'#0c4a3b',ink:'#eafff6',mute:'#86b8a8',acc:'#7dffc9',blob:'#00c38a'},
+ mono:{name:'Mono',bg:'#0a0a0a',bg2:'#262626',ink:'#ffffff',mute:'#9a9a9a',acc:'#ffffff',blob:'#555555'}
+};
+const FORMATS={story:[1080,1920],square:[1080,1080],portrait:[1080,1350],wide:[1920,1080]};
+const FMT_RATIO={story:'9/16',square:'1/1',portrait:'4/5',wide:'16/9'};
+
+// ====== State ======
+let S={preset:'business',brand:'Your Brand',year:'2026',theme:'midnight',format:'story',music:'beat',pace:1,...clone(PRESETS.business)};
+let pro=false, logoImg=null;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+try{const saved=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(saved&&saved.S){S={...S,...saved.S};pro=!!saved.pro&&!!saved.key;}}catch(e){}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify({S,pro,key:pro?(localStorage.getItem(STORE_KEY+'.key')||'1'):''}))}catch(e){}}
+
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d');
+
+// ====== Form wiring ======
+function renderStatsForm(){
+  const box=$('stats');box.innerHTML='';
+  S.stats.forEach((s,i)=>{
+    const row=document.createElement('div');row.className='stat';
+    row.innerHTML=`<input aria-label="Number ${i+1}" maxlength="10" value="${esc(s[0])}"><input aria-label="Label ${i+1}" maxlength="30" value="${esc(s[1])}"><button class="x" aria-label="Remove">×</button>`;
+    const [a,b,x]=row.children;
+    a.oninput=()=>{S.stats[i][0]=a.value;changed()};
+    b.oninput=()=>{S.stats[i][1]=b.value;changed()};
+    x.onclick=()=>{S.stats.splice(i,1);renderStatsForm();changed()};
+    box.appendChild(row);
+  });
+  $('addStat').style.display=S.stats.length>=6?'none':'';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fillForm(){
+  for(const k of ['brand','year','tagline','highlight','thanks','handle']) $(k).value=S[k]||'';
+  $('format').value=S.format;$('music').value=S.music;$('pace').value=String(S.pace);
+  document.querySelectorAll('#presets .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.preset));
+  renderStatsForm();renderThemes();
+}
+for(const k of ['brand','year','tagline','highlight','thanks','handle']) $(k).addEventListener('input',e=>{S[k]=e.target.value;changed()});
+$('format').onchange=e=>{S.format=e.target.value;changed()};
+$('music').onchange=e=>{S.music=e.target.value;save()};
+$('pace').onchange=e=>{S.pace=parseFloat(e.target.value);changed()};
+$('addStat').onclick=()=>{if(S.stats.length<6){S.stats.push(['100','something you did']);renderStatsForm();changed()}};
+document.querySelectorAll('#presets .pill').forEach(b=>b.onclick=()=>{
+  const p=b.dataset.p;const brand=S.brand;S={...S,preset:p,...clone(PRESETS[p])};S.brand=brand;fillForm();changed();
+});
+function renderThemes(){
+  const box=$('themes');box.innerHTML='';
+  Object.entries(THEMES).forEach(([k,t])=>{
+    const b=document.createElement('button');b.className='sw';b.title=t.name;b.setAttribute('aria-label',t.name+' style');
+    b.style.background=`linear-gradient(135deg,${t.bg} 0 55%,${t.bg2})`;b.setAttribute('aria-pressed',k===S.theme);
+    b.innerHTML=`<span style="background:${t.acc}"></span>`;b.onclick=()=>{S.theme=k;renderThemes();changed()};box.appendChild(b);
+  });
+}
+$('logo').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const img=new Image();
+  img.onload=()=>{logoImg=img;changed()};img.src=URL.createObjectURL(f);
+};
+
+// ====== Number parsing ======
+function parseVal(str){
+  str=String(str||'').trim();
+  const m=str.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  if(!m) return {pre:'',num:null,dec:0,comma:false,suf:'',raw:str};
+  const n=m[2];const dec=(n.split('.')[1]||'').length;
+  return {pre:m[1],num:parseFloat(n.replace(/,/g,'')),dec,comma:n.includes(','),suf:m[3],raw:str};
+}
+function fmtVal(p,k){
+  if(p.num===null) return p.raw;
+  let v=p.num*k;let s=v.toFixed(p.dec);
+  if(p.comma){const [a,b]=s.split('.');s=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b?'.'+b:'');}
+  return p.pre+s+p.suf;
+}
+
+// ====== Easing ======
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eOutExpo=t=>t>=1?1:1-Math.pow(2,-10*t);
+const eOutCubic=t=>1-Math.pow(1-t,3);
+const eInCubic=t=>t*t*t;
+const eInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eOutBack=t=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+
+// ====== Timeline ======
+function timeline(){
+  const p=S.pace||1;const sc=[];
+  sc.push({type:'intro',dur:3.0*p});
+  S.stats.filter(s=>(s[0]||'').trim()||(s[1]||'').trim()).forEach((s,i,arr)=>sc.push({type:'stat',dur:2.7*p,i,n:arr.length,val:parseVal(s[0]),label:s[1]}));
+  if((S.highlight||'').trim()) sc.push({type:'high',dur:3.6*p});
+  sc.push({type:'outro',dur:3.4*p});
+  let t=0;for(const s of sc){s.start=t;t+=s.dur}
+  return {scenes:sc,total:t};
+}
+let TL=timeline();
+
+// ====== Grain ======
+const grain=document.createElement('canvas');grain.width=grain.height=256;
+(()=>{const g=grain.getContext('2d');const d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)})();
+
+// ====== Drawing ======
+let W=1080,H=1920,U=1,M=90;
+function setSize(w,h){cv.width=w;cv.height=h;W=w;H=h;U=Math.min(w,h)/1080;M=Math.round(84*U*(w>h?1.3:1))}
+function font(w,size,fam){return `${w} ${Math.round(size)}px ${fam==='serif'?'"Instrument Serif",Georgia,serif':'"Inter Tight",system-ui,sans-serif'}`}
+function fitSize(text,w,start,weight,fam){let s=start;ctx.font=font(weight,s,fam);while(ctx.measureText(text).width>w&&s>12){s*=.94;ctx.font=font(weight,s,fam)}return s}
+function wrap(text,maxW){const words=String(text).split(/\s+/);const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+
+// Text that rises out of a mask
+function riseText(text,x,y,size,weight,color,prog,opts={}){
+  const fam=opts.fam;ctx.font=font(weight,size,fam);ctx.textBaseline='alphabetic';ctx.textAlign=opts.align||'left';
+  const asc=size*.95,desc=size*.3;const off=(1-eOutExpo(prog))*(asc+desc);
+  ctx.save();ctx.beginPath();ctx.rect(-10,y-asc-4,W+20,asc+desc+8);ctx.clip();
+  ctx.fillStyle=color;ctx.globalAlpha*=clamp(prog*3);ctx.fillText(text,x,y+off);ctx.restore();
+}
+
+function background(T,t,sceneIdx){
+  ctx.fillStyle=T.bg;ctx.fillRect(0,0,W,H);
+  // drifting blobs
+  const blobs=[[.2,.25,.75,T.blob,.55],[.85,.8,.65,T.bg2,.9],[.7,.15,.45,T.acc,.12]];
+  blobs.forEach(([bx,by,r,c,a],k)=>{
+    const x=(bx+Math.sin(t*.35+k*2)*.06)*W,y=(by+Math.cos(t*.28+k)*.05)*H,R=r*Math.max(W,H);
+    const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,hexA(c,a));g.addColorStop(1,hexA(c,0));
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  });
+  // grain
+  ctx.save();ctx.globalAlpha=.07;ctx.globalCompositeOperation='overlay';
+  const ox=Math.floor(t*30)%7*37,oy=Math.floor(t*30)%5*53;
+  for(let x=-ox;x<W;x+=256)for(let y=-oy;y<H;y+=256)ctx.drawImage(grain,x,y);
+  ctx.restore();
+}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+
+function storyBars(T,t){
+  const n=TL.scenes.length,gap=8*U,top=M*.55,x0=M,w=(W-2*M-gap*(n-1))/n,h=Math.max(3,5*U);
+  TL.scenes.forEach((s,i)=>{
+    const x=x0+i*(w+gap);ctx.fillStyle=hexA(T.ink,.22);roundRect(x,top,w,h,h/2);ctx.fill();
+    const p=clamp((t-s.start)/s.dur);if(p>0){ctx.fillStyle=T.ink;roundRect(x,top,w*p,h,h/2);ctx.fill()}
+  });
+}
+function roundRect(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,Math.max(0,w),h,r);else ctx.rect(x,y,Math.max(0,w),h)}
+
+function topLine(T,alpha){
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=font(600,30*U);ctx.fillStyle=T.mute;ctx.textBaseline='top';ctx.textAlign='left';
+  ctx.fillText((S.brand||'').toUpperCase(),M,M*.55+24*U);ctx.textAlign='right';ctx.fillText(S.year||'',W-M,M*.55+24*U);ctx.restore();
+}
+
+// scene exit: everything slides up and fades
+function exitFactor(lt,dur){const e=seg(lt,dur-.38,dur);return eInCubic(e)}
+
+function drawIntro(T,lt,dur){
+  const ex=exitFactor(lt,dur);ctx.save();ctx.translate(0,-ex*120*U);ctx.globalAlpha=1-ex;
+  const wide=W>H;const year=String(S.year||'');
+  // year
+  const ys=fitSize(year,W-2*M,(wide?420:500)*U,900);
+  const yBase=wide?H*.62:H*.56;
+  // per-letter rise
+  ctx.font=font(900,ys);ctx.textBaseline='alphabetic';
+  let x=(W-ctx.measureText(year).width)/2;
+  [...year].forEach((ch,i)=>{const p=seg(lt,.15+i*.08,.95+i*.08);const cw=ctx.measureText(ch).width;
+    ctx.save();ctx.beginPath();ctx.rect(x-4,yBase-ys*.8,cw+8,ys*.85);ctx.clip();
+    ctx.fillStyle=i===year.length-1?T.acc:T.ink;ctx.fillText(ch,x,yBase+(1-eOutExpo(p))*ys*.85);ctx.restore();x+=cw});
+  // tagline (serif italic)
+  const tl=S.tagline||'';const tsz=fitSize(tl,W-2*M,(wide?78:92)*U,400,'serif');
+  ctx.font=font('italic 400',tsz,'serif');
+  riseText(tl,W/2,yBase+tsz*1.35,tsz,'italic 400',T.ink,seg(lt,.75,1.5),{align:'center',fam:'serif'});
+  // brand
+  const bs=fitSize(S.brand||'',W-2*M,44*U,600);
+  riseText(S.brand||'',W/2,yBase-ys*.82-bs*.6,bs,600,T.mute,seg(lt,.05,.7),{align:'center'});
+  // logo
+  if(logoImg){const p=eOutBack(seg(lt,.1,.8));const lh=110*U*p;const lw=lh*logoImg.width/logoImg.height;
+    ctx.globalAlpha*=clamp(p);ctx.drawImage(logoImg,(W-lw)/2,yBase-ys*.82-bs*2-lh-20*U,lw,lh)}
+  ctx.restore();
+}
+
+function drawStat(T,lt,dur,sc){
+  const ex=exitFactor(lt,dur);ctx.save();ctx.translate(0,-ex*140*U);ctx.globalAlpha=1-ex;
+  const wide=W>H;
+  const idx=String(sc.i+1).padStart(2,'0')+' / '+String(sc.n).padStart(2,'0');
+  const finalTxt=fmtVal(sc.val,1);
+  const ns=fitSize(finalTxt,W-2*M,(wide?300:330)*U,900);
+  const ls0=fitSize(sc.label||'',W-2*M,(wide?70:84)*U,500,'serif');ctx.font=font('italic 400',ls0,'serif');
+  const nl=Math.min(2,wrap(sc.label||'',W-2*M).length)||1;
+  const above=ns*.75+90*U, below=46*U+ls0*1.25*nl;
+  const cy=H*.53+(above-below)/2;
+  // giant faint index numeral
+  ctx.save();ctx.font=font(900,(wide?620:760)*U);ctx.textAlign='right';ctx.textBaseline='alphabetic';
+  ctx.globalAlpha*=.06*clamp(seg(lt,0,.6));ctx.fillStyle=T.ink;ctx.fillText(String(sc.i+1).padStart(2,'0'),W-M*.6+(1-eOutCubic(seg(lt,0,2.7)))*60*U,H-M*.9);ctx.restore();
+  // index
+  riseText(idx,M,cy-ns*.75-50*U,34*U,600,T.mute,seg(lt,0,.5));
+  // number count
+  const p=eOutExpo(seg(lt,.12,1.6));
+  const txt=fmtVal(sc.val,p);
+  ctx.save();ctx.beginPath();ctx.rect(0,cy-ns*.85,W,ns*1.05);ctx.clip();
+  ctx.font=font(900,ns);ctx.fillStyle=T.ink;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  const rise=(1-eOutExpo(seg(lt,.05,.7)))*ns;
+  ctx.fillText(txt,M,cy+rise);ctx.restore();
+  // accent bar
+  const bp=eOutCubic(seg(lt,.45,1.25));ctx.font=font(900,ns);const bw=Math.min(W-2*M,ctx.measureText(finalTxt).width);
+  ctx.fillStyle=T.acc;roundRect(M,cy+30*U,bw*bp,16*U,8*U);ctx.fill();
+  // label
+  const ls=fitSize(sc.label||'',W-2*M,(wide?70:84)*U,500,'serif');
+  ctx.font=font('italic 400',ls,'serif');
+  const lines=wrap(sc.label||'',W-2*M).slice(0,2);
+  lines.forEach((ln,k)=>riseText(ln,M,cy+30*U+16*U+ls*1.25*(k+1),ls,'italic 400',T.ink,seg(lt,.55+k*.08,1.3+k*.08),{fam:'serif'}));
+  ctx.restore();
+}
+
+function drawHigh(T,lt,dur){
+  const ex=exitFactor(lt,dur);ctx.save();ctx.translate(0,-ex*120*U);ctx.globalAlpha=1-ex;
+  const wide=W>H;
+  const size=(wide?76:88)*U;ctx.font=font(800,size);
+  let lines=wrap(S.highlight||'',W-2*M);let s=size;
+  while(lines.length>5&&s>30){s*=.92;ctx.font=font(800,s);lines=wrap(S.highlight||'',W-2*M)}
+  const top=H*.53-(s*1.5+lines.length*s*1.12)/2;
+  riseText('THE BIG MOMENT',M,top,34*U,600,T.acc,seg(lt,0,.5));
+  const y0=top+s*1.5;
+  lines.forEach((ln,k)=>riseText(ln,M,y0+k*s*1.12,s,800,T.ink,seg(lt,.15+k*.12,.95+k*.12)));
+  ctx.restore();
+}
+
+function drawOutro(T,lt,dur){
+  ctx.save();const fade=1-eInCubic(seg(lt,dur-.5,dur));ctx.globalAlpha=fade;
+  const wide=W>H;const cy=wide?H*.5:H*.48;
+  const th=S.thanks||'';const ts=fitSize(th,W-2*M,(wide?110:120)*U,400,'serif');
+  ctx.font=font('italic 400',ts,'serif');
+  const lines=wrap(th,W-2*M).slice(0,3);
+  lines.forEach((ln,k)=>riseText(ln,W/2,cy+(k-(lines.length-1)/2)*ts*1.05,ts,'italic 400',T.ink,seg(lt,.1+k*.1,.9+k*.1),{align:'center',fam:'serif'}));
+  // handle pill
+  const hp=eOutBack(seg(lt,.7,1.3));const hs=40*U;ctx.font=font(700,hs);
+  const hw=ctx.measureText(S.handle||'').width+60*U,hh=hs*1.9;
+  if(S.handle){ctx.save();ctx.globalAlpha*=clamp(hp);const yy=cy+lines.length*ts*.6+60*U;
+    ctx.translate(W/2,yy+hh/2);ctx.scale(.85+.15*hp,.85+.15*hp);
+    ctx.fillStyle=T.acc;roundRect(-hw/2,-hh/2,hw,hh,hh/2);ctx.fill();
+    ctx.fillStyle=lum(T.acc)>.55?'#111':'#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(S.handle,0,2*U);ctx.restore()}
+  if(logoImg){const lh=90*U;const lw=lh*logoImg.width/logoImg.height;ctx.globalAlpha=fade*clamp(seg(lt,.9,1.4));
+    ctx.drawImage(logoImg,(W-lw)/2,cy-lines.length*ts*.6-lh-50*U,lw,lh)}
+  // big year in corner
+  ctx.globalAlpha=fade*.9*clamp(seg(lt,.3,1));ctx.font=font(900,40*U);ctx.fillStyle=T.mute;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.fillText((S.brand||'')+' · '+(S.year||''),W/2,H-M*1.1);
+  ctx.restore();
+}
+function lum(hex){const n=parseInt(hex.slice(1),16);return (.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255}
+
+function watermark(T){
+  const s=24*U;ctx.save();ctx.font=font(600,s);const txt='Made with Year Reel';const w=ctx.measureText(txt).width+36*U,h=s*2;
+  const x=W-M-w,y=H-M*.55-h;ctx.globalAlpha=.85;ctx.fillStyle=hexA('#000000',.45);roundRect(x,y,w,h,h/2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(txt,x+w/2,y+h/2+U);ctx.restore();
+}
+
+function render(t,opts={}){
+  const T=THEMES[S.theme]||THEMES.midnight;
+  background(T,t);
+  let si=TL.scenes.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(si<0)si=TL.scenes.length-1;
+  const sc=TL.scenes[si];const lt=t-sc.start;
+  if(sc.type==='intro')drawIntro(T,lt,sc.dur);
+  else if(sc.type==='stat')drawStat(T,lt,sc.dur,sc);
+  else if(sc.type==='high')drawHigh(T,lt,sc.dur);
+  else drawOutro(T,lt,sc.dur);
+  storyBars(T,t);topLine(T,sc.type==='intro'?clamp(seg(lt,.6,1.2)):1);
+  if(opts.watermark)watermark(T);
+}
+
+// ====== Preview player ======
+let playing=false,t0=0,tNow=0,raf=0;
+function previewSize(){const [w,h]=FORMATS[S.format];const k=540/Math.min(w,h);setSize(Math.round(w*k),Math.round(h*k));$('screen').style.aspectRatio=FMT_RATIO[S.format]}
+function frame(){
+  if(playing){tNow=(performance.now()-t0)/1000;if(tNow>=TL.total){tNow=TL.total;playing=false;$('play').textContent='Replay';stopAudio()}}
+  render(Math.min(tNow,TL.total-.001),{watermark:!pro});
+  $('scrub').value=Math.round(tNow/TL.total*1000);$('time').textContent=fmtT(tNow);
+  if(playing)raf=requestAnimationFrame(frame);
+}
+function fmtT(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+$('play').onclick=()=>{
+  if(playing){playing=false;$('play').textContent='Play';stopAudio();return}
+  if(tNow>=TL.total-.05)tNow=0;playing=true;t0=performance.now()-tNow*1000;$('play').textContent='Pause';
+  startAudio(null,tNow);cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+};
+$('scrub').oninput=e=>{tNow=e.target.value/1000*TL.total;if(playing){t0=performance.now()-tNow*1000;stopAudio();startAudio(null,tNow)}else frame()};
+let chTimer=0;
+function changed(){TL=timeline();save();previewSize();
+  $('fmtNote').textContent=`${Math.round(TL.total)} seconds · ${S.format==='wide'?'1920×1080':FORMATS[S.format].join('×')} in HD`;
+  if(!playing){clearTimeout(chTimer);chTimer=setTimeout(()=>{if(tNow<.5)tNow=Math.min(TL.total*.0+2.2,TL.total);frame()},30)}}
+
+// ====== Audio (generated, royalty free) ======
+let AC=null,audioNodes=[];
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();return AC}
+function stopAudio(){audioNodes.forEach(n=>{try{n.stop()}catch(e){}});audioNodes=[]}
+function noiseBuf(a){const b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function startAudio(dest,from){
+  if(S.music==='off')return;const a=ac();if(a.state==='suspended')a.resume();
+  const out=a.createGain();out.gain.value=.9;out.connect(dest||a.destination);
+  const comp=a.createDynamicsCompressor();comp.connect(out);
+  const nb=noiseBuf(a);const bpm=104,beat=60/bpm;const now=a.currentTime+.05;const total=TL.total;
+  const chords=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]]; // Am F C G
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  const masterEnd=now+(total-from);
+  for(let bt=0;bt*beat<total;bt++){
+    const tt=bt*beat-from;if(tt<-beat*4)continue;const at=now+Math.max(0,tt);
+    // pad: one chord per 4 beats
+    if(bt%4===0&&tt>-beat*4){const ch=chords[(bt/4)%4];ch.forEach(m=>{
+      const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+      const g=a.createGain();const st=now+Math.max(0,tt),en=Math.min(now+tt+beat*4,masterEnd);if(en<=st)return;
+      g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.035,st+.25);g.gain.setValueAtTime(.035,Math.max(st+.26,en-.3));g.gain.linearRampToValueAtTime(0,en);
+      o.connect(f);f.connect(g);g.connect(comp);o.start(st);o.stop(en+.05);audioNodes.push(o)})}
+    if(tt<0||S.music!=='beat')continue;
+    if(at>masterEnd-.4)continue;
+    if(bt%2===0){const o=a.createOscillator();const g=a.createGain();o.frequency.setValueAtTime(140,at);o.frequency.exponentialRampToValueAtTime(42,at+.14);
+      g.gain.setValueAtTime(.9,at);g.gain.exponentialRampToValueAtTime(.001,at+.32);o.connect(g);g.connect(comp);o.start(at);o.stop(at+.35);audioNodes.push(o)}
+    if(bt%4===2){const s=a.createBufferSource();s.buffer=nb;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=a.createGain();
+      g.gain.setValueAtTime(.35,at);g.gain.exponentialRampToValueAtTime(.001,at+.18);s.connect(f);f.connect(g);g.connect(comp);s.start(at);s.stop(at+.2);audioNodes.push(s)}
+    [0,.5].forEach(off=>{const ht=at+off*beat;const s=a.createBufferSource();s.buffer=nb;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=7500;const g=a.createGain();
+      g.gain.setValueAtTime(off?.07:.11,ht);g.gain.exponentialRampToValueAtTime(.001,ht+.05);s.connect(f);f.connect(g);g.connect(comp);s.start(ht);s.stop(ht+.06);audioNodes.push(s)});
+  }
+  // whoosh on each scene change
+  TL.scenes.forEach(sc=>{const tt=sc.start-from-.3;if(tt<0||sc.start===0)return;const at=now+tt;
+    const s=a.createBufferSource();s.buffer=nb;const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;
+    f.frequency.setValueAtTime(400,at);f.frequency.exponentialRampToValueAtTime(5000,at+.35);const g=a.createGain();
+    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.18,at+.25);g.gain.linearRampToValueAtTime(0,at+.42);
+    s.connect(f);f.connect(g);g.connect(comp);s.start(at);s.stop(at+.45);audioNodes.push(s)});
+}
+
+// ====== Export ======
+function pickMime(){
+  const c=['video/mp4;codecs="avc1.640028,mp4a.40.2"','video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return '';
+}
+async function exportVideo(){
+  if(!window.MediaRecorder||!cv.captureStream){alert('This browser cannot record video. Please use Chrome, Edge or Safari.');return}
+  const btn=$('export');btn.disabled=true;playing=false;stopAudio();cancelAnimationFrame(raf);
+  await document.fonts.ready;
+  const [w,h]=FORMATS[S.format];const k=pro?1:(2/3);setSize(Math.round(w*k/2)*2,Math.round(h*k/2)*2);
+  const stream=cv.captureStream(30);
+  let dest=null;if(S.music!=='off'){const a=ac();if(a.state==='suspended')await a.resume();dest=a.createMediaStreamDestination();dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
+  const mime=pickMime();const rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:pro?10e6:5e6,audioBitsPerSecond:160e3});
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  $('exportProg').classList.remove('hide');
+  const done=new Promise(r=>rec.onstop=r);
+  render(0,{watermark:!pro});rec.start(250);startAudio(dest,0);
+  const start=performance.now();
+  await new Promise(res=>{const loop=()=>{const t=(performance.now()-start)/1000;
+    render(Math.min(t,TL.total-.001),{watermark:!pro});$('prog').value=t/TL.total;
+    if(t<TL.total+.25)requestAnimationFrame(loop);else res()};requestAnimationFrame(loop)});
+  rec.stop();await done;stopAudio();
+  const type=(mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});
+  const ext=type.includes('mp4')?'mp4':'webm';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`${slug(S.brand)}-${slug(S.year)}-recap-${S.format}${pro?'-hd':''}.${ext}`;document.body.appendChild(a);a.click();a.remove();
+  $('progTxt').textContent=`Done. Saved as .${ext}.`+(pro?'':' Want it in 1080p with no tag? Get HD below.');
+  btn.disabled=false;previewSize();tNow=TL.total;frame();
+  setTimeout(()=>{$('exportProg').classList.add('hide');$('progTxt').textContent='Recording… keep this tab open and visible.'},9000);
+}
+function slug(s){return String(s||'video').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'video'}
+$('export').onclick=exportVideo;
+
+// ====== Stat slides (HD) ======
+$('slides').onclick=async()=>{
+  const [w,h]=FORMATS[S.format];setSize(w,h);await document.fonts.ready;
+  for(const sc of TL.scenes){const t=sc.start+sc.dur-.42;render(t,{watermark:false});
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=`${slug(S.brand)}-${sc.type}${sc.i!=null?'-'+(sc.i+1):''}.png`;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350))}
+  previewSize();frame();
+};
+
+// ====== License ======
+function setPro(on){pro=on;$('proBox').classList.toggle('hide',on);$('proOn').classList.toggle('hide',!on);
+  $('export').textContent=on?'Download HD video (1080p)':'Download free video (720p)';save();if(!playing)frame()}
+$('unlock').onclick=async()=>{
+  const key=$('key').value.trim();const msg=$('keyMsg');if(!key){msg.textContent='Paste the license key from your Gumroad receipt.';return}
+  msg.textContent='Checking…';
+  try{
+    const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'false'})});
+    const j=await r.json();
+    if(j.success&&!(j.purchase&&(j.purchase.refunded||j.purchase.chargebacked))){try{localStorage.setItem(STORE_KEY+'.key',key)}catch(e){}setPro(true);msg.textContent=''}
+    else msg.textContent='That key did not work. Check it against your Gumroad receipt, or reply to the receipt email for help.';
+  }catch(e){msg.textContent='Could not reach the license server. Check your connection and try again.'}
+};
+
+// ====== Init ======
+fillForm();setPro(pro);
+document.fonts.load('900 100px "Inter Tight"').then(()=>document.fonts.load('italic 400 100px "Instrument Serif"')).finally(()=>{tNow=1.6;changed();frame()});
+changed();
+})();
+</script>
+</body>
+</html>
