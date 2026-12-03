@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Address Label Maker: print Christmas card labels from Excel, Sheets or Numbers</title>
+<meta name="description" content="Turn your address list into print-ready Avery 5160, 5163, 5167 and A4 L7160 label sheets in a minute. Paste from Excel, Google Sheets or Numbers, or upload a CSV. No mail merge, no sign up, your list never leaves your browser.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/address-labels/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="LabelSheet: address list to printable labels in a minute">
+<meta property="og:description" content="Paste your holiday card list, pick your Avery sheet, download a print-ready PDF. No Word mail merge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/address-labels/">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/address-labels/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231f4d3a%22/><rect x=%2218%22 y=%2224%22 width=%2264%22 height=%2222%22 rx=%225%22 fill=%22%23fff%22/><rect x=%2218%22 y=%2254%22 width=%2264%22 height=%2222%22 rx=%225%22 fill=%22%23f3c969%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LabelSheet address label maker","url":"https://adityacol.github.io/clipmath/address-labels/","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Up to 30 addresses per PDF"},{"@type":"Offer","price":"9","priceCurrency":"USD","description":"Unlimited addresses, one-time payment"}],"description":"Turn a spreadsheet of addresses into print-ready Avery-compatible label sheets in the browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I print Avery 5160 labels from Excel without mail merge?","acceptedAnswer":{"@type":"Answer","text":"Copy your address rows in Excel (including the header row), paste them into LabelSheet, choose Avery 5160 and download the PDF. Print it at 100% / Actual size on your label sheet. No Word mail merge needed."}},
+{"@type":"Question","name":"Can I print address labels from Apple Numbers on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. Numbers has no mail merge, but you can select your table in Numbers, copy it and paste it into LabelSheet, or export it as CSV and upload it. You get a PDF laid out for your Avery sheet."}},
+{"@type":"Question","name":"Is my address list uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The labels are built in your browser. Your list is never sent to a server."}},
+{"@type":"Question","name":"Why are my labels slightly off when I print?","acceptedAnswer":{"@type":"Answer","text":"Make sure the print dialog is set to 100% or Actual size, not Fit to page. If your printer still shifts the page, use the nudge setting to move everything a millimetre or two."}}]}</script>
+<style>
+@font-face{font-family:"LS Playfair";src:url(vendor/playfair.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"LS Script";src:url(vendor/dancing.ttf) format("truetype");font-display:swap}
+:root{--bg:#f7f5ef;--card:#fff;--ink:#16211c;--mute:#5b6660;--line:#e2ded3;--acc:#1f4d3a;--acc2:#f3c969;--soft:#eef3ef;--warn:#9a3b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1412;--card:#171e1b;--ink:#ecf1ee;--mute:#9daaa3;--line:#2a3430;--acc:#8fd1ae;--soft:#1c2723;--warn:#f0a585}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo i{display:inline-grid;gap:3px;padding:5px;background:#1f4d3a;border-radius:6px}
+.logo i b{display:block;width:16px;height:5px;border-radius:2px;background:#fff}.logo i b+b{background:#f3c969}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+.hero{padding:34px 0 6px}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.03;letter-spacing:-.035em;margin:0 0 12px;font-weight:800;max-width:18ch}
+.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--acc)}
+.hero p{color:var(--mute);font-size:18px;margin:0;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:24px;margin:24px 0 10px;align-items:start}
+@media (max-width:940px){.app{grid-template-columns:1fr}.stage{position:static!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:0 0 12px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--card);font-size:14px}
+textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{min-height:160px;resize:vertical;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+label{font-size:14px;color:var(--mute);display:block}
+label>input,label>select{margin-top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn.big{padding:13px 18px;font-size:17px;width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.check{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);margin-top:10px}
+.check input{width:auto}
+.status{font-size:14px;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--soft)}
+.status.warn{color:var(--warn)}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cols button{font:500 13px ui-monospace,Menlo,monospace;border:1px dashed var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer}
+.stage{position:sticky;top:14px}
+.paper{background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.10);overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.pager{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font-size:14px;color:var(--mute)}
+.pager .btn{padding:5px 10px}
+.pro{display:none;font-size:13px;background:var(--acc2);color:#3b2a00;border-radius:99px;padding:2px 9px;font-weight:700}
+.is-pro .pro{display:inline-block}
+.unlock{margin-top:12px;font-size:14px}
+.unlock summary{cursor:pointer;color:var(--mute)}
+.unlock .tools input{flex:1;min-width:180px}
+section.info{padding:34px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 14px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.price.hl{border:2px solid var(--acc)}
+.price h3{margin:0;font-size:18px}.price .amt{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.price .amt small{font-size:15px;font-weight:500;color:var(--mute)}
+.price ul{padding-left:18px;margin:10px 0 16px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid3 h3{margin:0 0 6px;font-size:16px}.grid3 p{margin:0;color:var(--mute);font-size:15px}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{color:var(--mute);margin:8px 0 0}
+table.sheets{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:12px;overflow:hidden}
+table.sheets td,table.sheets th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.tablewrap{overflow-x:auto}
+@media (max-width:600px){table.sheets td:nth-child(2),table.sheets th:nth-child(2){display:none}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./"><i><b></b><b></b></i>LabelSheet <span class="pro">Unlimited</span></a>
+<nav><a href="#sheets">Label sheets</a><a href="#pricing" class="keep">Pricing</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Your address list to <em>printable labels</em> in a minute</h1>
+<p>Paste your holiday card list from Excel, Google Sheets or Numbers. Pick your Avery sheet. Download a PDF that lines up. No Word mail merge, no sign up, and your list never leaves your browser.</p>
+<div class="chips"><span>Avery 5160 · 5163 · 5167 and more</span><span>A4 L7160 · L7163 · L7651</span><span>"The Smith Family" in one click</span><span>Start on a half-used sheet</span></div>
+</div>
+
+<div class="app">
+<div>
+<div class="panel">
+<p class="step"><b>1</b>Add your addresses</p>
+<textarea id="input" spellcheck="false" placeholder="Paste rows copied from Excel, Google Sheets or Numbers (with the header row), or one address per block:
+
+Jane Smith
+12 Oak Street
+Portland, OR 97201
+
+Bob and Lisa Chen
+45 Elm Ave, Apt 3
+Austin, TX 78701"></textarea>
+<div class="tools">
+<label class="btn" style="color:var(--ink)">Upload CSV or Excel<input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls,.numbers" hidden></label>
+<button class="btn" id="sample" type="button">Try a sample list</button>
+<button class="btn" id="clear" type="button">Clear</button>
+</div>
+<label class="check"><input type="checkbox" id="hasHeader" checked> First row is column names</label>
+<div id="parseStatus" class="status">Waiting for your list.</div>
+</div>
+
+<div class="panel" id="formatPanel">
+<p class="step"><b>2</b>How each label reads</p>
+<p class="note" style="margin-top:0">Each line of the box below is one line on the label. Click a column to insert it. Empty lines are dropped automatically, so a missing Apt number leaves no gap.</p>
+<div class="cols" id="cols"></div>
+<textarea id="format" spellcheck="false" style="min-height:118px"></textarea>
+<div class="tools">
+<button class="btn" type="button" id="famBtn">Name as "The Smith Family"</button>
+<button class="btn" type="button" id="resetFmt">Reset</button>
+</div>
+<label class="check"><input type="checkbox" id="upper"> ALL CAPS (the post office's preferred style)</label>
+</div>
+
+<div class="panel">
+<p class="step"><b>3</b>Label sheet and style</p>
+<div class="row">
+<label>Label sheet<select id="tpl"></select></label>
+<label>Font<select id="font">
+<option value="helvetica">Clean (Helvetica)</option>
+<option value="times">Classic (Times)</option>
+<option value="playfair">Elegant (Playfair)</option>
+<option value="courier">Typewriter (Courier)</option>
+</select></label>
+</div>
+<div class="row">
+<label>Max text size (pt)<input type="number" id="size" min="6" max="28" step="0.5" value="11"></label>
+<label>Align<select id="align"><option value="center">Center</option><option value="left">Left</option></select></label>
+<label>First line<select id="first"><option value="normal">Same as the rest</option><option value="bold">Bold</option><option value="script">Script (handwritten look)</option></select></label>
+</div>
+<div class="row">
+<label>Start at label #<input type="number" id="start" min="1" value="1"></label>
+<label>Copies of each address<input type="number" id="copies" min="1" max="100" value="1"></label>
+<label>Return address mode<select id="mode"><option value="list">Off: one label per address</option><option value="fill">On: fill a sheet with the first address</option></select></label>
+</div>
+<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mute);font-size:14.5px">Printer alignment (only if your test print is off)</summary>
+<div class="row">
+<label>Move right (mm)<input type="number" id="dx" step="0.5" value="0"></label>
+<label>Move down (mm)<input type="number" id="dy" step="0.5" value="0"></label>
+<label>Inner padding (mm)<input type="number" id="pad" step="0.5" min="0" value="2"></label>
+</div>
+</details>
+<label class="check"><input type="checkbox" id="outline"> Print label outlines (for a test print on plain paper)</label>
+</div>
+</div>
+
+<div class="stage" id="stage">
+<div class="paper"><canvas id="cv" width="850" height="1100" aria-label="Preview of the label sheet"></canvas></div>
+<div class="pager"><button class="btn" id="prev" type="button">‹</button><span id="pageInfo">Page 1 of 1</span><button class="btn" id="next" type="button">›</button></div>
+<button class="btn primary big" id="dl" type="button">Download PDF</button>
+<p class="note" id="limitNote"></p>
+<p class="note">Print at <b>100% / Actual size</b>, not "Fit to page". Do one test page on plain paper first and hold it against a label sheet.</p>
+<details class="unlock" id="unlockBox"><summary>Already bought Unlimited? Enter your key</summary>
+<div class="tools"><input id="key" placeholder="License key from your receipt email" autocomplete="off"><button class="btn" id="keyBtn" type="button">Unlock</button></div>
+<p class="note" id="keyMsg"></p>
+</details>
+</div>
+</div>
+
+<section class="info" id="pricing">
+<h2>Pricing</h2>
+<div class="prices">
+<div class="price"><h3>Free</h3><div class="amt">$0</div>
+<ul><li>Up to 30 addresses per PDF</li><li>Every label sheet, font and option</li><li>Return address labels (a full sheet of one address)</li></ul>
+<a class="btn" href="#">Start above</a></div>
+<div class="price hl"><h3>Unlimited</h3><div class="amt">$9 <small>one time</small></div>
+<ul><li>Your whole list, any number of pages</li><li>Every label sheet, font and option</li><li>Use it every year. No subscription</li></ul>
+<a class="btn primary" id="buyBtn" href="https://launchmotion.gumroad.com/l/labelsheet" target="_blank" rel="noopener">Get Unlimited for $9</a>
+<p class="note">Pay once on Gumroad, then paste the key from your receipt into the "Enter your key" box. 30-day refund if it does not work for your sheets.</p></div>
+</div>
+</section>
+
+<section class="info">
+<h2>How it works</h2>
+<div class="grid3">
+<div><h3>1. Copy your list</h3><p>Select your rows in Excel, Google Sheets or Numbers, including the header row, and paste. Or upload a CSV or .xlsx file. Typed lists work too: leave a blank line between addresses.</p></div>
+<div><h3>2. Check the preview</h3><p>LabelSheet finds the name, street, city, state and ZIP columns and shrinks long lines to fit. Change how labels read in step 2.</p></div>
+<div><h3>3. Print</h3><p>Download the PDF and print at 100%. Using a sheet you already started? Set "Start at label #" and nothing is wasted.</p></div>
+</div>
+</section>
+
+<section class="info" id="sheets">
+<h2>Supported label sheets</h2>
+<div class="tablewrap"><table class="sheets" id="sheetTable"><thead><tr><th>Sheet</th><th>Also sold as</th><th>Labels</th><th>Size</th><th>Best for</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Avery® is a registered trademark of its owner. LabelSheet is not affiliated with Avery; the layouts match their published sheet sizes, so other brands that say "compatible with 5160" (or L7160) work too.</p>
+</section>
+
+<section class="info" id="faq">
+<h2>Questions</h2>
+<details class="faq"><summary>How do I print Avery 5160 labels from Excel without mail merge?</summary><p>In Excel, select your address rows including the header row and copy them. Paste into step 1 above, choose "Avery 5160" in step 3 and download the PDF. Open it and print at 100% / Actual size onto the label sheet. That is the whole process, no Word mail merge wizard.</p></details>
+<details class="faq"><summary>Can I make address labels from Apple Numbers on a Mac?</summary><p>Yes. Numbers has no mail merge, which is why so many Mac users get stuck. Select your table in Numbers, copy, and paste it here. Or use File › Export To › CSV and upload the file.</p></details>
+<details class="faq"><summary>How do I print labels from Google Sheets?</summary><p>Select the columns with your addresses (including the header row), copy and paste them into step 1. No add-on to install and no access to your Google account needed.</p></details>
+<details class="faq"><summary>Is my address list uploaded anywhere?</summary><p>No. Everything runs in your browser on your own computer. Your list is not sent to any server, which matters when it holds family and friends' home addresses.</p></details>
+<details class="faq"><summary>How do I write "The Smith Family" on every label?</summary><p>If your list has a Last Name column, click "Name as The Smith Family" in step 2. You can also type anything you like into the format box, for example <code>The {Last Name}s</code>.</p></details>
+<details class="faq"><summary>My labels print a little off. What do I do?</summary><p>First check the print dialog says 100% or Actual size (some PDF viewers default to "Fit"). If it is still off by the same amount on every label, open "Printer alignment" and move everything by a millimetre or two. Tick "Print label outlines" to test on plain paper.</p></details>
+<details class="faq"><summary>Can I start on a sheet I already used part of?</summary><p>Yes. Count the used labels left to right, top to bottom, and set "Start at label #" to the first empty one.</p></details>
+<details class="faq"><summary>What does Unlimited unlock, and is it a subscription?</summary><p>It removes the 30-address limit per PDF. It is a one-time $9 payment, and the key keeps working next Christmas too.</p></details>
+<details class="faq"><summary>Does it work for return address labels?</summary><p>Yes. Put your own address in the list, choose a small sheet like Avery 5167 (80 per sheet) or L7651, and set Return address mode to "fill a sheet". That is free.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">LabelSheet is part of <a href="../">ClipMath</a>, a set of small free tools. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>
+(()=>{
+'use strict';
+// ====== Config ======
+const GUMROAD_PRODUCT_ID='F99PPaU7ocjvrW6UX0LUsA==';
+const FREE_LIMIT=30;
+const KEY_STORE='labelsheet.key';
+const $=id=>document.getElementById(id);
+
+// ====== Label sheets (published dimensions) ======
+const IN=72, MM=72/25.4;
+const LETTER=[8.5*IN,11*IN], A4=[210*MM,297*MM];
+const T=(o)=>o;
+const TEMPLATES={
+ '5160':T({name:'Avery 5160',also:'5260, 5520, 5630, 8160, 8460, 18160, 18660',page:LETTER,u:IN,cols:3,rows:10,w:2.625,h:1,left:.1875,top:.5,hp:2.75,vp:1,r:.0625,best:'Holiday cards, standard envelopes',size:'1" × 2⅝"'}),
+ '5161':T({name:'Avery 5161',also:'5261, 5961, 8161',page:LETTER,u:IN,cols:2,rows:10,w:4,h:1,left:.15625,top:.5,hp:4.1875,vp:1,r:.0625,best:'Long names, company addresses',size:'1" × 4"'}),
+ '5162':T({name:'Avery 5162',also:'5262, 5522, 8162, 8462, 18162',page:LETTER,u:IN,cols:2,rows:7,w:4,h:4/3,left:.15625,top:5/6,hp:4.1875,vp:4/3,r:.0625,best:'Addresses with 5+ lines',size:'1⅓" × 4"'}),
+ '5163':T({name:'Avery 5163',also:'5263, 5523, 8163, 8463, 18163',page:LETTER,u:IN,cols:2,rows:5,w:4,h:2,left:.15625,top:.5,hp:4.1875,vp:2,r:.0625,best:'Packages and big envelopes',size:'2" × 4"'}),
+ '5164':T({name:'Avery 5164',also:'5264, 8164',page:LETTER,u:IN,cols:2,rows:3,w:4,h:10/3,left:.15625,top:.5,hp:4.1875,vp:10/3,r:.0625,best:'Shipping labels',size:'3⅓" × 4"'}),
+ '5167':T({name:'Avery 5167',also:'5267, 8167, 18167',page:LETTER,u:IN,cols:4,rows:20,w:1.75,h:.5,left:.28125,top:.5,hp:2.0625,vp:.5,r:.05,best:'Return address labels',size:'½" × 1¾"'}),
+ 'L7160':T({name:'Avery L7160 (A4)',also:'J8160, 21 per sheet',page:A4,u:MM,cols:3,rows:7,w:63.5,h:38.1,left:7.21,top:15.15,hp:66.04,vp:38.1,r:2,best:'UK/EU/AU Christmas cards',size:'63.5 × 38.1 mm'}),
+ 'L7159':T({name:'Avery L7159 (A4)',also:'J8159, 24 per sheet',page:A4,u:MM,cols:3,rows:8,w:63.5,h:33.9,left:7.21,top:12.9,hp:66.04,vp:33.9,r:2,best:'Short addresses',size:'63.5 × 33.9 mm'}),
+ 'L7161':T({name:'Avery L7161 (A4)',also:'J8161, 18 per sheet',page:A4,u:MM,cols:3,rows:6,w:63.5,h:46.6,left:7.21,top:8.7,hp:66.04,vp:46.6,r:2,best:'Longer addresses',size:'63.5 × 46.6 mm'}),
+ 'L7162':T({name:'Avery L7162 (A4)',also:'J8162, 16 per sheet',page:A4,u:MM,cols:2,rows:8,w:99.1,h:33.9,left:4.65,top:12.9,hp:101.6,vp:33.9,r:2,best:'Wide addresses',size:'99.1 × 33.9 mm'}),
+ 'L7163':T({name:'Avery L7163 (A4)',also:'J8163, 14 per sheet',page:A4,u:MM,cols:2,rows:7,w:99.1,h:38.1,left:4.65,top:15.15,hp:101.6,vp:38.1,r:2,best:'Parcels, company addresses',size:'99.1 × 38.1 mm'}),
+ 'L7165':T({name:'Avery L7165 (A4)',also:'J8165, 8 per sheet',page:A4,u:MM,cols:2,rows:4,w:99.1,h:67.7,left:4.65,top:13.1,hp:101.6,vp:67.7,r:2,best:'Shipping labels',size:'99.1 × 67.7 mm'}),
+ 'L7651':T({name:'Avery L7651 (A4)',also:'J8651, 65 per sheet',page:A4,u:MM,cols:5,rows:13,w:38.1,h:21.2,left:4.67,top:10.7,hp:40.64,vp:21.2,r:1.5,best:'Return address labels',size:'38.1 × 21.2 mm'}),
+};
+const tplSel=$('tpl');
+const tb=document.querySelector('#sheetTable tbody');
+for(const [id,t] of Object.entries(TEMPLATES)){
+  const o=document.createElement('option');o.value=id;o.textContent=`${t.name} · ${t.cols*t.rows} per sheet · ${t.size}`;tplSel.appendChild(o);
+  const tr=document.createElement('tr');tr.innerHTML=`<td><b>${t.name}</b></td><td>${t.also}</td><td>${t.cols*t.rows}</td><td>${t.size}</td><td>${t.best}</td>`;tb.appendChild(tr);
+}
+// Guess A4 for non-US visitors
+try{const loc=(navigator.language||'').toLowerCase();if(/-(gb|ie|au|nz|de|fr|es|it|nl|be|at|ch|se|no|dk|fi|pt|pl|za|sg|in)$/.test(loc))tplSel.value='L7160'}catch(e){}
+
+// ====== Parsing ======
+function parseDelimited(text,delim){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c; continue }
+    if(c==='"'&&f===''){q=true;continue}
+    if(c===delim){row.push(f);f='';continue}
+    if(c==='\r')continue;
+    if(c==='\n'){row.push(f);rows.push(row);row=[];f='';continue}
+    f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function detect(text){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim());
+  if(!lines.length)return {kind:'empty'};
+  const tabLines=lines.filter(l=>l.includes('\t')).length;
+  if(tabLines>=Math.max(1,lines.length*.6))return {kind:'table',rows:parseDelimited(text,'\t')};
+  // CSV if most lines have the same number (>=2) of commas outside quotes, and the first line looks like a header or rows are uniform
+  const counts=lines.slice(0,20).map(l=>parseDelimited(l,',')[0]?.length||1);
+  const same=counts.filter(c=>c===counts[0]).length;
+  const semis=lines.slice(0,20).map(l=>parseDelimited(l,';')[0]?.length||1);
+  const sameS=semis.filter(c=>c===semis[0]).length;
+  if(semis[0]>=3&&sameS>=counts.length*.8&&semis[0]>counts[0])return {kind:'table',rows:parseDelimited(text,';')};
+  if(counts[0]>=3&&same>=counts.length*.8&&lines.length>1)return {kind:'table',rows:parseDelimited(text,',')};
+  // Blocks separated by blank lines
+  const blocks=text.split(/\n\s*\n/).map(b=>b.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)).filter(b=>b.length);
+  return {kind:'blocks',blocks};
+}
+const GUESS=[
+ ['name',/^(full ?name|name|addressee|recipient|names?|to|mailing name|household|display name)$/i],
+ ['title',/^(title|prefix|salutation)$/i],
+ ['first',/^(first|first ?name|given ?name|fname|forename)$/i],
+ ['last',/^(last|last ?name|surname|family ?name|lname)$/i],
+ ['company',/^(company|organi[sz]ation|business|org)$/i],
+ ['addr1',/^(address|street|street ?address|address ?1|address ?line ?1|addr1?|line ?1|mailing address|address1)$/i],
+ ['addr2',/^(address ?2|address ?line ?2|addr2|apt|apartment|suite|unit|line ?2|address2)$/i],
+ ['city',/^(city|town|suburb|locality|city\/town)$/i],
+ ['state',/^(state|province|region|county|st|state\/province)$/i],
+ ['zip',/^(zip|zip ?code|postal ?code|postcode|post ?code|zip\/postal|postal)$/i],
+ ['country',/^(country|nation)$/i],
+];
+let data={kind:'empty',headers:[],records:[],blocks:[]};
+let roles={};
+function buildDefaultFormat(){
+  if(data.kind!=='table')return '';
+  const H=r=>roles[r]!=null?`{${data.headers[roles[r]]}}`:'';
+  const L=[];
+  if(roles.name!=null)L.push(H('name'));
+  else if(roles.first!=null||roles.last!=null)L.push([H('title'),H('first'),H('last')].filter(Boolean).join(' '));
+  if(roles.company!=null)L.push(H('company'));
+  if(roles.addr1!=null)L.push(H('addr1'));
+  if(roles.addr2!=null)L.push(H('addr2'));
+  if(roles.city!=null||roles.state!=null||roles.zip!=null){
+    if(roles.state!=null)L.push(`${H('city')}, ${H('state')} ${H('zip')}`.trim());
+    else L.push(`${H('city')} ${H('zip')}`.trim());
+  }
+  if(roles.country!=null)L.push(H('country'));
+  if(!L.length)return data.headers.map(h=>`{${h}}`).join('\n');
+  // add any unrecognised columns? no: keep tidy
+  return L.join('\n');
+}
+function ingest(text){
+  const d=detect(text);
+  data={kind:d.kind,headers:[],records:[],blocks:[]};roles={};
+  if(d.kind==='table'){
+    let rows=d.rows;const width=Math.max(...rows.map(r=>r.length));
+    let headers;
+    if($('hasHeader').checked){headers=rows[0].map((h,i)=>(h||'').trim()||`Column ${i+1}`);rows=rows.slice(1)}
+    else headers=Array.from({length:width},(_,i)=>`Column ${i+1}`);
+    // de-dup headers
+    const seen={};headers=headers.map(h=>{const k=h.toLowerCase();seen[k]=(seen[k]||0)+1;return seen[k]>1?`${h} ${seen[k]}`:h});
+    while(headers.length<width)headers.push(`Column ${headers.length+1}`);
+    data.headers=headers;
+    data.records=rows.map(r=>{const o={};headers.forEach((h,i)=>o[h.toLowerCase()]=(r[i]||'').trim());return o});
+    headers.forEach((h,i)=>{for(const [role,re] of GUESS){if(roles[role]==null&&re.test(h.trim())){roles[role]=i;break}}});
+  } else if(d.kind==='blocks'){data.blocks=d.blocks}
+  renderCols();
+  const fmt=$('format');
+  if(data.kind==='table'){if(!fmt.dataset.touched||!formatMatchesHeaders())fmt.value=buildDefaultFormat();fmt.disabled=false}
+  else{fmt.value='';fmt.disabled=true}
+  $('formatPanel').style.opacity=data.kind==='table'?1:.6;
+  updateStatus();
+  render();
+}
+function formatMatchesHeaders(){
+  const toks=[...$('format').value.matchAll(/\{([^}]+)\}/g)].map(m=>m[1].toLowerCase());
+  const hs=new Set(data.headers.map(h=>h.toLowerCase()));
+  return toks.length&&toks.every(t=>hs.has(t));
+}
+function renderCols(){
+  const c=$('cols');c.innerHTML='';
+  if(data.kind!=='table'){c.innerHTML='<span class="note" style="margin:0">Blank-line separated addresses are used as typed. Paste spreadsheet rows to use columns.</span>';return}
+  data.headers.forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=`{${h}}`;b.onclick=()=>insertAtCursor($('format'),`{${h}}`);c.appendChild(b)});
+}
+function insertAtCursor(ta,s){const a=ta.selectionStart,b=ta.selectionEnd;ta.value=ta.value.slice(0,a)+s+ta.value.slice(b);ta.focus();ta.selectionStart=ta.selectionEnd=a+s.length;ta.dataset.touched=1;render()}
+function cleanLine(s){
+  return s.replace(/\s+/g,' ').replace(/\s+,/g,',').replace(/,(\s*,)+/g,',').replace(/^[\s,]+|[\s,]+$/g,'').trim();
+}
+function labelsFromData(){
+  const up=$('upper').checked;
+  let list=[];
+  if(data.kind==='table'){
+    const fmt=$('format').value.split('\n');
+    for(const rec of data.records){
+      const lines=fmt.map(l=>cleanLine(l.replace(/\{([^}]+)\}/g,(_,k)=>rec[k.trim().toLowerCase()]??''))).filter(Boolean);
+      if(lines.length)list.push(lines);
+    }
+  } else if(data.kind==='blocks') list=data.blocks.map(b=>b.slice());
+  if(up)list=list.map(l=>l.map(s=>s.toUpperCase()));
+  return list;
+}
+function updateStatus(){
+  const st=$('parseStatus');st.classList.remove('warn');
+  const n=labelsFromData().length;
+  if(data.kind==='empty'){st.textContent='Waiting for your list.';return}
+  if(data.kind==='table'){
+    const found=Object.keys(roles).filter(r=>r!=='title');
+    const nice={name:'name',first:'first name',last:'last name',company:'company',addr1:'street',addr2:'address line 2',city:'city',state:'state',zip:'ZIP/postcode',country:'country'};
+    st.textContent=`Found ${n} address${n===1?'':'es'} in ${data.headers.length} columns. Recognised: ${found.map(r=>nice[r]).join(', ')||'none, so every column goes on its own line (edit step 2)'}.`;
+    if(!found.includes('addr1')&&$('hasHeader').checked){st.classList.add('warn');st.textContent+=' No street column recognised: check step 2.'}
+  } else st.textContent=`Found ${n} address${n===1?'':'es'} (one per blank-line separated block).`;
+}
+
+// ====== Fonts for PDF ======
+const fontCache={};
+async function fontB64(file){
+  if(fontCache[file])return fontCache[file];
+  const buf=await (await fetch('vendor/'+file)).arrayBuffer();
+  let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+  return fontCache[file]=btoa(s);
+}
+async function addFonts(doc,needs){
+  if(needs.has('playfair')){doc.addFileToVFS('playfair.ttf',await fontB64('playfair.ttf'));doc.addFont('playfair.ttf','playfair','normal')}
+  if(needs.has('script')){doc.addFileToVFS('dancing.ttf',await fontB64('dancing.ttf'));doc.addFont('dancing.ttf','script','normal')}
+}
+// ====== Layout (shared by preview and PDF) ======
+const {jsPDF}=window.jspdf;
+let measurer=new jsPDF({unit:'pt',format:'letter'});
+let measurerFonts=new Set();
+async function ensureMeasureFonts(){
+  const needs=new Set();if($('font').value==='playfair')needs.add('playfair');if($('first').value==='script')needs.add('script');
+  const missing=new Set([...needs].filter(n=>!measurerFonts.has(n)));
+  if(missing.size){await addFonts(measurer,missing);missing.forEach(n=>measurerFonts.add(n))}
+}
+function styleFor(i){
+  const base=$('font').value, first=$('first').value;
+  if(i===0&&first==='script')return {fam:'script',st:'normal',scale:1.35};
+  if(i===0&&first==='bold'&&(base==='helvetica'||base==='times'||base==='courier'))return {fam:base,st:'bold',scale:1};
+  return {fam:base,st:'normal',scale:1};
+}
+function fit(lines,maxW,maxH,base){
+  let size=base;
+  for(;size>4.5;size-=.25){
+    let ok=true,total=0;
+    for(let i=0;i<lines.length;i++){
+      const s=styleFor(i);measurer.setFont(s.fam,s.st);measurer.setFontSize(size*s.scale);
+      if(measurer.getTextWidth(lines[i])>maxW){ok=false;break}
+      total+=size*s.scale*1.17;
+    }
+    if(ok&&total<=maxH)break;
+  }
+  return size;
+}
+function plan(){
+  const t=TEMPLATES[tplSel.value];
+  const per=t.cols*t.rows;
+  let list=labelsFromData();
+  const pro=isPro();
+  let limited=false;
+  if($('mode').value==='fill'){
+    list=list.length?[list[0]]:[];
+    const start=Math.min(Math.max(1,+$('start').value||1),per);
+    const cells=[];for(let k=start-1;k<per;k++)cells.push(list[0]||null);
+    return {t,per,cells:list.length?cells.map(()=>list[0]):[],offset:start-1,count:list.length,limited:false};
+  }
+  if(!pro&&list.length>FREE_LIMIT){limited=true}
+  const total=list.length;
+  const usable=pro?list:list.slice(0,FREE_LIMIT);
+  const copies=Math.max(1,Math.min(100,+$('copies').value||1));
+  const cells=[];usable.forEach(l=>{for(let c=0;c<copies;c++)cells.push(l)});
+  const offset=Math.min(Math.max(1,+$('start').value||1),per)-1;
+  return {t,per,cells,offset,count:total,limited};
+}
+function cellRect(t,k){
+  const col=k%t.cols,row=Math.floor(k/t.cols)%t.rows;
+  const dx=(+$('dx').value||0)*MM,dy=(+$('dy').value||0)*MM;
+  return {x:(t.left+col*t.hp)*t.u+dx,y:(t.top+row*t.vp)*t.u+dy,w:t.w*t.u,h:t.h*t.u,r:t.r*t.u};
+}
+function layoutLabel(lines,rc){
+  const pad=Math.max(0,+$('pad').value||0)*MM;
+  const padX=Math.max(pad,rc.r*.6+pad*.5);
+  const maxW=rc.w-padX*2,maxH=rc.h-pad*2;
+  const base=Math.max(5,Math.min(28,+$('size').value||11));
+  const size=fit(lines,maxW,maxH,base);
+  const items=lines.map((s,i)=>({s,sty:styleFor(i)}));
+  const heights=items.map(it=>size*it.sty.scale*1.17);
+  const total=heights.reduce((a,b)=>a+b,0);
+  let y=rc.y+(rc.h-total)/2;
+  const center=$('align').value==='center';
+  return items.map((it,i)=>{
+    const fs=size*it.sty.scale;measurer.setFont(it.sty.fam,it.sty.st);measurer.setFontSize(fs);
+    const w=measurer.getTextWidth(it.s);
+    const x=center?rc.x+(rc.w-w)/2:rc.x+padX;
+    const base=y+heights[i]*.5+fs*.35; y+=heights[i];
+    return {s:it.s,x,y:base,fs,fam:it.sty.fam,st:it.sty.st};
+  });
+}
+
+// ====== Preview ======
+let page=0,lastPlan=null;
+const cv=$('cv'),ctx=cv.getContext('2d');
+const CSSFONT={helvetica:'Helvetica, Arial, "Liberation Sans", sans-serif',times:'"Times New Roman", Times, "Liberation Serif", serif',courier:'"Courier New", Courier, monospace',playfair:'"LS Playfair", Georgia, serif',script:'"LS Script", cursive'};
+let raf=0;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{ensureMeasureFonts().then(draw)})}
+function draw(){
+  updateStatus();
+  const p=plan();lastPlan=p;
+  const t=p.t;const [pw,ph]=t.page;
+  const pages=Math.max(1,Math.ceil((p.offset+p.cells.length)/p.per));
+  if(page>=pages)page=pages-1;
+  const W=900,S=W/pw;cv.width=W*2;cv.height=Math.round(ph*S)*2;
+  ctx.setTransform(2*S,0,0,2*S,0,0);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,pw,ph);
+  for(let k=0;k<p.per;k++){
+    const rc=cellRect(t,k);
+    ctx.save();ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(rc.x,rc.y,rc.w,rc.h,rc.r);else ctx.rect(rc.x,rc.y,rc.w,rc.h);
+    const idx=page*p.per+k-p.offset;
+    const used=page===0&&k<p.offset;
+    ctx.fillStyle=used?'#eceae4':'#fbfbf9';ctx.fill();
+    ctx.strokeStyle='#cfccc2';ctx.lineWidth=.6/S;ctx.setLineDash([3/S,3/S]);ctx.stroke();ctx.restore();
+    if(idx>=0&&idx<p.cells.length){
+      ctx.fillStyle='#111';
+      for(const it of layoutLabel(p.cells[idx],rc)){ctx.font=`${it.st==='bold'?'700 ':''}${it.fs}px ${CSSFONT[it.fam]}`;ctx.fillText(it.s,it.x,it.y)}
+    }
+  }
+  if(!p.cells.length){ctx.fillStyle='#8a8f8b';ctx.font=`16px ${CSSFONT.helvetica}`;ctx.textAlign='center';ctx.fillText('Your labels appear here',pw/2,ph/2);ctx.textAlign='left'}
+  $('pageInfo').textContent=`Page ${page+1} of ${pages} · ${p.cells.length} label${p.cells.length===1?'':'s'}`;
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+  const ln=$('limitNote');
+  if(p.limited){ln.innerHTML=`Your list has <b>${p.count}</b> addresses. The free version makes the first ${FREE_LIMIT}. <a href="#pricing">Unlimited is $9 once</a> for the whole list.`}
+  else ln.textContent=isPro()?'Unlimited is on for this browser.':'';
+  $('dl').disabled=!p.cells.length;
+  $('dl').textContent=p.limited?`Download PDF (first ${FREE_LIMIT})`:'Download PDF';
+}
+
+// ====== PDF ======
+async function download(){
+  const p=plan();if(!p.cells.length)return;
+  const btn=$('dl');btn.disabled=true;const old=btn.textContent;btn.textContent='Building PDF…';
+  try{
+    const t=p.t;const doc=new jsPDF({unit:'pt',format:t.page===A4?'a4':'letter',compress:true});
+    const needs=new Set();if($('font').value==='playfair')needs.add('playfair');if($('first').value==='script')needs.add('script');
+    await addFonts(doc,needs);
+    doc.setProperties({title:`Labels ${t.name}`,creator:'LabelSheet'});
+    const pages=Math.ceil((p.offset+p.cells.length)/p.per);
+    for(let pg=0;pg<pages;pg++){
+      if(pg)doc.addPage();
+      for(let k=0;k<p.per;k++){
+        const rc=cellRect(t,k);const idx=pg*p.per+k-p.offset;
+        if($('outline').checked){doc.setDrawColor(170);doc.setLineWidth(.4);doc.roundedRect(rc.x,rc.y,rc.w,rc.h,rc.r,rc.r)}
+        if(idx<0||idx>=p.cells.length)continue;
+        doc.setTextColor(0);
+        for(const it of layoutLabel(p.cells[idx],rc)){doc.setFont(it.fam,it.st);doc.setFontSize(it.fs);doc.text(it.s,it.x,it.y)}
+      }
+    }
+    doc.save(`labels-${tplSel.value}.pdf`);
+  }catch(e){console.error(e);alertBox('Something went wrong making the PDF. Try the Clean font, or reload the page.')}
+  finally{btn.textContent=old;btn.disabled=false}
+}
+function alertBox(m){const st=$('parseStatus');st.classList.add('warn');st.textContent=m}
+
+// ====== License ======
+function isPro(){try{return !!localStorage.getItem(KEY_STORE)}catch(e){return false}}
+function setProUI(){document.body.classList.toggle('is-pro',isPro());if(isPro())$('unlockBox').style.display='none'}
+$('keyBtn').onclick=async()=>{
+  const key=$('key').value.trim();const msg=$('keyMsg');
+  if(!key){msg.textContent='Paste the key from your Gumroad receipt.';return}
+  msg.textContent='Checking…';
+  try{
+    const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'false'})});
+    const j=await r.json();
+    if(j.success&&!(j.purchase&&(j.purchase.refunded||j.purchase.chargebacked))){try{localStorage.setItem(KEY_STORE,key)}catch(e){}msg.textContent='Unlocked. Thank you!';setProUI();render()}
+    else msg.textContent='That key did not work. Check it against your Gumroad receipt, or reply to the receipt email for help.';
+  }catch(e){msg.textContent='Could not reach the license server. Check your connection and try again.'}
+};
+
+// ====== Inputs ======
+const SAMPLE=`First Name\tLast Name\tAddress\tAddress 2\tCity\tState\tZIP
+Jane\tSmith\t12 Oak Street\t\tPortland\tOR\t97201
+Bob and Lisa\tChen\t45 Elm Avenue\tApt 3\tAustin\tTX\t78701
+Maria\tGonzalez\t908 Willow Lane\t\tSan Diego\tCA\t92103
+Tom\tO'Brien\t3 Harbor View Road\tUnit 12B\tBoston\tMA\t02110
+Priya\tPatel\t77 Maple Court\t\tNaperville\tIL\t60540
+Erik\tAnderson\t1500 Pine Ridge Drive\t\tBoulder\tCO\t80302
+Ruth\tMiller\t220 Sunset Boulevard\tSuite 4\tSarasota\tFL\t34236`;
+$('sample').onclick=()=>{$('input').value=SAMPLE;$('hasHeader').checked=true;$('format').dataset.touched='';ingest(SAMPLE)};
+$('clear').onclick=()=>{$('input').value='';$('format').dataset.touched='';ingest('')};
+let inT=0;$('input').addEventListener('input',()=>{clearTimeout(inT);inT=setTimeout(()=>ingest($('input').value),250)});
+$('hasHeader').onchange=()=>{$('format').dataset.touched='';ingest($('input').value)};
+$('format').addEventListener('input',()=>{$('format').dataset.touched=1;render()});
+$('resetFmt').onclick=()=>{$('format').dataset.touched='';$('format').value=buildDefaultFormat();render()};
+$('famBtn').onclick=()=>{
+  if(data.kind!=='table'||roles.last==null){alertBox('Add a Last Name column to your list to use "The Smith Family".');return}
+  const f=$('format').value.split('\n');f[0]=`The {${data.headers[roles.last]}} Family`;$('format').value=f.join('\n');$('format').dataset.touched=1;render();
+};
+['tpl','font','size','align','first','start','copies','mode','dx','dy','pad','outline','upper'].forEach(id=>{$(id).addEventListener('input',()=>{if(id==='tpl'||id==='start'||id==='mode')page=0;render()});$(id).addEventListener('change',render)});
+$('prev').onclick=()=>{if(page>0){page--;render()}};
+$('next').onclick=()=>{page++;render()};
+$('dl').onclick=download;
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const name=f.name.toLowerCase();
+  if(name.endsWith('.numbers')){alertBox('In Numbers, choose File › Export To › CSV (or just copy the table and paste it above), then upload the CSV.');return}
+  if(name.endsWith('.xlsx')||name.endsWith('.xls')){
+    $('parseStatus').textContent='Reading spreadsheet…';
+    if(!window.XLSX){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const tsv=XLSX.utils.sheet_to_csv(ws,{FS:'\t',blankrows:false});
+    $('input').value=tsv;ingest(tsv);
+  } else {const txt=await f.text();$('input').value=txt;ingest(txt)}
+  e.target.value='';
+};
+
+setProUI();
+document.fonts&&document.fonts.load('16px "LS Playfair"').then(()=>document.fonts.load('16px "LS Script"')).finally(render);
+render();
+})();
+</script>
+</body>
+</html>
