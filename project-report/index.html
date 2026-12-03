@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Report for Bank Loan (Mudra, PMEGP): free maker with 5-year projections</title>
+<meta name="description" content="Make a bank-format project report for a Mudra, PMEGP or MSME loan in 10 minutes. Pick your business, edit the costs, get cost of project, means of finance, PMEGP subsidy, 5-year profit and loss, balance sheet, DSCR and break-even. Free preview, no sign up.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/project-report/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="Project report for Mudra / PMEGP bank loan in 10 minutes">
+<meta property="og:description" content="Pick your business, edit the numbers, get a bank-format report with 5-year projections, DSCR and break-even.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/project-report/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231f3a5f%22/><rect x=%2224%22 y=%2218%22 width=%2252%22 height=%2264%22 rx=%226%22 fill=%22%23fff%22/><rect x=%2232%22 y=%2256%22 width=%228%22 height=%2216%22 fill=%22%23f3c969%22/><rect x=%2246%22 y=%2246%22 width=%228%22 height=%2226%22 fill=%22%23f3c969%22/><rect x=%2260%22 y=%2234%22 width=%228%22 height=%2238%22 fill=%22%23f3c969%22/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Project Report Maker for Bank Loans","url":"https://adityacol.github.io/clipmath/project-report/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"499","priceCurrency":"INR"}}</script>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#14202e;--mute:#5a6574;--line:#e0ddd4;--acc:#1f3a5f;--acc2:#f3c969;--soft:#eef2f7;--warn:#9a3b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#171e27;--ink:#e9eef4;--mute:#9aa7b6;--line:#2a3441;--acc:#9cc0ea;--soft:#1c2530;--warn:#f0a585}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.site{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--acc)}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+.hero{padding:30px 0 4px}
+.hero h1{font-size:clamp(28px,4.6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;max-width:22ch}
+.hero p{color:var(--mute);font-size:18px;margin:0;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute)}
+.app{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;margin:22px 0 10px;align-items:start}
+@media (max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}
+.app>*,.row>*{min-width:0}select{max-width:100%;text-overflow:ellipsis}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 10px}
+.panel h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--card);font-size:14px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+textarea{min-height:90px;resize:vertical;font-size:14.5px}
+label{font-size:13.5px;color:var(--mute);display:block}
+label>input,label>select,label>textarea{margin-top:3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.items{margin-top:8px}
+.item{display:grid;grid-template-columns:1fr 112px 30px;gap:6px;margin-bottom:6px}
+.item button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:8px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn.small{padding:5px 10px;font-size:13.5px}
+.btn.big{padding:13px 18px;font-size:17px;width:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;color:var(--mute);font-size:12.5px}
+.kpi strong{font-size:20px;letter-spacing:-.02em}
+.kpi.bad strong{color:var(--warn)}
+.stage{position:sticky;top:12px}
+@media (max-width:980px){.stage{position:static}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.pro{display:none;font-size:12px;background:var(--acc2);color:#3b2a00;border-radius:99px;padding:2px 9px;font-weight:700;margin-left:6px}
+.is-pro .pro{display:inline-block}
+.is-pro .free-only{display:none!important}
+.unlock{font-size:14px;margin-top:8px}
+.unlock summary{cursor:pointer;color:var(--mute)}
+.unlock .tools input{flex:1;min-width:180px}
+.status{font-size:14px;margin-top:8px}
+/* the report (always light, it is a document) */
+.paperwrap{max-height:80vh;overflow:auto;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12)}
+@media (max-width:980px){.paperwrap{max-height:none}}
+#report{position:relative;background:#fff;color:#16202c;padding:36px 40px;font:13.5px/1.5 Georgia,"Times New Roman",serif}
+@media (max-width:600px){#report{padding:20px 16px;font-size:12.5px}}
+#report h1{font-size:26px;text-align:center;color:#1f3a5f;margin:0 0 6px;letter-spacing:.02em}
+#report h2{font-size:16px;color:#1f3a5f;border-bottom:2px solid #1f3a5f;padding-bottom:3px;margin:24px 0 8px;font-family:system-ui,sans-serif}
+#report .sub{text-align:center;margin:0 0 4px}
+#report .cover{border:2px solid #1f3a5f;padding:26px 18px;margin-bottom:10px;text-align:center}
+#report table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-family:system-ui,sans-serif;font-size:12px}
+#report th,#report td{border:1px solid #c9d1db;padding:4px 6px;text-align:right;vertical-align:top}
+#report th{background:#eaf0f7;color:#1f3a5f}
+#report td:first-child,#report th:first-child{text-align:left}
+#report tr.tot td{font-weight:700;background:#f6f8fb}
+#report .tw{overflow-x:auto}
+#report p{margin:6px 0}
+#report ul{margin:4px 0 8px;padding-left:20px}
+#report .disc{font-size:11.5px;color:#5a6574;border-top:1px solid #c9d1db;margin-top:20px;padding-top:8px}
+#report .sign{display:flex;justify-content:space-between;margin-top:34px;font-family:system-ui,sans-serif;font-size:12.5px}
+#report .pb{page-break-before:always}
+.locked #report{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260'%3E%3Ctext x='20' y='170' transform='rotate(-28 180 130)' font-family='Arial' font-size='40' font-weight='700' fill='rgba(31,58,95,0.10)'%3EPREVIEW ONLY%3C/text%3E%3C/svg%3E")}
+section.info{padding:30px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 12px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.price.hl{border:2px solid var(--acc)}
+.price h3{margin:0;font-size:18px}.price .amt{font-size:36px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.price ul{padding-left:18px;margin:8px 0 14px;color:var(--mute)}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details.q summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff}
+  body>*:not(main){display:none!important}
+  main>*:not(.app){display:none!important}
+  .app{display:block;margin:0}
+  .app>.form,.actions,.kpis{display:none!important}
+  .paperwrap{max-height:none;overflow:visible;box-shadow:none}
+  #report{padding:0;font-size:11.5px}
+  #report .tw{overflow:visible}
+  .locked #report{display:none}
+  .locked .printmsg{display:block!important}
+}
+.printmsg{display:none;font:20px system-ui;padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+<a class="logo" href="./">Project<span>Report</span> Maker <span class="pro">Full</span></a>
+<nav><a href="#how">How it works</a><a href="#pricing" class="keep">Pricing</a><a href="#faq">FAQ</a><a href="../">ClipMath tools</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Project report for your bank loan, ready in 10 minutes</h1>
+<p>For Mudra (Shishu, Kishor, Tarun, Tarun Plus), PMEGP and other MSME term loans. Pick your business, change the costs to your real quotations, and get a full bank-format report: cost of project, means of finance, PMEGP subsidy, 5-year profit and loss, balance sheet, repayment schedule, DSCR and break-even. Everything stays in your browser.</p>
+<div class="chips"><span>14 ready business types</span><span>PMEGP subsidy worked out</span><span>DSCR + break-even</span><span>PDF + editable Word file</span><span>No sign up</span></div>
+</div>
+
+<div class="app">
+<div class="form">
+<div class="panel">
+<h2><b>1</b>Business and loan</h2>
+<label>Type of business
+<select id="preset"></select></label>
+<div class="row">
+<label>Business name<input id="bizName"></label>
+<label>City, district<input id="city"></label>
+</div>
+<div class="row">
+<label>State<input id="state"></label>
+<label>Scheme
+<select id="scheme"><option value="mudra">Mudra (PMMY)</option><option value="pmegp">PMEGP (with subsidy)</option><option value="term">Other bank term loan</option></select></label>
+</div>
+<div class="row" id="pmegpRow">
+<label>Applicant category
+<select id="cat"><option value="gen">General</option><option value="spl">Special (SC/ST/OBC/minority/women/ex-servicemen/PwD/NER/hill/border)</option></select></label>
+<label>Location
+<select id="area"><option value="urban">Urban</option><option value="rural">Rural</option></select></label>
+</div>
+<div class="row">
+<label>Interest rate % a year<input id="rate" type="number" step="0.05" value="10.5"></label>
+<label>Repayment (months)<input id="tenure" type="number" value="60"></label>
+<label>Moratorium (months)<input id="mora" type="number" value="6"></label>
+</div>
+<div class="row" id="ownRow">
+<label>Own contribution % (Mudra / term loan)<input id="ownPct" type="number" step="1" value="15"></label>
+</div>
+<p class="note" id="schemeNote"></p>
+</div>
+
+<div class="panel">
+<h2><b>2</b>About you</h2>
+<div class="row">
+<label>Your name<input id="pName" placeholder="Full name"></label>
+<label>Age<input id="pAge" type="number" placeholder="e.g. 29"></label>
+</div>
+<div class="row">
+<label>Qualification<input id="pEdu" placeholder="e.g. B.Com, 12th pass"></label>
+<label>Experience in this line<input id="pExp" placeholder="e.g. 4 years at a salon"></label>
+</div>
+<div class="row">
+<label>Business form
+<select id="form"><option>Proprietorship</option><option>Partnership</option><option>LLP</option><option>Private limited</option></select></label>
+<label>Udyam number (if any)<input id="udyam" placeholder="UDYAM-XX-00-0000000"></label>
+</div>
+<div class="row">
+<label>Business address / premises<input id="addr" placeholder="Rented shop, Main Road, ..."></label>
+<label>People employed (incl. you)<input id="emp" type="number" value="3"></label>
+</div>
+</div>
+
+<div class="panel">
+<h2><b>3</b>Machinery, equipment and setup</h2>
+<div class="items" id="capexList"></div>
+<div class="tools"><button class="btn small" id="addCapex" type="button">+ Add item</button>
+<label style="display:flex;align-items:center;gap:6px;margin:0">Depreciation %<input id="depr" type="number" value="15" style="width:72px"></label></div>
+<p class="note">Use the prices on your supplier quotations. Banks ask for the quotations with the report.</p>
+</div>
+
+<div class="panel">
+<h2><b>4</b>Working capital and start-up costs</h2>
+<div class="items" id="wcList"></div>
+<div class="tools"><button class="btn small" id="addWc" type="button">+ Add item</button></div>
+</div>
+
+<div class="panel">
+<h2><b>5</b>Sales and running costs</h2>
+<div class="row">
+<label>What you sell (unit)<input id="unit" placeholder="meals, litres, customers"></label>
+<label>Price per unit (₹)<input id="price" type="number"></label>
+</div>
+<div class="row">
+<label><span id="capLbl">Units a day at full capacity</span><input id="cap" type="number"></label>
+<label id="daysLbl">Working days a month<input id="days" type="number" value="26"></label>
+</div>
+<div class="row">
+<label>Month 1 sales, % of full<input id="startPct" type="number" value="50"></label>
+<label>Months to reach full<input id="ramp" type="number" value="9"></label>
+</div>
+<div class="row">
+<label>Raw material + direct cost, % of sales<input id="varPct" type="number" step="0.5"></label>
+<label>Sales growth after year 1, %/yr<input id="growth" type="number" value="8"></label>
+</div>
+<p class="note" style="margin-top:12px">Monthly fixed costs (₹)</p>
+<div class="row">
+<label>Rent<input id="rent" type="number"></label>
+<label>Staff salaries<input id="salary" type="number"></label>
+<label>Electricity, water, gas<input id="power" type="number"></label>
+<label>Marketing + other<input id="other" type="number"></label>
+</div>
+<div class="row">
+<label>Your monthly drawings (personal use)<input id="draw" type="number" value="12000"></label>
+<label>Cost increase, %/yr<input id="infl" type="number" value="6"></label>
+</div>
+</div>
+
+<div class="panel">
+<h2><b>6</b>Market and plan (edit in your words)</h2>
+<label>About the business and market<textarea id="market"></textarea></label>
+<label style="margin-top:10px">How you will get customers<textarea id="plan"></textarea></label>
+</div>
+</div>
+
+<div class="stage">
+<div class="kpis" id="kpis"></div>
+<div class="actions">
+<button class="btn primary" id="pdfBtn" type="button">Download PDF</button>
+<button class="btn" id="docBtn" type="button">Download Word (.doc)</button>
+<a class="btn free-only" href="#pricing">Unlock for ₹499</a>
+<button class="btn small" id="resetBtn" type="button">Reset</button>
+</div>
+<div class="status" id="dlMsg"></div>
+<div class="paperwrap" id="paperwrap"><div id="report"></div><div class="printmsg">Unlock the full report to download the PDF without the preview watermark.</div></div>
+</div>
+</div>
+
+<section class="info" id="how">
+<h2>How it works</h2>
+<ol>
+<li><strong>Pick the closest business type.</strong> It fills in typical machinery, working capital, sales and costs so you are not starting from a blank page.</li>
+<li><strong>Change every number to your real ones.</strong> Use your supplier quotations, your shop rent and what you really expect to sell. The report updates as you type.</li>
+<li><strong>Check the DSCR and break-even at the top.</strong> Banks usually want an average DSCR of 1.5 or more. If yours is low, lower the loan, raise your contribution or check your costs.</li>
+<li><strong>Download the PDF and the Word file.</strong> Print it, sign it and attach your quotations, KYC, Udyam and bank statements. Edit the Word file if your bank asks for changes.</li>
+</ol>
+</section>
+
+<section class="info" id="pricing">
+<h2>Pricing</h2>
+<div class="prices">
+<div class="price"><h3>Preview</h3><div class="amt">Free</div>
+<ul><li>All 14 business types</li><li>Full report on screen with every table</li><li>DSCR, break-even, PMEGP subsidy</li><li>Watermarked, no download</li></ul></div>
+<div class="price hl"><h3>Full report</h3><div class="amt">₹499</div>
+<ul><li>Clean PDF for the bank, no watermark</li><li>Editable Word (.doc) file</li><li>Unlimited edits and downloads on this device</li><li>Make reports for as many businesses as you like</li></ul>
+<a class="btn primary big" id="buyBtn" href="https://launchmotion.gumroad.com/l/projectreport" target="_blank" rel="noopener">Get the full report for ₹499</a>
+<details class="unlock" id="unlockBox"><summary>Already bought? Enter your licence key</summary>
+<div class="tools"><input id="keyIn" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"><button class="btn" id="keyBtn" type="button">Unlock</button></div>
+<div class="status" id="keyMsg"></div></details>
+<p class="note">Pay by card on Gumroad. The licence key arrives on screen and by email right away. Your report data never leaves your browser.</p>
+</div>
+</div>
+</section>
+
+<section class="info" id="faq">
+<h2>Questions</h2>
+<details class="q"><summary>Will this get my loan approved?</summary><p>No report can promise that. The bank decides after looking at your documents, your CIBIL score, the business and an interview. A clear report with realistic numbers and a good DSCR makes your case easier to read, that is all.</p></details>
+<details class="q"><summary>Is this a CA certified report?</summary><p>No. It is a project report made from the figures you enter. Most Mudra Shishu and Kishor loans and PMEGP applications do not need CA certification. If your bank asks for a CA-certified report or CMA data with audited figures, take this report to a CA as a starting point.</p></details>
+<details class="q"><summary>What are the PMEGP subsidy rates used here?</summary><p>Margin money subsidy of 15% (urban) or 25% (rural) of project cost for the general category, and 25% (urban) or 35% (rural) for special categories, with your own contribution of 10% (general) or 5% (special). Maximum project cost is ₹50 lakh for manufacturing and ₹20 lakh for service units. Check the latest rules on the KVIC PMEGP portal before you apply.</p></details>
+<details class="q"><summary>Which Mudra category is my loan?</summary><p>Shishu up to ₹50,000, Kishor ₹50,001 to ₹5 lakh, Tarun ₹5 lakh to ₹10 lakh and Tarun Plus ₹10 lakh to ₹20 lakh (for borrowers who repaid an earlier Tarun loan). The report picks the category from your loan amount.</p></details>
+<details class="q"><summary>Is my data safe?</summary><p>Everything is calculated in your browser. Nothing you type is uploaded. Your draft is saved on this device only, so you can come back to it.</p></details>
+<details class="q"><summary>What is DSCR?</summary><p>Debt Service Coverage Ratio: the cash your business earns (profit after tax + depreciation + interest) divided by what you pay the bank in a year (interest + principal). 1.5 means you earn ₹1.50 for every ₹1 you owe that year.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">Project Report Maker is part of <a href="../">ClipMath</a>, a set of small free tools. It is a planning tool, not financial or legal advice, and not a CA certification. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+
+<script>
+(()=>{
+'use strict';
+const GUMROAD_PRODUCT_ID='__PRODUCT_ID__';
+const KEY_STORE='projectreport.key', DRAFT='projectreport.draft';
+const $=id=>document.getElementById(id);
+
+// ===== Business presets (typical figures; the user replaces them with quotations) =====
+const P={
+tiffin:{label:'Tiffin service / cloud kitchen',name:'Ghar Jaisa Tiffin',unit:'meals',price:80,cap:70,var:52,rent:12000,salary:24000,power:7000,other:3000,startPct:40,ramp:10,
+ capex:[['Commercial gas stove, bhatti + cylinders',38000],['Refrigerator 300 L',32000],['Utensils, containers, cutlery',45000],['Packing sealer + weighing scale',14000],['Kitchen fit-out (platform, exhaust, shelves)',85000]],
+ wc:[['Raw material stock (first month)',70000],['Packaging stock',20000],['Rent deposit',30000],['FSSAI, Udyam and setup',6000],['Launch marketing',10000]],
+ market:'More students, coaching aspirants and young working people now live in PGs and rented rooms and want affordable home-style food every day. Restaurant and app meals cost ₹150-250, while a monthly tiffin at about ₹80 a meal is cheaper and healthier. Monthly subscriptions give steady, predictable cash flow.',
+ plan:'Monthly subscriptions through WhatsApp, tie-ups with PG owners and small offices for bulk tiffins, listing on Swiggy and Zomato for walk-in demand, and pamphlets near colleges and coaching centres.'},
+salon:{label:'Beauty parlour / unisex salon',name:'Glow Unisex Salon',unit:'customers',price:300,cap:14,var:22,rent:15000,salary:30000,power:5000,other:4000,startPct:45,ramp:9,
+ capex:[['Salon chairs (4) and wash station',95000],['Mirrors, stations and interior work',120000],['Facial bed, steamer, trolley',35000],['Hair dryers, straighteners, trimmers, tools',40000],['AC 1.5 ton',38000]],
+ wc:[['Products and consumables stock',40000],['Rent deposit',45000],['Trade licence, Udyam, setup',5000],['Launch marketing and signage',15000]],
+ market:'Spending on grooming and beauty services keeps growing in Indian towns, with weddings, festivals and social media driving repeat visits. A clean, well-priced neighbourhood salon wins regular customers who come every 3-6 weeks.',
+ plan:'Opening offers, Google Business listing and Instagram reels of work, bridal and festival packages, membership cards for regulars, and tie-ups with nearby gyms and boutiques.'},
+boutique:{label:'Boutique / tailoring unit',name:'Sui Dhaaga Boutique',unit:'garments',price:600,cap:6,var:40,rent:10000,salary:24000,power:3000,other:3000,startPct:40,ramp:9,
+ capex:[['Industrial sewing machines (4)',72000],['Overlock and embroidery machine',65000],['Cutting table, iron, steam press',22000],['Display racks, mannequins, trial room',55000]],
+ wc:[['Fabric, laces and trims stock',50000],['Rent deposit',30000],['Registration and setup',4000],['Launch marketing',8000]],
+ market:'Custom blouses, suits, lehengas and alterations are in steady demand, peaking in the wedding and festival seasons. Customers prefer a trusted local boutique that delivers on time with good fitting.',
+ plan:'Word of mouth, WhatsApp catalogue, Instagram posts of finished work, tie-ups with fabric shops, and festival and wedding season offers.'},
+kirana:{label:'Kirana / general store',name:'Shree Ram General Store',unit:'₹ of daily sales',price:1,cap:15000,var:85,rent:12000,salary:12000,power:3000,other:2000,startPct:55,ramp:8,
+ capex:[['Racks, counter and shop interior',85000],['Deep freezer + visi-cooler',55000],['Billing computer, printer, scanner',35000],['Weighing scale and CCTV',15000]],
+ wc:[['Opening stock of goods',250000],['Rent deposit',36000],['Licences, GST, Udyam',5000]],
+ market:'Daily needs groceries are bought close to home several times a week. A well-stocked store with home delivery on WhatsApp and UPI payments keeps a loyal base of households in the locality.',
+ plan:'Home delivery on WhatsApp, UPI and credit for known families, combo offers, and keeping fast-moving items always in stock.'},
+mobile:{label:'Mobile repair and accessories shop',name:'Smart Mobile Care',unit:'jobs + sales',price:400,cap:10,var:50,rent:10000,salary:12000,power:2500,other:2000,startPct:50,ramp:8,
+ capex:[['Repair tools, hot air station, soldering kit',45000],['Screen separator, laminating machine',38000],['Counter, display and interior',65000],['Computer, flashing tools and software',30000]],
+ wc:[['Spare parts and accessories stock',90000],['Rent deposit',30000],['Registration and setup',4000]],
+ market:'Nearly every household has several smartphones, and screen, battery and charging repairs are constant. Customers want quick, honest repairs nearby, and accessories add steady sales.',
+ plan:'Same-day repairs, warranty on parts, Google Business listing, tie-ups with nearby shops, and selling covers, chargers and screen guards.'},
+dairy:{label:'Dairy farm (buffaloes / cows)',name:'Gau Seva Dairy',unit:'litres of milk',price:55,cap:60,var:58,rent:0,salary:9000,power:2000,other:2000,startPct:80,ramp:3,
+ capex:[['Milch animals (6) incl. transport',420000],['Cattle shed construction',150000],['Chaff cutter, milking cans, equipment',35000],['Animal insurance (first year)',15000]],
+ wc:[['Green fodder, dry fodder and feed (2 months)',60000],['Veterinary and medicines',8000]],
+ market:'Demand for fresh milk is steady all year in towns and villages, and dairy co-operatives and local sweet shops buy daily. Milk is paid weekly or every 10 days, which keeps cash flowing.',
+ plan:'Daily supply to the dairy co-operative / collection centre, direct home delivery in the nearby colony at a better price, and selling dung manure to farmers.'},
+bakery:{label:'Bakery and cake shop',name:'Fresh Bake House',unit:'₹ of daily sales',price:1,cap:9000,var:55,rent:15000,salary:30000,power:9000,other:4000,startPct:45,ramp:10,
+ capex:[['Deck oven and planetary mixer',180000],['Refrigerator, display chiller',85000],['Work tables, trays, moulds',35000],['Shop interior and counter',90000]],
+ wc:[['Flour, sugar, butter, packing stock',60000],['Rent deposit',45000],['FSSAI, Udyam, setup',6000],['Launch marketing',10000]],
+ market:'Birthday cakes, fresh bread, rusks and snacks sell every day, with big peaks at festivals, Christmas and New Year. A neighbourhood bakery with custom cakes wins repeat buyers.',
+ plan:'Custom cakes on WhatsApp orders, Swiggy and Zomato listing, supply of bread and buns to nearby kirana stores and canteens, and festival hampers.'},
+print:{label:'Photocopy, printing and online services (CSC)',name:'Digital Seva Point',unit:'₹ of daily sales',price:1,cap:2800,var:30,rent:8000,salary:9000,power:3000,other:1500,startPct:55,ramp:8,
+ capex:[['Multifunction photocopier',110000],['Colour printer, laminator, binding machine',40000],['Two computers, UPS and scanner',75000],['Counter and furniture',30000]],
+ wc:[['Paper, toner and stationery stock',25000],['Rent deposit',24000],['Registration and setup',4000]],
+ market:'Students, job seekers and local residents need photocopies, printouts, form filling, PAN, Aadhaar update and bill payments every day. A shop near schools, courts or government offices gets steady walk-in customers.',
+ plan:'Location near schools/offices, fast service, WhatsApp document printing, and adding government online services and bill payments.'},
+atta:{label:'Flour mill (atta chakki) and spices',name:'Annapurna Flour Mill',unit:'kg ground',price:5,cap:900,var:45,rent:8000,salary:10000,power:15000,other:2000,startPct:55,ramp:8,
+ capex:[['Flour mill / pulveriser with motor',140000],['Spice grinder',45000],['Weighing scale and packing machine',30000],['Electrical work and shed fit-out',45000]],
+ wc:[['Packing material and grain for own brand',30000],['Rent deposit',24000],['Registration and setup',4000]],
+ market:'Many households still prefer freshly ground atta and spices. A mill grinds customer grain on charge and also sells its own packed atta, besan and masala to homes and local shops.',
+ plan:'Grinding on charge for the locality, own packed atta and masala sold to kirana stores, and home delivery.'},
+paperplate:{label:'Paper plate and dona making (manufacturing)',name:'Green Leaf Products',unit:'plates',price:1.1,cap:8000,var:72,rent:10000,salary:20000,power:6000,other:3000,startPct:45,ramp:9,
+ capex:[['Automatic paper plate / dona machine (2)',260000],['Die sets and cutting tools',45000],['Electrical and shed fit-out',40000],['Packing table and weighing scale',15000]],
+ wc:[['Paper roll raw material stock',120000],['Packing material',15000],['Rent deposit',30000],['Registration, Udyam and setup',6000]],
+ market:'Disposable paper plates and bowls are bought in bulk by caterers, tent houses, sweet shops, temples and for weddings and events. Plastic bans have increased demand for paper and leaf products.',
+ plan:'Supply to wholesalers and distributors, direct sales to caterers, tent houses and sweet shops, and wedding season bulk orders.'},
+agarbatti:{label:'Agarbatti (incense stick) making',name:'Shubh Agarbatti Udyog',unit:'kg',price:95,cap:70,var:65,rent:8000,salary:24000,power:4000,other:3000,startPct:40,ramp:10,
+ capex:[['Automatic agarbatti making machines (3)',165000],['Mixer machine',45000],['Drying racks and packing table',25000],['Electrical and fit-out',20000]],
+ wc:[['Raw material (premix, bamboo sticks, perfume)',90000],['Packing material and labels',25000],['Rent deposit',24000],['Registration and setup',5000]],
+ market:'Agarbatti is used daily in homes, temples and shops across India, and demand peaks during festivals. Wholesalers and brands also buy raw (unscented) sticks in bulk.',
+ plan:'Selling raw sticks to perfumers and brands, own-brand packs to kirana stores and puja shops, and festival season distribution.'},
+gym:{label:'Fitness centre / gym',name:'Iron Core Fitness',unit:'members (monthly fee)',price:1100,cap:120,var:3,rent:30000,salary:30000,power:12000,other:4000,startPct:35,ramp:10,
+ capex:[['Strength equipment and machines',450000],['Treadmills and cycles (3)',210000],['Dumbbells, plates, racks',90000],['Flooring, mirrors, interior',120000],['AC, music system',60000]],
+ wc:[['Rent deposit',90000],['Registration and setup',6000],['Launch marketing',20000]],
+ market:'Fitness awareness is rising fast among young people and working professionals. A well-equipped gym with trainers at a fair monthly fee fills up within months in a dense residential area.',
+ plan:'Pre-launch memberships at a discount, Instagram reels, personal training plans, and couple and annual packages.',
+ dailyIsMonthly:true},
+computer:{label:'Computer training centre',name:'Skill Up Computer Academy',unit:'students (monthly fee)',price:900,cap:90,var:5,rent:12000,salary:25000,power:4000,other:4000,startPct:35,ramp:9,
+ capex:[['Computers (10) with UPS',350000],['Projector, printer, networking',45000],['Furniture and interior',70000],['Software licences',20000]],
+ wc:[['Rent deposit',36000],['Registration and setup',5000],['Launch marketing',15000]],
+ market:'Students and job seekers need practical computer courses (basics, Tally, typing, Excel, CCC/O-level prep) for jobs and government exams. Local, affordable classes with certificates are in steady demand.',
+ plan:'Tie-ups with schools and colleges, pamphlets and Instagram, demo classes, and batches timed around exam and job seasons.',
+ dailyIsMonthly:true},
+custom:{label:'Other business (start blank)',name:'',unit:'units',price:100,cap:50,var:60,rent:10000,salary:15000,power:3000,other:2000,startPct:50,ramp:9,
+ capex:[['Machinery / equipment',150000],['Furniture and interior',50000]],wc:[['Raw material / stock',50000],['Deposit and setup',20000]],market:'',plan:''}
+};
+
+// ===== state =====
+let S;
+function fresh(key){
+  const p=P[key];
+  return {preset:key,bizName:p.name,city:'',state:'',scheme:'mudra',cat:'gen',area:'urban',rate:10.5,tenure:60,mora:6,ownPct:15,
+    pName:'',pAge:'',pEdu:'',pExp:'',form:'Proprietorship',udyam:'',addr:'',emp:3,depr:15,
+    capex:p.capex.map(x=>[...x]),wc:p.wc.map(x=>[...x]),unit:p.unit,price:p.price,cap:p.cap,days:p.dailyIsMonthly?1:26,
+    startPct:p.startPct,ramp:p.ramp,varPct:p.var,growth:8,rent:p.rent,salary:p.salary,power:p.power,other:p.other,draw:12000,infl:6,
+    market:p.market,plan:p.plan};
+}
+try{S=JSON.parse(localStorage.getItem(DRAFT))}catch(e){}
+if(!S||!S.capex) S=fresh('tiffin');
+
+const sel=$('preset');
+for(const [k,v] of Object.entries(P)){const o=document.createElement('option');o.value=k;o.textContent=v.label;sel.appendChild(o)}
+
+const FIELDS=['bizName','city','state','scheme','cat','area','rate','tenure','mora','ownPct','pName','pAge','pEdu','pExp','form','udyam','addr','emp','depr','unit','price','cap','days','startPct','ramp','varPct','growth','rent','salary','power','other','draw','infl','market','plan'];
+const NUM=new Set(['rate','tenure','mora','ownPct','emp','depr','price','cap','days','startPct','ramp','varPct','growth','rent','salary','power','other','draw','infl']);
+function fill(){
+  sel.value=S.preset;
+  for(const f of FIELDS) $(f).value=S[f];
+  drawItems('capexList',S.capex);drawItems('wcList',S.wc);
+  const mo=!!P[S.preset].dailyIsMonthly;$('capLbl').textContent=mo?'Paying members/students a month at full capacity':'Units a day at full capacity';$('daysLbl').style.display=mo?'none':'';
+}
+function drawItems(id,arr){
+  const box=$(id);box.innerHTML='';
+  arr.forEach((it,i)=>{
+    const r=document.createElement('div');r.className='item';
+    const a=document.createElement('input');a.value=it[0];a.setAttribute('aria-label','Item');
+    const b=document.createElement('input');b.type='number';b.value=it[1];b.setAttribute('aria-label','Amount in rupees');
+    const x=document.createElement('button');x.type='button';x.textContent='×';x.title='Remove';
+    a.oninput=()=>{it[0]=a.value;update()};b.oninput=()=>{it[1]=+b.value||0;update()};
+    x.onclick=()=>{arr.splice(i,1);drawItems(id,arr);update()};
+    r.append(a,b,x);box.appendChild(r);
+  });
+}
+$('addCapex').onclick=()=>{S.capex.push(['New item',0]);drawItems('capexList',S.capex);update()};
+$('addWc').onclick=()=>{S.wc.push(['New item',0]);drawItems('wcList',S.wc);update()};
+sel.onchange=()=>{const keep=['city','state','scheme','cat','area','rate','tenure','mora','ownPct','pName','pAge','pEdu','pExp','form','udyam','addr'];const old=S;S=fresh(sel.value);for(const k of keep)S[k]=old[k];fill();update()};
+for(const f of FIELDS){$(f).addEventListener('input',()=>{S[f]=NUM.has(f)?(+$(f).value||0):$(f).value;update()})}
+$('resetBtn').onclick=()=>{S=fresh(S.preset);fill();update()};
+
+// ===== maths =====
+const inr=v=>{v=Math.round(v);const s=Math.abs(v).toString();let out=s.length>3?s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3):s;return (v<0?'-':'')+'₹'+out};
+const pct=v=>(v*100).toFixed(1)+'%';
+function tax(income){ // individual, new regime FY 2025-26, with 87A rebate and 4% cess
+  if(income<=1200000) return 0;
+  const sl=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+  let t=0,prev=0;for(const [lim,r] of sl){if(income>prev){t+=(Math.min(income,lim)-prev)*r}prev=lim}
+  return t*1.04;
+}
+function model(){
+  const capex=S.capex.reduce((a,b)=>a+(+b[1]||0),0), wc=S.wc.reduce((a,b)=>a+(+b[1]||0),0), cost=capex+wc;
+  let own,loan,subsidy=0,subPct=0,ownPct;
+  if(S.scheme==='pmegp'){
+    ownPct=S.cat==='spl'?.05:.10;
+    subPct=S.cat==='spl'?(S.area==='rural'?.35:.25):(S.area==='rural'?.25:.15);
+    own=cost*ownPct;loan=cost-own;subsidy=cost*subPct;
+  }else{ownPct=(S.ownPct||0)/100;own=cost*ownPct;loan=cost-own}
+  // monthly loan schedule (on the full bank loan; for PMEGP the subsidy is held in a 3-year deposit and adjusted later)
+  const r=S.rate/1200, n=Math.max(1,S.tenure|0), m=Math.max(0,S.mora|0);
+  const nr=Math.max(1,n-m);
+  const emi=r?loan*r/(1-Math.pow(1+r,-nr)):loan/nr;
+  const yrs=[];for(let y=0;y<5;y++)yrs.push({int:0,prin:0,open:0,close:0});
+  let bal=loan;
+  for(let k=0;k<60;k++){
+    if(k>=n){if(k%12===0)yrs[Math.floor(k/12)].open=0;if(k%12===11)yrs[Math.floor(k/12)].close=0;continue}
+    const y=Math.floor(k/12);if(k%12===0)yrs[y].open=bal;
+    const i=bal*r;let p=0;
+    if(k>=m && bal>0){p=Math.min(bal,emi-i)}
+    if(k===n-1)p=bal;
+    yrs[y].int+=i;yrs[y].prin+=p;bal-=p;if(k%12===11)yrs[y].close=bal;
+  }
+  // year 1 monthly
+  const full=S.cap*S.price*S.days, fixedM=S.rent+S.salary+S.power+S.other, v=S.varPct/100;
+  const months=[];
+  for(let k=1;k<=12;k++){
+    const f=S.ramp<=1?1:Math.min(1,S.startPct/100+(1-S.startPct/100)*(k-1)/(S.ramp-1));
+    const sales=full*f;months.push({k,f,sales,varc:sales*v,fixed:fixedM,op:sales*(1-v)-fixedM});
+  }
+  const y1=months.reduce((a,b)=>a+b.sales,0);
+  // 5 years
+  let nfa=capex,cash=0,capital=own+subsidy*0,ret=0;const Y=[];
+  const pmegpAdj=S.scheme==='pmegp';
+  let sales=y1;
+  for(let y=0;y<5;y++){
+    if(y===1) sales=full*12*(1+S.growth/100*0); // year 2 = full capacity
+    if(y>1) sales=sales*(1+S.growth/100);
+    const varc=sales*v, fixed=fixedM*12*Math.pow(1+S.infl/100,y);
+    const dep=nfa*S.depr/100;
+    const interest=yrs[y].int;
+    const pbt=sales-varc-fixed-dep-interest;
+    const tx=Math.max(0,tax(pbt));
+    const pat=pbt-tx;
+    const drawings=S.draw*12;
+    const prin=yrs[y].prin;
+    nfa-=dep;
+    // cash flow
+    const inflow=pat+dep+(y===0?(own+loan):0);
+    const outflow=(y===0?capex:0)+prin+drawings;
+    // stock + deposits (working capital items) held as current assets
+    cash+=inflow-outflow-(y===0?wc:0);
+    ret+=pat-drawings;
+    const dscr=(prin+interest)>0?(pat+dep+interest)/(prin+interest):null;
+    Y.push({sales,varc,fixed,dep,interest,pbt,tx,pat,drawings,prin,nfa,cash,dscr,loanBal:yrs[y].close,capital:own,ret,wc});
+  }
+  const ds=Y.filter(x=>x.dscr!==null).map(x=>x.dscr);
+  const avgD=ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:null;
+  // break-even on year 2
+  const y2=Y[1];const cm=1-v;
+  const fixedAll=y2.fixed+y2.dep+y2.interest;
+  const bep=cm>0?fixedAll/cm:Infinity;
+  const cat=loan<=50000?'Shishu':loan<=500000?'Kishor':loan<=1000000?'Tarun':loan<=2000000?'Tarun Plus':'above the Mudra limit';
+  return {capex,wc,cost,own,ownPct,loan,subsidy,subPct,emi,yrs,months,Y,avgD,bep,bepPct:bep/y2.sales,cat,full,fixedM};
+}
+
+// ===== report =====
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blank=(s,ph)=>s&&String(s).trim()?esc(s):`<span style="color:#9aa5b1">[${ph}]</span>`;
+function tbl(head,rows,totIdx){
+  return '<div class="tw"><table><thead><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr${totIdx&&totIdx.includes(i)?' class="tot"':''}>`+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function schemeName(M){
+  if(S.scheme==='mudra') return `Pradhan Mantri Mudra Yojana (PMMY), ${M.cat} category`;
+  if(S.scheme==='pmegp') return 'Prime Minister\'s Employment Generation Programme (PMEGP)';
+  return 'Term loan from bank';
+}
+function build(M){
+  const p=P[S.preset];const yy=['Year 1','Year 2','Year 3','Year 4','Year 5'];
+  const Y=M.Y;
+  let h='';
+  h+=`<div class="cover"><h1>PROJECT REPORT</h1>
+  <p class="sub" style="font-size:16px"><strong>${blank(S.bizName,'Business name')}</strong></p>
+  <p class="sub">${esc(p.label)}${S.city?', '+esc(S.city):''}${S.state?' ('+esc(S.state)+')':''}</p>
+  <p class="sub">For a loan of <strong>${inr(M.loan)}</strong> under ${schemeName(M)}</p>
+  <p class="sub">Promoter: ${blank(S.pName,'Your name')}</p></div>`;
+
+  h+=`<h2>1. Project at a glance</h2>`+tbl(['Item','Details'],[
+   ['Name of the unit',blank(S.bizName,'Business name')],['Activity',esc(p.label)],
+   ['Promoter',blank(S.pName,'Your name')+(S.pAge?`, age ${esc(S.pAge)}`:'')],
+   ['Constitution',esc(S.form)+(S.udyam?`, Udyam: ${esc(S.udyam)}`:'')],
+   ['Location',blank(S.addr,'Premises address')+(S.city?', '+esc(S.city):'')+(S.state?', '+esc(S.state):'')],
+   ['Total project cost',inr(M.cost)],['Bank loan asked',inr(M.loan)],
+   ['Own contribution',inr(M.own)+` (${(M.ownPct*100).toFixed(0)}%)`],
+   ...(S.scheme==='pmegp'?[['PMEGP margin money subsidy (expected)',inr(M.subsidy)+` (${(M.subPct*100).toFixed(0)}%)`]]:[]),
+   ['Loan period',`${S.tenure} months incl. ${S.mora} months moratorium`],
+   ['Employment',`${S.emp} persons`],
+   ['Average DSCR (5 years)',M.avgD?M.avgD.toFixed(2):'-'],
+   ['Break-even (Year 2)',isFinite(M.bep)?`${inr(M.bep)} sales, ${pct(M.bepPct)} of projected sales`:'-']]);
+
+  h+=`<h2>2. Promoter profile</h2>`+tbl(['Item','Details'],[
+   ['Name',blank(S.pName,'Your name')],['Age',blank(S.pAge,'Age')],['Qualification',blank(S.pEdu,'Qualification')],
+   ['Experience',blank(S.pExp,'Experience in this line of business')]]);
+
+  h+=`<h2>3. The business and its market</h2><p>${blank(S.market,'Describe the business, who buys and why')}</p>
+  <p><strong>Marketing plan.</strong> ${blank(S.plan,'How you will get customers')}</p>`;
+
+  h+=`<h2>4. Cost of project</h2>`+tbl(['Fixed assets (machinery, equipment, setup)','Amount'],
+   [...S.capex.map(c=>[esc(c[0]),inr(+c[1]||0)]),['Total fixed assets',inr(M.capex)]],[S.capex.length])+
+   tbl(['Working capital and pre-operative expenses','Amount'],
+   [...S.wc.map(c=>[esc(c[0]),inr(+c[1]||0)]),['Total working capital and pre-operative',inr(M.wc)],['TOTAL PROJECT COST',inr(M.cost)]],[S.wc.length,S.wc.length+1]);
+
+  const mof=[['Own contribution (promoter)',inr(M.own),pct(M.ownPct)],['Bank loan',inr(M.loan),pct(M.loan/M.cost||0)],['Total',inr(M.cost),'100%']];
+  h+=`<h2>5. Means of finance</h2>`+tbl(['Source','Amount','Share'],mof,[2]);
+  if(S.scheme==='pmegp') h+=`<p>Expected PMEGP margin money subsidy: <strong>${inr(M.subsidy)}</strong> (${(M.subPct*100).toFixed(0)}% of project cost, ${S.cat==='spl'?'special':'general'} category, ${S.area} area). The subsidy is released through the bank and kept as a 3-year term deposit in the borrower's name, after which it is adjusted against the loan. Actual subsidy is subject to KVIC/KVIB/DIC approval and the latest scheme rules.</p>`;
+  if(S.scheme==='mudra') h+=`<p>The loan amount of ${inr(M.loan)} falls in the Mudra <strong>${M.cat}</strong> category (Shishu up to ₹50,000; Kishor up to ₹5 lakh; Tarun up to ₹10 lakh; Tarun Plus up to ₹20 lakh for borrowers who have repaid an earlier Tarun loan).</p>`;
+
+  h+=`<h2>6. Key assumptions</h2><ul>
+  <li>Full capacity: ${S.cap.toLocaleString('en-IN')} ${esc(S.unit)} ${P[S.preset].dailyIsMonthly?'a month':'a day'} at ${inr(S.price)} each${P[S.preset].dailyIsMonthly?'':`, ${S.days} working days a month`} = ${inr(M.full)} sales a month.</li>
+  <li>Sales start at ${S.startPct}% of full capacity in month 1 and reach full capacity by month ${S.ramp}. From year 3, sales grow ${S.growth}% a year.</li>
+  <li>Raw material and direct costs: ${S.varPct}% of sales.</li>
+  <li>Monthly fixed costs: rent ${inr(S.rent)}, salaries ${inr(S.salary)}, electricity/water/gas ${inr(S.power)}, marketing and other ${inr(S.other)}. Fixed costs rise ${S.infl}% a year.</li>
+  <li>Bank loan at ${S.rate}% a year for ${S.tenure} months: interest only for the first ${S.mora} months, then ${Math.max(1,S.tenure-S.mora)} EMIs of about ${inr(M.emi)}.</li>
+  <li>Depreciation on fixed assets at ${S.depr}% a year (written down value).</li>
+  <li>Promoter drawings for personal expenses: ${inr(S.draw)} a month. Income tax estimated for an individual under the new tax regime.</li></ul>`;
+
+  h+=`<h2 class="pb">7. Month-wise projection, Year 1</h2>`+tbl(['Month','Capacity','Sales','Direct costs','Fixed costs','Operating profit'],
+   [...M.months.map(m=>[`M${m.k}`,pct(m.f),inr(m.sales),inr(m.varc),inr(m.fixed),inr(m.op)]),
+    ['Year 1','',inr(M.months.reduce((a,b)=>a+b.sales,0)),inr(M.months.reduce((a,b)=>a+b.varc,0)),inr(M.months.reduce((a,b)=>a+b.fixed,0)),inr(M.months.reduce((a,b)=>a+b.op,0))]],[12]);
+
+  const row=(name,f,bold)=>[bold?`<strong>${name}</strong>`:name,...Y.map(y=>inr(f(y)))];
+  h+=`<h2>8. Projected profit and loss account</h2>`+tbl(['Particulars',...yy],[
+   row('Sales / receipts',y=>y.sales),row('Less: raw material and direct costs',y=>y.varc),row('Gross profit',y=>y.sales-y.varc,1),
+   row('Rent, salaries, power, other',y=>y.fixed),row('Depreciation',y=>y.dep),row('Interest on bank loan',y=>y.interest),
+   row('Profit before tax',y=>y.pbt,1),row('Income tax (estimated)',y=>y.tx),row('Net profit after tax',y=>y.pat,1)],[2,6,8]);
+
+  h+=`<h2>9. Projected balance sheet (end of year)</h2>`+tbl(['Particulars',...yy],[
+   ['<strong>Liabilities</strong>','','','','',''],
+   row('Promoter capital',y=>y.capital),row('Add: retained profit (after drawings)',y=>y.ret),row('Bank term loan outstanding',y=>y.loanBal),
+   row('Total liabilities',y=>y.capital+y.ret+y.loanBal,1),
+   ['<strong>Assets</strong>','','','','',''],
+   row('Fixed assets (net of depreciation)',y=>y.nfa),row('Stock, deposits and pre-operative',y=>y.wc),row('Cash and bank balance',y=>y.cash),
+   row('Total assets',y=>y.nfa+y.wc+y.cash,1)],[4,9]);
+  if(Y.some(y=>y.cash<0)) h+=`<p style="color:#9a3b1b"><strong>Note:</strong> the cash balance goes negative in some years. Lower drawings, raise your contribution or check the sales and costs before you submit this report.</p>`;
+
+  h+=`<h2>10. Loan repayment schedule</h2>`+tbl(['Year','Opening balance','Interest','Principal repaid','Closing balance'],
+   M.yrs.map((y,i)=>[yy[i],inr(y.open),inr(y.int),inr(y.prin),inr(y.close)]));
+
+  h+=`<h2>11. Debt service coverage ratio (DSCR)</h2>`+tbl(['Particulars',...yy],[
+   row('Net profit after tax',y=>y.pat),row('Add: depreciation',y=>y.dep),row('Add: interest',y=>y.interest),
+   row('Cash available (A)',y=>y.pat+y.dep+y.interest,1),row('Interest + principal due (B)',y=>y.interest+y.prin,1),
+   ['<strong>DSCR (A ÷ B)</strong>',...Y.map(y=>y.dscr===null?'-':y.dscr.toFixed(2))]],[3,4,5])+
+   `<p>Average DSCR over 5 years: <strong>${M.avgD?M.avgD.toFixed(2):'-'}</strong>. ${M.avgD>=1.5?'This is within the range banks usually look for (1.5 or more), so the unit can comfortably repay the loan from its earnings.':'Banks usually look for an average of 1.5 or more.'}</p>`;
+
+  h+=`<h2>12. Break-even analysis (Year 2)</h2>`+tbl(['Particulars','Amount'],[
+   ['Sales',inr(Y[1].sales)],['Variable costs',inr(Y[1].varc)],['Contribution',inr(Y[1].sales-Y[1].varc)],
+   ['Fixed costs incl. depreciation and interest',inr(Y[1].fixed+Y[1].dep+Y[1].interest)],
+   ['Break-even sales',isFinite(M.bep)?inr(M.bep):'-'],['Break-even as % of sales',isFinite(M.bep)?pct(M.bepPct):'-']],[4,5]);
+
+  h+=`<h2>13. Strengths and risks</h2>`+tbl(['Strengths','Risks and how they are handled'],[
+   [`Promoter's own experience${S.pExp?' ('+esc(S.pExp)+')':''} and local knowledge`,'Slow start in sales: conservative ramp-up from '+S.startPct+'% of capacity, moratorium on the loan'],
+   ['Steady day-to-day demand for the product/service','Competition: focus on quality, timely service and repeat customers'],
+   ['Low fixed costs and quick break-even','Rise in raw material prices: costs reviewed monthly, prices revised when needed'],
+   ['Creates local employment for '+S.emp+' persons','Cash flow: UPI/digital payments, limited credit, monthly accounts kept']]);
+
+  h+=`<h2>14. Conclusion</h2><p>The project needs a total investment of ${inr(M.cost)}, of which ${inr(M.loan)} is sought as a bank loan. Based on the assumptions above, the unit is expected to earn a net profit of ${inr(Y[1].pat)} in its first full year (Year 2), with an average DSCR of ${M.avgD?M.avgD.toFixed(2):'-'}. The project is technically simple, provides self-employment and local jobs, and the promoter requests the bank to sanction the loan.</p>
+  <div class="sign"><span>Place: ${S.city?esc(S.city):'________'}<br>Date: ____________</span><span>Signature of the promoter<br>${blank(S.pName,'Your name')}</span></div>
+  <p class="disc">Projections are based on the promoter's own estimates and typical figures for this kind of business. They are not a guarantee of results or of loan approval. Final loan amount, interest rate and subsidy are decided by the bank and the scheme authorities. Supplier quotations, KYC, Udyam registration and other documents as required by the bank are to be attached.</p>`;
+  return h;
+}
+function kpis(M){
+  const k=[['Project cost',inr(M.cost)],['Bank loan',inr(M.loan)],[S.scheme==='pmegp'?'PMEGP subsidy':'Mudra category',S.scheme==='pmegp'?inr(M.subsidy):(S.scheme==='mudra'?M.cat:'-')],
+   ['Avg DSCR',M.avgD?M.avgD.toFixed(2):'-',M.avgD!==null&&M.avgD<1.5],['Year 2 profit',inr(M.Y[1].pat),M.Y[1].pat<0],['Break-even',isFinite(M.bep)?pct(M.bepPct)+' of sales':'-',M.bepPct>0.85]];
+  $('kpis').innerHTML=k.map(([a,b,bad])=>`<div class="kpi${bad?' bad':''}"><small>${a}</small><strong>${b}</strong></div>`).join('');
+}
+function notes(M){
+  let t='';
+  if(S.scheme==='pmegp'){
+    t=`PMEGP: own contribution ${S.cat==='spl'?'5%':'10%'}, subsidy ${(M.subPct*100).toFixed(0)}% of project cost. Max project cost ₹50 lakh (manufacturing) / ₹20 lakh (service).`;
+    if(M.cost>5000000) t+=' Your project cost is above ₹50 lakh.';
+  }else if(S.scheme==='mudra'){
+    t=`Loan ${inr(M.loan)} = Mudra ${M.cat}.`+(M.loan>2000000?' Mudra loans go up to ₹20 lakh; lower the project cost or choose "Other bank term loan".':'');
+  }
+  $('schemeNote').textContent=t;
+  $('ownRow').style.display=S.scheme==='pmegp'?'none':'';
+  $('pmegpRow').style.display=S.scheme==='pmegp'?'':'none';
+}
+let lastM;
+function update(){
+  try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}
+  const M=model();lastM=M;kpis(M);notes(M);$('report').innerHTML=build(M);
+}
+
+// ===== unlock (Gumroad licence) =====
+function isPro(){try{return !!localStorage.getItem(KEY_STORE)}catch(e){return false}}
+function setProUI(){const pro=isPro();document.body.classList.toggle('is-pro',pro);$('paperwrap').classList.toggle('locked',!pro)}
+$('keyBtn').onclick=async()=>{
+  const key=$('keyIn').value.trim(),msg=$('keyMsg');if(!key){msg.textContent='Paste the licence key from your Gumroad receipt.';return}
+  msg.textContent='Checking…';
+  try{
+    const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'false'})});
+    const j=await r.json();
+    if(j.success&&!(j.purchase&&(j.purchase.refunded||j.purchase.chargebacked))){try{localStorage.setItem(KEY_STORE,key)}catch(e){}msg.textContent='Unlocked. Thank you!';setProUI()}
+    else msg.textContent='That key did not work. Copy it again from your Gumroad receipt email.';
+  }catch(e){msg.textContent='Could not reach the licence server. Check your connection and try again.'}
+};
+function needPro(){
+  if(isPro()) return false;
+  $('dlMsg').innerHTML='The free preview shows the full report on screen. <a href="#pricing">Unlock it for ₹499</a> to download a clean PDF and Word file.';
+  document.getElementById('pricing').scrollIntoView({behavior:'smooth'});return true;
+}
+$('pdfBtn').onclick=()=>{if(needPro())return;$('dlMsg').textContent='In the print window choose "Save as PDF".';window.print()};
+$('docBtn').onclick=()=>{
+  if(needPro())return;
+  const css='body{font-family:Georgia,serif;font-size:11pt}h1{text-align:center;color:#1f3a5f}h2{color:#1f3a5f;border-bottom:1.5pt solid #1f3a5f;font-size:13pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:3pt 5pt;font-size:9.5pt}th{background:#eaf0f7}.cover{text-align:center;border:2pt solid #1f3a5f;padding:20pt}.sub{text-align:center}.disc{font-size:8.5pt;color:#555}';
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Project Report</title><style>${css}</style></head><body>${$('report').innerHTML}</body></html>`;
+  const blob=new Blob(['﻿',html],{type:'application/msword'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(S.bizName||'Project')+' - Project Report.doc';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+
+fill();setProUI();update();
+})();
+</script>
+</body>
+</html>
