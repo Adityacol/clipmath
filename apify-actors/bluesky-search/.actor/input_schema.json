@@ -1,0 +1,17 @@
+{
+  "title": "Bluesky Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": { "title": "What to get", "type": "string", "editor": "select", "enum": ["posts","users","authorFeed"], "enumTitles": ["Search posts","Search users","Posts from specific profiles"], "default": "posts", "description": "Search posts by keyword, search for user accounts, or download posts from given profiles." },
+    "queries": { "title": "Search terms or handles", "type": "array", "editor": "stringList", "prefill": ["#buildinpublic"], "description": "Keywords, phrases or #hashtags for search modes. For 'Posts from specific profiles' use handles like jay.bsky.team or profile URLs." },
+    "maxItems": { "title": "Max results per search term", "type": "integer", "default": 100, "minimum": 1, "maximum": 10000 },
+    "sort": { "title": "Sort posts", "type": "string", "editor": "select", "enum": ["latest","top"], "default": "latest" },
+    "since": { "title": "Posts since (date)", "type": "string", "editor": "datepicker", "description": "Only posts on or after this date (YYYY-MM-DD)." },
+    "until": { "title": "Posts until (date)", "type": "string", "editor": "datepicker", "description": "Only posts before this date (YYYY-MM-DD)." },
+    "lang": { "title": "Language", "type": "string", "editor": "textfield", "description": "Two-letter language code, e.g. en, ja, pt." },
+    "author": { "title": "Only posts by this handle", "type": "string", "editor": "textfield" },
+    "includeReplies": { "title": "Include replies (profile mode)", "type": "boolean", "default": false }
+  },
+  "required": ["queries"]
+}

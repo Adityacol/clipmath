@@ -1,0 +1,19 @@
+{
+  "title": "Hacker News Jobs & Search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": { "title": "What to get", "type": "string", "editor": "select",
+      "enum": ["whoIsHiring","seekingFreelancer","whoWantsToBeHired","searchStories","searchComments"],
+      "enumTitles": ["Jobs from 'Who is hiring?'","Posts from 'Freelancer? Seeking freelancer?'","Candidates from 'Who wants to be hired?'","Search stories","Search comments"],
+      "default": "whoIsHiring" },
+    "months": { "title": "How many monthly threads", "type": "integer", "default": 1, "minimum": 1, "maximum": 24, "description": "For the monthly threads: 1 = the latest month only." },
+    "keywords": { "title": "Keywords", "type": "array", "editor": "stringList", "prefill": ["react"], "description": "Monthly threads: keep only posts containing ANY of these words (leave empty for all). Search modes: each keyword is a separate search." },
+    "remoteOnly": { "title": "Remote only", "type": "boolean", "default": false },
+    "location": { "title": "Location contains", "type": "string", "editor": "textfield", "description": "e.g. Berlin, London, US, Europe" },
+    "maxItems": { "title": "Max results", "type": "integer", "default": 500, "minimum": 1, "maximum": 20000 },
+    "since": { "title": "Search: posted since", "type": "string", "editor": "datepicker" },
+    "minPoints": { "title": "Search: minimum points", "type": "integer", "minimum": 0 },
+    "sortByDate": { "title": "Search: newest first", "type": "boolean", "default": true }
+  }
+}

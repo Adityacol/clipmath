@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "hackernews-jobs-search",
+  "title": "Hacker News Scraper - Who's Hiring Jobs, Freelancer Leads & Search",
+  "description": "Get structured jobs from HN 'Who is hiring?' (company, role, location, remote, salary, email), freelancer and 'Who wants to be hired' posts, or search any HN stories and comments. Official HN Algolia API, no login.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["type","company","role","location","remote","salary","title","author","points","createdAt","url"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

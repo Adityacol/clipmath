@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-stack-detector",
+  "title": "Website Tech Stack Detector - CMS, Ecommerce, Analytics, Email & Ads Tools",
+  "description": "Paste website URLs and get the technologies each one uses (Shopify, WordPress, Klaviyo, HubSpot, Stripe, GA4, Meta Pixel and 150+ more), plus contact emails and social links. Great for lead lists and competitor research. Fast HTTP, no browser.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["domain","status","title","cms","ecommerce","technologyNames","emails","socials"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}

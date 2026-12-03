@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "bluesky-search",
+  "title": "Bluesky Search Scraper - Posts, Users & Profiles (No Login)",
+  "description": "Search Bluesky posts by keyword, hashtag, author or date, find users, or pull any profile's feed. Uses Bluesky's public API, no account or cookies needed.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": { "fields": ["type","text","authorHandle","authorName","likeCount","repostCount","replyCount","createdAt","url","handle","displayName","followersCount"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  }
+}
