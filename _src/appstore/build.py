@@ -4,7 +4,7 @@ Frames are live HTML at App Store 6.9" ratio (1290x2796), using the app's own cu
 import json, sys, html, os
 E = html.escape
 
-def big(u, size='1242x2208bb.png'):
+def big(u, size='1290x2796bb.png'):
     # ask the store CDN for a sharper version of the same screenshot
     return u.rsplit('/', 1)[0] + '/' + size
 
@@ -15,9 +15,9 @@ def covers(f):
     return ''.join(f'<div class="cover" style="{c["style"]}">{E(c.get("text",""))}</div>' for c in f.get('covers', []))
 
 def phone(f, b):
-    return f'''<div class="frame" style="background:{f.get('bg', b['bg'])};color:{f.get('ink', b['ink'])}">
+    return f'''<div class="frame" style="--hl:{f.get('hl', b['accent'])};background:{f.get('bg', b['bg'])};color:{f.get('ink', b['ink'])}">
   <div class="hd"><div class="h">{f['title']}</div><div class="sub">{E(f.get('sub',''))}</div></div>
-  <div class="phone {f.get('tilt','')}"><div class="scr" style="background-image:url({big(f['screen'])});background-position:{f.get('pos','top center')}">{covers(f)}</div></div>
+  <div class="phone {f.get('tilt','')}" style="aspect-ratio:{b.get('ratio','1242/2208')};{f.get('pstyle','')}"><div class="scr" style="background-image:url({big(f['screen'])});background-position:{f.get('pos','top center')}">{covers(f)}</div></div>
   {chips(f)}
 </div>'''
 
