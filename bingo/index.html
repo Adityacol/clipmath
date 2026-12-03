@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goal Bingo: make your 2027 bingo card (free, lock screen ready)</title>
+<meta name="description" content="Free 2027 goal bingo card maker. Fill 25 squares with goals, pick an aesthetic theme, save it as your lock screen and tap squares off all year. No sign up.">
+<link rel="canonical" href="https://adityacol.github.io/clipmath/bingo/">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
+<meta property="og:title" content="Goal Bingo: make your 2027 bingo card">
+<meta property="og:description" content="25 goals, one card, all year. Make yours in 2 minutes and set it as your lock screen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adityacol.github.io/clipmath/bingo/">
+<meta property="og:image" content="https://adityacol.github.io/clipmath/bingo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23f4efe6%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22%23e8432e%22 fill-opacity=%22.85%22/><text x=%2250%22 y=%2263%22 font-size=%2236%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-weight=%22700%22 fill=%22%23fff%22>B</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Caveat:wght@500;700&family=Pixelify+Sans:wght@500;700&family=Space+Mono:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Goal Bingo","url":"https://adityacol.github.io/clipmath/bingo/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free card maker with 4 themes and lock screen export"},{"@type":"Offer","price":"5","priceCurrency":"USD","description":"Pro: all themes, no tag, print size, unlimited cards"}],"description":"Make a goal bingo card for 2027, save it as a lock screen and mark squares off all year."}</script>
+<style>
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#1b1712;--mute:#6b6257;--line:#e4dccd;--acc:#e8432e;--soft:#efe7d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120f;--card:#1d1a16;--ink:#f3ede3;--mute:#a79d8f;--line:#342f28;--acc:#ff5a43;--soft:#26221c}}
+:root[data-theme="dark"]{--bg:#14120f;--card:#1d1a16;--ink:#f3ede3;--mute:#a79d8f;--line:#342f28;--acc:#ff5a43;--soft:#26221c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--acc);opacity:.9;display:inline-grid;place-items:center;color:#fff;font:700 14px Georgia,serif;font-style:normal}
+nav a{margin-left:16px;color:var(--mute);text-decoration:none;font-size:15px}
+@media (max-width:560px){nav a:not(.keep){display:none}}
+.hero{padding:22px 0 4px}
+.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1;letter-spacing:-.04em;margin:0 0 12px;font-weight:900;max-width:15ch}
+.hero h1 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--acc)}
+.hero p{color:var(--mute);font-size:18px;margin:0;max-width:58ch}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;margin:24px 0 10px;align-items:start}
+@media (max-width:900px){.app{grid-template-columns:1fr}.stage{position:static!important;order:-1}.screen{max-width:250px!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:0 0 12px}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-size:14px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+label{font-size:14px;color:var(--mute);display:block}
+label>input,label>select{margin-top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 13px;font:600 15px "Inter Tight",sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.big{padding:13px 18px;font-size:17px;width:100%}
+.btn.sm{padding:6px 10px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--mute);font:600 14px "Inter Tight",sans-serif;padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--card)}
+.cells{display:grid;gap:6px;margin-top:12px}
+.cells input{padding:7px 8px;font-size:13.5px;border-radius:8px;min-width:0}
+.cells input.free{background:var(--soft);font-weight:700;text-align:center}
+.cells input.hit{outline:2px solid var(--acc);outline-offset:-1px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.th{position:relative;border:2px solid transparent;border-radius:12px;padding:0;cursor:pointer;background:none;text-align:left;color:var(--ink)}
+.th.on{border-color:var(--ink)}
+.th canvas{display:block;width:100%;aspect-ratio:1;border-radius:10px}
+.th span{display:block;font-size:12.5px;font-weight:600;padding:3px 4px 2px}
+.th .lock{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 6px}
+.is-pro .th .lock{display:none}
+.stage{position:sticky;top:12px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px}
+.screen{position:relative;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.screen canvas{display:block;width:100%;height:auto;cursor:pointer}
+.hint{font-size:13.5px;color:var(--mute);text-align:center;margin:8px 0 2px}
+.count{font-weight:700;color:var(--ink)}
+.note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.pro-box{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.is-pro .pro-box{display:none}
+.pro-on{display:none;margin-top:10px;font-size:14px;color:#178a4a;font-weight:600}
+.is-pro .pro-on{display:block}
+.keyrow{display:flex;gap:8px;margin-top:8px}
+.keyrow input{flex:1}
+.hide{display:none!important}
+.viewbar{display:none;background:var(--ink);color:var(--card);border-radius:14px;padding:12px 14px;margin:14px 0 0;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.viewing .viewbar{display:flex}
+.viewing #modeSeg,.viewing .hint .tapmsg{display:none}
+.viewbar .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+section.info{padding:34px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.grid3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid3 h3{margin:0 0 6px;font-size:16px}.grid3 p{margin:0;color:var(--mute);font-size:15px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.price.hl{border:2px solid var(--acc)}
+.price h3{margin:0;font-size:18px}.price .amt{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.price .amt small{font-size:15px;font-weight:500;color:var(--mute)}
+.price ul{padding-left:18px;margin:10px 0 16px;color:var(--mute)}
+.ideas{columns:3 220px;column-gap:24px;color:var(--mute);font-size:15px;padding-left:18px}
+.ideas h3{color:var(--ink);font-size:15px;margin:10px 0 4px;break-after:avoid}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{color:var(--mute);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;z-index:60;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<header><div class="wrap bar"><a class="logo" href="./"><i>B</i>Goal Bingo</a><nav><a href="#ideas">Ideas</a><a href="#pricing">Pricing</a><a class="keep" href="#faq">FAQ</a></nav></div></header>
+<main class="wrap">
+<div class="viewbar" id="viewbar"><span id="viewMsg">You are looking at a friend's bingo card.</span><button class="btn sm" id="makeOwn">Make your own card</button></div>
+<section class="hero">
+  <h1>Your 2027, as a <em>bingo card</em></h1>
+  <p>Resolutions die by February. A bingo card doesn't. Put 25 goals on one card, set it as your lock screen, and tap squares off as the year happens.</p>
+</section>
+
+<div class="app" id="app">
+  <div>
+    <div class="panel">
+      <div class="step"><b>1</b>Your goals</div>
+      <div class="row">
+        <label>Title<input id="title" maxlength="28" value="2027 Bingo"></label>
+        <label>Name or tagline (optional)<input id="sub" maxlength="40" placeholder="e.g. Maya's year"></label>
+      </div>
+      <div class="tools" style="margin-top:12px">
+        <div class="seg" id="sizeSeg"><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button></div>
+        <label class="tools" style="color:var(--ink);font-size:14.5px;gap:6px"><input type="checkbox" id="freeSq" style="width:auto"> Free center square</label>
+      </div>
+      <div class="cells" id="cells"></div>
+      <div class="tools" style="margin-top:12px">
+        <button class="btn sm" id="fill">✨ Fill empty squares with ideas</button>
+        <select id="cat" style="width:auto;padding:6px 8px;font-size:14px"><option value="">Any kind</option></select>
+        <button class="btn sm" id="shuffle">Shuffle order</button>
+        <button class="btn sm" id="clear">Clear all</button>
+      </div>
+      <p class="note">Tip: mix big goals with tiny fun ones ("try a new café every month"). Easy squares keep you coming back.</p>
+    </div>
+
+    <div class="panel">
+      <div class="step"><b>2</b>Pick a look</div>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="panel">
+      <div class="step"><b>3</b>Save it</div>
+      <div class="tools">
+        <div class="seg" id="fmtSeg"><button data-f="wall">Lock screen</button><button data-f="story">Story</button><button data-f="post">Post</button><button data-f="print">Print</button></div>
+      </div>
+      <div class="tools" style="margin-top:12px">
+        <button class="btn acc" id="dl">Download image</button>
+        <button class="btn" id="share">Copy share link</button>
+      </div>
+      <p class="note" id="fmtNote"></p>
+      <div class="pro-box" id="proBox">
+        <b>Goal Bingo Pro, $5 once.</b> All 12 themes, no "goalbingo" tag, print size, and your future cards too.
+        <div class="tools" style="margin-top:8px"><a class="btn primary sm" id="buy" href="https://launchmotion.gumroad.com/l/goalbingo" target="_blank" rel="noopener">Get Pro for $5</a></div>
+        <div class="keyrow"><input id="key" placeholder="Paste your license key" autocomplete="off"><button class="btn sm" id="unlock">Unlock</button></div>
+        <p class="note" id="keyMsg"></p>
+      </div>
+      <div class="pro-on">✓ Pro unlocked on this browser. Thank you!</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="frame">
+      <div class="screen" id="screen"><canvas id="cv"></canvas></div>
+      <p class="hint"><span class="count" id="count">0 of 25</span> done<span class="tapmsg"> · tap a square to mark it</span></p>
+      <div class="tools" style="justify-content:center;margin-top:6px"><div class="seg" id="modeSeg"><button data-m="track">Mark done</button><button data-m="edit">Edit square</button></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="info">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div><h3>1. Write 25 goals</h3><p>Big ones, tiny ones, silly ones. Stuck? Tap "fill with ideas" for goals people actually finish.</p></div>
+    <div><h3>2. Make it your lock screen</h3><p>Download the lock screen size and set it as your wallpaper. You'll see your goals 80 times a day without trying.</p></div>
+    <div><h3>3. Tap squares off</h3><p>Come back to this page and tap a square when you do it. Your card stays saved in this browser. Get a line, get a bingo.</p></div>
+  </div>
+</section>
+
+<section class="info" id="pricing">
+  <h2>Pricing</h2>
+  <div class="prices">
+    <div class="price"><h3>Free</h3><div class="amt">$0</div><ul><li>4 themes</li><li>Lock screen, story and post sizes</li><li>Tap-to-mark tracking and share link</li><li>Small "goalbingo" tag on downloads</li></ul></div>
+    <div class="price hl"><h3>Pro</h3><div class="amt">$5 <small>once</small></div><ul><li>All 12 themes, including Y2K, Notebook, Cherry and Sunset</li><li>No tag on downloads</li><li>Print size (US Letter, 300 dpi) for your wall or planner</li><li>Make as many cards as you like, now and next year</li></ul><a class="btn acc big" href="https://launchmotion.gumroad.com/l/goalbingo" target="_blank" rel="noopener">Get Pro</a></div>
+  </div>
+</section>
+
+<section class="info" id="ideas">
+  <h2>2027 bingo card ideas</h2>
+  <p style="color:var(--mute);margin-top:0">Need a starting point? These are all in the idea generator above, sorted by type.</p>
+  <div class="ideas" id="ideaList"></div>
+</section>
+
+<section class="info" id="faq">
+  <h2>FAQ</h2>
+  <details class="faq"><summary>Why a bingo card instead of resolutions?</summary><p>A resolution is pass or fail, so one bad week ends it. A bingo card has 25 small wins, so there's always a square you can still get. It's also way more fun to look at, which is the whole point of putting it on your lock screen.</p></details>
+  <details class="faq"><summary>Where is my card saved?</summary><p>In this browser, on this device. Nothing is uploaded and there's no account. To move it to another device, use "Copy share link" and open the link there.</p></details>
+  <details class="faq"><summary>How do I set it as my lock screen?</summary><p>Pick "Lock screen", tap Download, then open the image in Photos and choose "Use as Wallpaper" (iPhone) or "Set as wallpaper" (Android). The top part is left empty so the clock doesn't cover your goals.</p></details>
+  <details class="faq"><summary>Can my friends see my card?</summary><p>Only if you send them the share link. The link opens a read-only copy with your ticks, and a button for them to make their own.</p></details>
+  <details class="faq"><summary>Where do I find my Pro license key?</summary><p>It's in your Gumroad receipt email and in your Gumroad library. Paste it into the box under "Save it" and Pro turns on for that browser.</p></details>
+  <details class="faq"><summary>Can I get a refund?</summary><p>Yes. If Pro isn't for you, reply to your Gumroad receipt within 14 days and you'll get your $5 back.</p></details>
+</section>
+</main>
+<footer><div class="wrap">Goal Bingo is a small project from <a href="../">ClipMath</a>. Runs in your browser, no sign up. <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+
+<script>
+(()=>{
+const GUMROAD_PRODUCT_ID='REPLACE_ME';
+const STORE='goalbingo.v1';
+const SITE='goalbingo · adityacol.github.io/clipmath/bingo';
+const $=id=>document.getElementById(id);
+
+// ====== Ideas ======
+const IDEAS={
+ 'Health':['Run a 5K','Drink more water than coffee for a month','Do 30 days of stretching','Get 8 hours of sleep for a week straight','Try a yoga class','Go to the gym 100 times','Walk 10k steps for 30 days','Cook a new recipe every week','Go a month without takeout','Hike a trail I have never done','Try pilates','Get a full health check-up','Learn to swim properly','Do a push-up challenge','Make a smoothie habit'],
+ 'Money':['Save an emergency fund','Start investing (even $10)','No-buy month','Pay off one debt','Track every expense for a month','Open a high-yield savings account','Sell stuff I do not use','Make my first $100 online','Ask for a raise','Cancel 3 subscriptions','Have a side hustle pay for itself','Build a budget I actually use'],
+ 'Learning':['Read 12 books','Finish an online course','Learn 100 words in a new language','Learn to cook 5 dishes by heart','Watch 10 classic films','Learn a song on an instrument','Get a new certification','Read one non-fiction book a month','Learn to touch type faster','Take a class just for fun'],
+ 'Creative':['Post 50 things I made','Fill a sketchbook','Start a blog or newsletter','Make a short film','Learn photography basics','Write a short story','Start a journal and keep it 30 days','Make a playlist for every month','Paint something for my room','Build a website for fun','Make a zine'],
+ 'Social':['Call my grandparents every month','Host a dinner party','Make one new friend','Go to a concert alone','Plan a surprise for someone','Write 5 handwritten letters','Reconnect with an old friend','Volunteer somewhere','Join a club','Say yes to more plans','Have a phone-free day with friends','Throw a themed party'],
+ 'Travel':['Visit a new country','Take a solo trip','Go on a road trip','See the sunrise somewhere new','Visit 3 new cities','Go camping','Take a spontaneous day trip','See snow / see the sea','Stay in a hostel','Visit a national park'],
+ 'Self':['Screen time under 3 hours for a week','Delete one app that drains me','Go to therapy or try it once','Wake up before 7 for a month','Make my bed 30 days in a row','Do a digital detox weekend','Clean out my closet','Redo my room','Say no without feeling bad','Start a gratitude list','Spend a day completely alone and enjoy it','Get my driving license'],
+ 'Fun':['Try a new café every month','Go to a museum','Watch a movie at the cinema alone','Learn a TikTok dance','Go thrifting and find a gem','See a stand-up show','Try 10 new foods','Go to a festival','Do karaoke','Ride a rollercoaster','Have a picnic','Stargaze somewhere dark','Get a film camera and finish a roll','Try a pottery class','Win a pub quiz']
+};
+const ALL=Object.entries(IDEAS).flatMap(([c,l])=>l.map(t=>({c,t})));
+
+// ====== Themes ======
+// bg: array of stops for linear gradient or solid; deco: decoration
+const THEMES=[
+ {id:'dauber',name:'Dauber',free:1,bg:['#f4efe6'],deco:'grain',cell:'#fffdf8',cellLine:'#1b1712',lineW:2,rad:.12,text:'#1b1712',font:'600 {s}px "Inter Tight"',title:'italic 400 {s}px "Instrument Serif"',titleC:'#1b1712',sub:'#6b6257',mark:'dauber',markC:'rgba(232,67,46,.78)',free_:'#e8432e'},
+ {id:'midnight',name:'Midnight',free:1,bg:['#070b1f','#1a2152','#2b2366'],deco:'stars',cell:'rgba(255,255,255,.07)',cellLine:'rgba(255,255,255,.22)',lineW:1.5,rad:.16,text:'#eef0ff',font:'500 {s}px "Inter Tight"',title:'italic 400 {s}px "Instrument Serif"',titleC:'#fff',sub:'#aab0d8',mark:'star',markC:'#ffd56b',halo:'#1d2456',free_:'#ffd56b'},
+ {id:'matcha',name:'Matcha',free:1,bg:['#dfe7d2','#cfdcc0'],deco:'none',cell:'#f8f9f2',cellLine:'#9db38a',lineW:1.5,rad:.22,text:'#243a1f',font:'600 {s}px "Bricolage Grotesque"',title:'800 {s}px "Bricolage Grotesque"',titleC:'#243a1f',sub:'#4d6644',mark:'check',markC:'#4f7a3a',halo:'#f8f9f2',free_:'#4f7a3a'},
+ {id:'bubblegum',name:'Bubblegum',free:1,bg:['#ffd3e6','#ffb3d1','#ffc9a8'],deco:'dots',cell:'#ffffff',cellLine:'#ff7fb0',lineW:2,rad:.3,text:'#7a1846',font:'700 {s}px "Bricolage Grotesque"',title:'800 {s}px "Bricolage Grotesque"',titleC:'#b0105a',sub:'#a23a6c',mark:'heart',markC:'#ff3d8b',halo:'#ffffff',free_:'#ff3d8b'},
+ {id:'y2k',name:'Y2K',free:0,bg:['#d9d4ff','#f1e9ff','#bfe7ff'],deco:'sparkle',cell:'rgba(255,255,255,.62)',cellLine:'#7b6cff',lineW:2,rad:.1,text:'#2a1f80',font:'500 {s}px "Pixelify Sans"',title:'700 {s}px "Pixelify Sans"',titleC:'#3b2cd1',sub:'#5b50b8',mark:'sparkle',markC:'#ff4fd8',halo:'#f1eeff',free_:'#7b6cff'},
+ {id:'notebook',name:'Notebook',free:0,bg:['#fbfaf4'],deco:'lines',cell:'rgba(255,255,255,0)',cellLine:'#2a4bd1',lineW:2,rad:0,text:'#1d2a6b',font:'700 {s}px "Caveat"',title:'700 {s}px "Caveat"',titleC:'#1d2a6b',sub:'#4a5794',mark:'scribble',markC:'#e0302a',free_:'#e0302a',fontScale:1.32},
+ {id:'cherry',name:'Cherry',free:0,bg:['#5b0b18','#3d0510'],deco:'none',cell:'#fbeee0',cellLine:'#fbeee0',lineW:0,rad:.14,text:'#5b0b18',font:'500 {s}px "Fraunces"',title:'italic 500 {s}px "Fraunces"',titleC:'#fbeee0',sub:'#e6b8b0',mark:'heart',markC:'#d1122e',halo:'#fbeee0',free_:'#d1122e'},
+ {id:'sunset',name:'Sunset',free:0,bg:['#ff9a5a','#ff5e7e','#8f4dff'],deco:'none',cell:'rgba(255,255,255,.2)',cellLine:'rgba(255,255,255,.55)',lineW:1.5,rad:.2,text:'#ffffff',font:'700 {s}px "Inter Tight"',title:'900 {s}px "Inter Tight"',titleC:'#fff',sub:'rgba(255,255,255,.85)',mark:'dauber',markC:'rgba(255,240,120,.75)',free_:'#fff3a0'},
+ {id:'clean',name:'Clean girl',free:0,bg:['#efe7dc'],deco:'none',cell:'#f8f3ec',cellLine:'#d8cbb8',lineW:1,rad:.5,text:'#5a4a3a',font:'italic 500 {s}px "Fraunces"',title:'italic 500 {s}px "Fraunces"',titleC:'#5a4a3a',sub:'#8c7a66',mark:'check',markC:'#b08d68',halo:'#f8f3ec',free_:'#b08d68'},
+ {id:'lime',name:'Brutal',free:0,bg:['#d4ff3a'],deco:'none',cell:'#ffffff',cellLine:'#000',lineW:4,rad:0,text:'#000',font:'800 {s}px "Inter Tight"',title:'900 {s}px "Inter Tight"',titleC:'#000',sub:'#000',mark:'invert',markC:'#000',doneText:'#d4ff3a',free_:'#000',shadow:1},
+ {id:'ocean',name:'Ocean',free:0,bg:['#bdf0ec','#5cc7d6','#1f6fa8'],deco:'waves',cell:'rgba(255,255,255,.8)',cellLine:'rgba(255,255,255,1)',lineW:0,rad:.24,text:'#0d3c5c',font:'600 {s}px "Inter Tight"',title:'800 {s}px "Bricolage Grotesque"',titleC:'#08324f',sub:'#11507a',mark:'dauber',markC:'rgba(255,120,80,.8)',free_:'#ff7850'},
+ {id:'mono',name:'Mono',free:0,bg:['#0b0b0b'],deco:'grain',cell:'#0b0b0b',cellLine:'#f2f2f2',lineW:1.5,rad:0,text:'#f2f2f2',font:'400 {s}px "Space Mono"',title:'700 {s}px "Space Mono"',titleC:'#f2f2f2',sub:'#9a9a9a',mark:'invert',markC:'#f2f2f2',doneText:'#0b0b0b',free_:'#f2f2f2',fontScale:.9}
+];
+const FMTS={wall:{w:1179,h:2556,label:'Lock screen · 1179×2556'},story:{w:1080,h:1920,label:'Instagram / TikTok story · 1080×1920'},post:{w:1080,h:1350,label:'Feed post · 1080×1350'},print:{w:2550,h:3300,label:'Print · US Letter at 300 dpi (Pro)',pro:1}};
+
+// ====== State ======
+let S={title:'2027 Bingo',sub:'',n:5,freeSq:true,goals:Array(25).fill(''),done:Array(25).fill(0),theme:'dauber',fmt:'wall',mode:'track'};
+let pro=false,viewing=false;
+try{const raw=localStorage.getItem(STORE);if(raw){const j=JSON.parse(raw);if(j&&j.S)S={...S,...j.S};pro=!!localStorage.getItem(STORE+'.key')}}catch(e){}
+function save(){if(viewing)return;try{localStorage.setItem(STORE,JSON.stringify({S}))}catch(e){}}
+
+// Shared link: #c=base64url(json)
+function enc(o){const s=unescape(encodeURIComponent(JSON.stringify(o)));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+const m=location.hash.match(/c=([\w-]+)/);
+if(m){try{const o=dec(m[1]);viewing=true;S={...S,title:o.t||'',sub:o.s||'',n:o.n||5,freeSq:!!o.f,goals:o.g||[],done:(o.d||'').split('').map(x=>+x),theme:o.th||'dauber',fmt:'wall',mode:'track'};
+  const k=S.n*S.n;while(S.goals.length<k)S.goals.push('');while(S.done.length<k)S.done.push(0);
+  document.body.classList.add('viewing');$('app').classList.add('hide');}catch(e){viewing=false}}
+
+const N=()=>S.n,K=()=>S.n*S.n;
+const center=()=>S.n%2?((S.n*S.n)-1)/2:-1;
+const isFree=i=>S.freeSq&&i===center();
+function norm(){const k=K();S.goals=S.goals.slice(0,k);S.done=S.done.slice(0,k);while(S.goals.length<k)S.goals.push('');while(S.done.length<k)S.done.push(0);if(S.freeSq&&center()>=0)S.done[center()]=1}
+norm();
+const theme=()=>THEMES.find(t=>t.id===S.theme)||THEMES[0];
+
+// ====== Rendering ======
+function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function rnd(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
+function bg(ctx,W,H,t){
+  if(t.bg.length===1){ctx.fillStyle=t.bg[0]}else{const g=ctx.createLinearGradient(0,0,W*.4,H);t.bg.forEach((c,i)=>g.addColorStop(i/(t.bg.length-1),c));ctx.fillStyle=g}
+  ctx.fillRect(0,0,W,H);const R=rnd(7);ctx.save();
+  if(t.deco==='stars'){for(let i=0;i<Math.round(W*H/9000);i++){const r=R()*1.6+.3;ctx.globalAlpha=.25+R()*.7;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(R()*W,R()*H,r*W/1080,0,7);ctx.fill()}}
+  else if(t.deco==='grain'){const d=t.bg[0]<'#5';for(let i=0;i<Math.round(W*H/600);i++){ctx.globalAlpha=.05;ctx.fillStyle=d?'#fff':'#000';ctx.fillRect(R()*W,R()*H,W/900,W/900)}}
+  else if(t.deco==='dots'){const s=W/18;ctx.fillStyle='#fff';ctx.globalAlpha=.35;for(let y=s/2;y<H;y+=s)for(let x=(Math.round(y/s)%2?s/2:0);x<W+s;x+=s){ctx.beginPath();ctx.arc(x,y,W/260,0,7);ctx.fill()}}
+  else if(t.deco==='lines'){const s=W/24;ctx.strokeStyle='#a9c4e8';ctx.lineWidth=W/700;ctx.globalAlpha=.7;for(let y=s*2;y<H;y+=s){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.strokeStyle='#f1a3a3';ctx.beginPath();ctx.moveTo(W*.08,0);ctx.lineTo(W*.08,H);ctx.stroke()}
+  else if(t.deco==='sparkle'){ctx.fillStyle='#fff';for(let i=0;i<26;i++){ctx.globalAlpha=.5+R()*.5;spark(ctx,R()*W,R()*H,(R()*14+6)*W/1080)}}
+  else if(t.deco==='waves'){ctx.strokeStyle='#fff';ctx.globalAlpha=.18;ctx.lineWidth=W/300;for(let y=H*.1;y<H;y+=H/22){ctx.beginPath();for(let x=0;x<=W;x+=W/40)ctx.lineTo(x,y+Math.sin(x/W*12+y)*W/90);ctx.stroke()}}
+  ctx.restore();
+}
+function spark(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill()}
+function star(ctx,x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr_=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr_,y+Math.sin(a)*rr_)}ctx.closePath();ctx.fill()}
+function heart(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y+r*.9);ctx.bezierCurveTo(x-r*1.6,y-r*.1,x-r*.7,y-r*1.25,x,y-r*.45);ctx.bezierCurveTo(x+r*.7,y-r*1.25,x+r*1.6,y-r*.1,x,y+r*.9);ctx.fill()}
+function mark(ctx,t,x,y,w,h,i){
+  const cx=x+w/2,cy=y+h/2,r=Math.min(w,h)*.4;ctx.save();ctx.fillStyle=t.markC;ctx.strokeStyle=t.markC;ctx.lineCap='round';ctx.lineJoin='round';
+  const R=rnd(i*31+5);
+  if(t.mark==='dauber'){ctx.globalCompositeOperation='multiply';if(/rgba\(255/.test(t.markC))ctx.globalCompositeOperation='source-over';ctx.beginPath();ctx.ellipse(cx+(R()-.5)*r*.15,cy+(R()-.5)*r*.15,r*(1+R()*.06),r*(.95+R()*.08),R()*3,0,7);ctx.fill()}
+  else if(t.mark==='star'){ctx.globalAlpha=.9;star(ctx,cx,cy,r*.95)}
+  else if(t.mark==='heart'){ctx.globalAlpha=.82;heart(ctx,cx,cy+r*.05,r*.8)}
+  else if(t.mark==='sparkle'){ctx.globalAlpha=.85;spark(ctx,cx,cy,r*1.05)}
+  else if(t.mark==='check'){ctx.globalAlpha=.9;ctx.lineWidth=r*.2;ctx.beginPath();ctx.moveTo(cx-r*.55,cy+r*.02);ctx.lineTo(cx-r*.12,cy+r*.45);ctx.lineTo(cx+r*.62,cy-r*.45);ctx.stroke()}
+  else if(t.mark==='x'){ctx.lineWidth=r*.12;const d=r*.75;ctx.beginPath();ctx.moveTo(cx-d,cy-d);ctx.lineTo(cx+d,cy+d);ctx.moveTo(cx+d,cy-d);ctx.lineTo(cx-d,cy+d);ctx.stroke()}
+  else if(t.mark==='scribble'){ctx.globalAlpha=.85;ctx.lineWidth=r*.09;ctx.beginPath();for(let a=0;a<Math.PI*2.15;a+=.1){const q=r*(1+Math.sin(a*3)*.04);ctx.lineTo(cx+Math.cos(a-.6)*q*1.05,cy+Math.sin(a-.6)*q*.9)}ctx.stroke()}
+  else if(t.mark==='invert'){ctx.fillStyle=t.markC;rr(ctx,x,y,w,h,w*t.rad*.5);ctx.fill()}
+  else if(t.mark==='stamp'){ctx.globalAlpha=.9;ctx.translate(cx,cy);ctx.rotate(-.18);ctx.lineWidth=r*.1;ctx.strokeRect(-r*.95,-r*.42,r*1.9,r*.84);ctx.font=`900 ${r*.46}px "Inter Tight"`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('DONE',0,r*.03)}
+  ctx.restore();
+}
+function wrapFit(ctx,t,text,w,h,base){
+  // shrink font until wrapped lines fit
+  const sc=t.fontScale||1;let s=base*sc;const words=text.split(/\s+/);
+  for(let k=0;k<30;k++){ctx.font=t.font.replace('{s}',s.toFixed(1));const lines=[];let cur='';let ok=true;
+    for(const wd of words){const tst=cur?cur+' '+wd:wd;if(ctx.measureText(tst).width<=w){cur=tst}else{if(cur)lines.push(cur);cur=wd;if(ctx.measureText(wd).width>w)ok=false}}
+    if(cur)lines.push(cur);const lh=s*1.12;if(ok&&lines.length*lh<=h)return{lines,s,lh};s*=.9}
+  ctx.font=t.font.replace('{s}',s.toFixed(1));return{lines:[text],s,lh:s*1.1};
+}
+let layout=null;
+function draw(cv,fmt,opts={}){
+  const F=FMTS[fmt],W=F.w,H=F.h,t=theme(),n=N();cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+  bg(ctx,W,H,t);
+  if(fmt==='wall'&&opts.clock){ctx.save();ctx.fillStyle=t.titleC;ctx.globalAlpha=.9;ctx.textAlign='center';ctx.font=`600 ${W*.048}px "Inter Tight"`;ctx.fillText('Friday, January 1',W/2,H*.085);ctx.font=`700 ${W*.23}px "Inter Tight"`;ctx.fillText('9:41',W/2,H*.185);ctx.restore()}
+  const padX=W*(fmt==='print'?.09:fmt==='wall'?.05:.07),gridW=W-padX*2;
+  let top={wall:.285,story:.15,post:.07,print:.08}[fmt]*H;
+  const bottomLimit=H*(fmt==='wall'?.88:fmt==='story'?.86:.93);
+  // title
+  const ts=W*(S.title.length>14?.085:.11);ctx.fillStyle=t.titleC;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  let tsz=ts;ctx.font=t.title.replace('{s}',tsz);while(ctx.measureText(S.title).width>gridW&&tsz>10){tsz*=.94;ctx.font=t.title.replace('{s}',tsz)}
+  ctx.fillText(S.title,W/2,top+tsz*.82);let y=top+tsz*1.05;
+  if(S.sub){ctx.fillStyle=t.sub;ctx.font=t.font.replace('{s}',(W*.034*(t.fontScale||1)).toFixed(1));ctx.fillText(S.sub,W/2,y+W*.03);y+=W*.05}
+  y+=W*.035;
+  const gap=W*(n===5?.016:.022);let cell=(gridW-gap*(n-1))/n;
+  const avail=bottomLimit-y;if(cell*n+gap*(n-1)>avail){cell=(avail-gap*(n-1))/n}
+  const gw=cell*n+gap*(n-1),gx=(W-gw)/2;const rects=[];
+  for(let i=0;i<n*n;i++){const r=Math.floor(i/n),c=i%n,x=gx+c*(cell+gap),yy=y+r*(cell+gap);rects.push([x,yy,cell,cell]);
+    const rad=cell*t.rad*.5;
+    if(t.shadow){ctx.fillStyle='#000';rr(ctx,x+cell*.05,yy+cell*.05,cell,cell,rad);ctx.fill()}
+    ctx.fillStyle=t.cell;rr(ctx,x,yy,cell,cell,rad);ctx.fill();
+    if(t.lineW){ctx.strokeStyle=t.cellLine;ctx.lineWidth=t.lineW*W/1080;ctx.stroke()}
+    const free=isFree(i);const txt=free?'FREE':(S.goals[i]||'');
+    if(opts.highlight===i){ctx.save();ctx.strokeStyle=t.markC;ctx.lineWidth=W/200;ctx.setLineDash([W/100,W/140]);rr(ctx,x+W/300,yy+W/300,cell-W/150,cell-W/150,rad);ctx.stroke();ctx.restore()}
+    if(S.done[i]&&!free)mark(ctx,t,x,yy,cell,cell,i);
+    if(txt){ctx.fillStyle=free?t.free_:t.text;const ip=cell*.1;
+      if(free){ctx.font=t.title.replace('{s}',(cell*.26).toFixed(1));ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('FREE',x+cell/2,yy+cell/2)}
+      else{const f=wrapFit(ctx,t,txt,cell-ip*2,cell-ip*2,cell*(n===5?.155:n===4?.14:.12));ctx.textAlign='center';ctx.textBaseline='middle';const th=f.lines.length*f.lh;const dn=S.done[i];if(dn&&t.doneText)ctx.fillStyle=t.doneText;
+        f.lines.forEach((l,k)=>{const ly=yy+cell/2-th/2+f.lh*(k+.5);if(dn&&t.halo){ctx.save();ctx.strokeStyle=t.halo;ctx.lineWidth=f.s*.32;ctx.lineJoin='round';ctx.globalAlpha=.85;ctx.strokeText(l,x+cell/2,ly);ctx.restore()}ctx.fillText(l,x+cell/2,ly)})}}
+    else if(!opts.export){ctx.fillStyle=t.text;ctx.globalAlpha=.25;ctx.font=t.font.replace('{s}',(cell*.3).toFixed(1));ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',x+cell/2,yy+cell/2);ctx.globalAlpha=1}
+  }
+  // bingo lines
+  const lines=bingoLines();ctx.save();ctx.strokeStyle=t.markC;ctx.globalAlpha=.55;ctx.lineWidth=W/110;ctx.lineCap='round';
+  lines.forEach(L=>{const a=rects[L[0]],b=rects[L[L.length-1]];ctx.beginPath();ctx.moveTo(a[0]+a[2]/2,a[1]+a[3]/2);ctx.lineTo(b[0]+b[2]/2,b[1]+b[3]/2);ctx.stroke()});ctx.restore();
+  // footer
+  const doneN=S.done.filter((d,i)=>d&&!isFree(i)).length,total=K()-(S.freeSq&&center()>=0?1:0);
+  const fy=y+gw+W*.07;ctx.fillStyle=t.sub;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=t.font.replace('{s}',(W*.03*(t.fontScale||1)).toFixed(1));
+  ctx.fillText(`${doneN} / ${total} done${lines.length?`  ·  ${lines.length} bingo${lines.length>1?'s':''}!`:''}`,W/2,fy);
+  if(opts.tag){ctx.globalAlpha=.75;ctx.font=`600 ${(W*.022).toFixed(1)}px "Inter Tight"`;ctx.fillText(SITE,W/2,H-H*(fmt==='wall'?.035:.03));ctx.globalAlpha=1}
+  if(!opts.export)layout={rects,W,H};
+}
+function bingoLines(){const n=N(),d=S.done,L=[];
+  for(let r=0;r<n;r++){const row=[...Array(n)].map((_,c)=>r*n+c);if(row.every(i=>d[i]))L.push(row)}
+  for(let c=0;c<n;c++){const col=[...Array(n)].map((_,r)=>r*n+c);if(col.every(i=>d[i]))L.push(col)}
+  const a=[...Array(n)].map((_,k)=>k*n+k),b=[...Array(n)].map((_,k)=>k*n+(n-1-k));if(a.every(i=>d[i]))L.push(a);if(b.every(i=>d[i]))L.push(b);return L}
+
+// ====== UI ======
+const cv=$('cv');let hl=-1;
+function preview(){
+  // preview uses wall format on small phones, else chosen format (print previews as post)
+  const f=S.fmt==='print'?'post':S.fmt;draw(cv,f,{highlight:hl,clock:1});
+  $('screen').style.maxWidth=f==='wall'?'330px':f==='story'?'360px':'420px';
+  const doneN=S.done.filter((d,i)=>d&&!isFree(i)).length,total=K()-(S.freeSq&&center()>=0?1:0);$('count').textContent=`${doneN} of ${total}`;
+}
+function buildCells(){
+  const n=N(),box=$('cells');box.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;box.innerHTML='';
+  for(let i=0;i<n*n;i++){const inp=document.createElement('input');inp.maxLength=60;inp.dataset.i=i;
+    if(isFree(i)){inp.value='FREE';inp.disabled=true;inp.className='free'}else{inp.value=S.goals[i]||'';inp.placeholder=`Goal ${i+1}`}
+    inp.oninput=()=>{S.goals[i]=inp.value;save();preview()};
+    inp.onfocus=()=>{hl=i;preview()};inp.onblur=()=>{hl=-1;preview()};box.appendChild(inp)}
+}
+function segs(){
+  document.querySelectorAll('#sizeSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.n===S.n));
+  document.querySelectorAll('#fmtSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fmt));
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  $('freeSq').checked=S.freeSq;$('freeSq').disabled=S.n%2===0;
+  const F=FMTS[S.fmt];$('fmtNote').textContent=F.label+(S.fmt==='wall'?'. The top is left clear for your clock.':'')+(pro?'':(F.pro?' Print size needs Pro.':' Free downloads have a small tag at the bottom.'));
+}
+function buildThemes(){
+  const box=$('themes');box.innerHTML='';const keep=S.theme;
+  THEMES.forEach(t=>{const b=document.createElement('button');b.className='th'+(t.id===S.theme?' on':'');b.type='button';
+    const c=document.createElement('canvas');c.width=180;c.height=180;b.appendChild(c);
+    const sp=document.createElement('span');sp.textContent=t.name;b.appendChild(sp);
+    if(!t.free){const l=document.createElement('i');l.className='lock';l.textContent='PRO';b.appendChild(l)}
+    b.onclick=()=>{S.theme=t.id;save();document.querySelectorAll('.th').forEach(x=>x.classList.remove('on'));b.classList.add('on');preview();if(!t.free&&!pro)toast('Pro theme: preview it free, unlock to download')};
+    box.appendChild(b);
+    // mini swatch
+    const x=c.getContext('2d');bg(x,180,180,t);const g=8,cs=(180-28-g*2)/3;
+    for(let i=0;i<9;i++){const r=Math.floor(i/3),k=i%3,px=14+k*(cs+g),py=14+r*(cs+g);x.fillStyle=t.cell;rr(x,px,py,cs,cs,cs*t.rad*.5);x.fill();if(t.lineW){x.strokeStyle=t.cellLine;x.lineWidth=Math.max(1,t.lineW*.6);x.stroke()}if(i===0||i===4||i===8)mark(x,t,px,py,cs,cs,i)}
+  });S.theme=keep;
+}
+document.querySelectorAll('#sizeSeg button').forEach(b=>b.onclick=()=>{
+  const old=S.n,nw=+b.dataset.n;if(old===nw)return;
+  const goals=S.goals.filter((g,i)=>!(S.freeSq&&i===center())),done=S.done.filter((g,i)=>!(S.freeSq&&i===center()));
+  S.n=nw;if(nw%2===0)S.freeSq=false;S.goals=[];S.done=[];const k=nw*nw;let j=0;
+  for(let i=0;i<k;i++){if(S.freeSq&&i===center()){S.goals.push('');S.done.push(1)}else{S.goals.push(goals[j]||'');S.done.push(done[j]||0);j++}}
+  norm();save();segs();buildCells();preview()});
+$('freeSq').onchange=e=>{S.freeSq=e.target.checked;if(!S.freeSq&&center()>=0)S.done[center()]=0;norm();save();buildCells();preview()};
+document.querySelectorAll('#fmtSeg button').forEach(b=>b.onclick=()=>{S.fmt=b.dataset.f;save();segs();preview()});
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;segs()});
+$('title').oninput=e=>{S.title=e.target.value;save();preview()};
+$('sub').oninput=e=>{S.sub=e.target.value;save();preview()};
+const sel=$('cat');Object.keys(IDEAS).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+$('fill').onclick=()=>{const pool=ALL.filter(x=>!sel.value||x.c===sel.value).map(x=>x.t).filter(t=>!S.goals.includes(t));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  let filled=0;S.goals.forEach((g,i)=>{if(!g&&!isFree(i)&&pool.length){S.goals[i]=pool.pop();filled++}});
+  if(!filled)toast('No empty squares. Clear one to fill it.');save();buildCells();preview()};
+$('shuffle').onclick=()=>{const idx=[...Array(K()).keys()].filter(i=>!isFree(i));const pairs=idx.map(i=>[S.goals[i],S.done[i]]);
+  for(let i=pairs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]]}
+  idx.forEach((i,k)=>{S.goals[i]=pairs[k][0];S.done[i]=pairs[k][1]});save();buildCells();preview()};
+$('clear').onclick=()=>{if(!S.goals.some(Boolean)&&!S.done.some(Boolean))return;S.goals=S.goals.map(()=>'');S.done=S.done.map(()=>0);norm();save();buildCells();preview();toast('Cleared')};
+
+cv.addEventListener('click',e=>{
+  if(!layout)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*layout.W/r.width,y=(e.clientY-r.top)*layout.H/r.height;
+  const i=layout.rects.findIndex(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);if(i<0||isFree(i)||viewing)return;
+  if(S.mode==='edit'){const inp=document.querySelector(`#cells input[data-i="${i}"]`);if(inp){inp.focus();inp.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  if(!S.goals[i]){const inp=document.querySelector(`#cells input[data-i="${i}"]`);if(inp){inp.focus();inp.scrollIntoView({block:'center',behavior:'smooth'})}toast('Write a goal in this square first');return}
+  const before=bingoLines().length;S.done[i]=S.done[i]?0:1;save();preview();
+  const after=bingoLines().length;
+  if(S.done[i]){if(after>before){confetti(80);toast(after>1?`${after} bingos!`:'BINGO!')}else confetti(18)}
+});
+
+function canDownload(){const t=theme();if(!pro&&(!t.free||FMTS[S.fmt].pro)){toast(FMTS[S.fmt].pro?'Print size is a Pro feature':'That theme is Pro. Pick a free one or unlock Pro.');$('proBox').scrollIntoView({block:'center',behavior:'smooth'});return false}return true}
+$('dl').onclick=async()=>{if(!S.goals.some(Boolean)){toast('Add a few goals first');return}if(!canDownload())return;
+  await fontsReady();const c=document.createElement('canvas');draw(c,S.fmt,{export:1,tag:!pro});
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${(S.title||'bingo').replace(/[^\w]+/g,'-').toLowerCase()}-${S.fmt}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)},'image/png');
+  toast(S.fmt==='wall'?'Saved. Set it as your lock screen!':'Saved')};
+$('share').onclick=async()=>{const o={t:S.title,s:S.sub,n:S.n,f:S.freeSq?1:0,g:S.goals,d:S.done.join(''),th:S.theme};
+  const url=location.origin+location.pathname+'#c='+enc(o);
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:S.title,text:'My bingo card for the year. Make yours:',url});return}}catch(e){}
+  try{await navigator.clipboard.writeText(url);toast('Link copied. Send it to a friend to keep you honest.')}catch(e){prompt('Copy this link:',url)}};
+$('makeOwn').onclick=()=>{location.href=location.pathname};
+
+// ====== License ======
+function setPro(on){pro=on;document.body.classList.toggle('is-pro',on);segs()}
+$('unlock').onclick=async()=>{const key=$('key').value.trim(),msg=$('keyMsg');if(!key){msg.textContent='Paste the license key from your Gumroad receipt.';return}
+  msg.textContent='Checking…';
+  try{const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:key,increment_uses_count:'false'})});
+    const j=await r.json();
+    if(j.success&&!(j.purchase&&(j.purchase.refunded||j.purchase.chargebacked))){try{localStorage.setItem(STORE+'.key',key)}catch(e){}setPro(true);msg.textContent='';confetti(60)}
+    else msg.textContent='That key did not work. Check it against your Gumroad receipt, or reply to the receipt email for help.'}
+  catch(e){msg.textContent='Could not reach the license server. Check your connection and try again.'}};
+
+// ====== Toast + confetti ======
+let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+const cc=$('confetti'),cx=cc.getContext('2d');let parts=[],anim=0;
+function confetti(k){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cc.width=innerWidth;cc.height=innerHeight;const t=theme(),cols=[t.markC,t.titleC,'#ffd56b','#ff5e7e','#5cc7d6'];
+  for(let i=0;i<k;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[i%cols.length],a:Math.random()*6,l:90});
+  if(!anim)anim=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});
+  anim=parts.length?requestAnimationFrame(tick):0;if(!anim)cx.clearRect(0,0,cc.width,cc.height)}
+
+// ====== Ideas list (SEO) ======
+$('ideaList').innerHTML=Object.entries(IDEAS).map(([c,l])=>`<h3>${c}</h3>`+l.map(x=>`<li>${x}</li>`).join('')).join('');
+
+window.__gbLayout=()=>layout;
+// ====== Init ======
+function fontsReady(){const fs=['600 20px "Inter Tight"','900 20px "Inter Tight"','italic 400 20px "Instrument Serif"','800 20px "Bricolage Grotesque"','600 20px "Bricolage Grotesque"','500 20px "Fraunces"','italic 500 20px "Fraunces"','700 20px "Caveat"','500 20px "Pixelify Sans"','700 20px "Pixelify Sans"','400 20px "Space Mono"','700 20px "Space Mono"'];
+  return Promise.all(fs.map(f=>document.fonts.load(f).catch(()=>0)))}
+if(viewing){const host=$('screen').parentElement;$('viewMsg').textContent='A friend shared their bingo card with you. Make yours in 2 minutes.';
+  const wrap=document.createElement('div');wrap.style.maxWidth='360px';wrap.style.margin='18px auto';wrap.appendChild(host);$('app').after(wrap)}
+$('title').value=S.title;$('sub').value=S.sub;setPro(pro);segs();buildCells();buildThemes();preview();
+fontsReady().then(()=>{buildThemes();preview()});
+})();
+</script>
+</body>
+</html>
