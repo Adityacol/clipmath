@@ -1,0 +1,36 @@
+{
+  "slug": "packpoint",
+  "brand": {"name": "PackPoint", "bg": "#e9f5f1", "ink": "#12302a", "accent": "#e07a1f", "ratio": "1179/2556",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d8/6f/d0/d86fd0d7-4763-9ef9-9396-f3dcc7bc6db3/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg",
+    "hfont": "Fraunces", "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600"},
+  "headline": "PackPoint, App Store screenshots redone",
+  "intro": "2,500 ratings at 4.7 and coverage from the Washington Post and BBC, but the listing has 3 bare screenshots with no captions, so none of that comes across in search. Here's a 4 frame set made only from your current screenshots, sized for the 6.9 inch iPhone slot.",
+  "before": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e9/d9/8b/e9d98b5a-5863-1da3-e0a6-9b361aa54a45/free-iphone-1-home.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/46/44/524644c1-28fb-84e0-74a7-70de704fdb43/free-iphone-2-activities.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/b6/5f/25b65f6b-d73d-0421-66df-3d93605f2400/free-iphone-3-list.png/392x696bb.png"
+  ],
+  "frames": [
+    {"kind": "phone", "title": "Never forget your <em>charger</em> again", "sub": "A packing list built for your exact trip",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/b6/5f/25b65f6b-d73d-0421-66df-3d93605f2400/free-iphone-3-list.png/392x696bb.png",
+     "chips": [{"text": "★ 4.7 · 2,500+ ratings", "style": "left:6cqw;top:146cqw"}],
+     "why": "Hero frame leads with the feeling everyone knows, then the list itself as proof."},
+    {"kind": "phone", "title": "Tell it where you're going. <em>It packs for you.</em>", "sub": "City, dates, nights. PackPoint checks the forecast too.",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e9/d9/8b/e9d98b5a-5863-1da3-e0a6-9b361aa54a45/free-iphone-1-home.png/392x696bb.png",
+     "chips": [{"text": "☂ Rain in Lisbon on Thu", "style": "right:5cqw;top:132cqw;background:#e07a1f;color:#fff"}],
+     "why": "Explains the how in one line. The weather chip shows the smart part without a paragraph."},
+    {"kind": "phone", "title": "Beach, hiking or <em>a board meeting</em>", "sub": "Pick your activities and the list adapts",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/46/44/524644c1-28fb-84e0-74a7-70de704fdb43/free-iphone-2-activities.png/392x696bb.png",
+     "why": "Activities screen with a headline that covers both leisure and business travellers."},
+    {"kind": "features", "title": "Packs smarter <em style=\"color:#ffe2c7\">every trip</em>", "bg": "#1f5d50", "foot": "As featured in The Washington Post, BBC and LA Times",
+     "items": [["Weather aware", "Umbrella in the list if it'll rain"], ["Counts the outfits", "Based on how many nights you're away"], ["International trips", "Adapters, passport, the stuff you forget"], ["Laundry and repeat basics", "Pack less when you can wash or rewear"]],
+     "why": "Closing frame for the press credibility and the details that show it's genuinely smart."}
+  ],
+  "notes": [
+    "Built only from the 3 screenshots on your current listing, no new captures yet.",
+    "Headlines first, because people decide from the first 2 or 3 frames in search, usually without reading the description.",
+    "Frames are 1290 x 2796 (6.9 inch). The full set would also cover iPad and add 2 more frames (trip overview, sharing).",
+    "Optional: a 15 to 30 second App Preview video, city typed in, list builds itself."
+  ],
+  "footer": "Spec work made by aditya to show the idea. Not affiliated with PackPoint and not live anywhere."
+}
