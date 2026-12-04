@@ -1,0 +1,285 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --accent: #6d5efc; --accent-2: #8f84ff; --ok: #14ae5c; --warn: #f24822; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--figma-color-text, #1e1e1e); background: var(--figma-color-bg, #fff); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 10px; border-bottom: 1px solid var(--figma-color-border, #e6e6e6); }
+  h1 { font-size: 13px; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+  .badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: var(--figma-color-bg-secondary, #f0f0f0); color: var(--figma-color-text-secondary, #666); }
+  .badge.pro { background: var(--accent); color: #fff; }
+  main { padding: 10px 14px 14px; }
+  .sel { padding: 8px 10px; border-radius: 6px; background: var(--figma-color-bg-secondary, #f5f5f5); color: var(--figma-color-text-secondary, #555); margin-bottom: 10px; }
+  .sel b { color: var(--figma-color-text, #1e1e1e); font-weight: 600; }
+  .group { margin: 10px 0 2px; display: flex; justify-content: space-between; align-items: center; }
+  .group span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--figma-color-text-secondary, #777); }
+  .group button { border: 0; background: none; color: var(--accent); font-size: 11px; cursor: pointer; padding: 0; }
+  label.p { display: flex; align-items: center; gap: 8px; padding: 4px 2px; border-radius: 4px; cursor: pointer; }
+  label.p:hover { background: var(--figma-color-bg-hover, #f5f5f5); }
+  label.p .dim { margin-left: auto; color: var(--figma-color-text-tertiary, #999); font-variant-numeric: tabular-nums; font-size: 11px; }
+  label.p.locked { opacity: .55; }
+  .lock { font-size: 9px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 0 3px; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+  .seg { display: flex; border: 1px solid var(--figma-color-border, #ddd); border-radius: 6px; overflow: hidden; flex: 1; }
+  .seg button { flex: 1; border: 0; background: none; padding: 6px; font: inherit; cursor: pointer; color: inherit; }
+  .seg button.on { background: var(--figma-color-bg-selected, #e5f4ff); font-weight: 600; }
+  .seg button:disabled { opacity: .45; cursor: not-allowed; }
+  .btn { width: 100%; border: 0; border-radius: 6px; padding: 9px; font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: #fff; margin-top: 10px; }
+  .btn:hover { background: var(--accent-2); }
+  .btn.sec { background: var(--figma-color-bg-secondary, #f0f0f0); color: var(--figma-color-text, #1e1e1e); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .card { margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--figma-color-border, #e6e6e6); }
+  .card h2 { font-size: 12px; margin: 0 0 4px; }
+  .card p { margin: 0 0 8px; color: var(--figma-color-text-secondary, #666); }
+  .card ul { margin: 0 0 8px; padding-left: 16px; color: var(--figma-color-text-secondary, #666); }
+  input[type=text], select { width: 100%; padding: 7px 8px; border-radius: 6px; border: 1px solid var(--figma-color-border, #ddd); font: inherit; background: var(--figma-color-bg, #fff); color: inherit; }
+  .msg { margin-top: 6px; font-size: 11px; min-height: 14px; }
+  .msg.err { color: var(--warn); } .msg.ok { color: var(--ok); }
+  .small { font-size: 11px; color: var(--figma-color-text-tertiary, #999); }
+  a { color: var(--accent); cursor: pointer; }
+  .hide { display: none; }
+  hr { border: 0; border-top: 1px solid var(--figma-color-border, #e6e6e6); margin: 14px 0 4px; }
+</style>
+</head>
+<body>
+<header><h1>Launch Sizes</h1><span id="badge" class="badge">Free</span></header>
+<main>
+  <div id="sel" class="sel">Select a frame to resize.</div>
+
+  <div id="presets"></div>
+  <div class="small" id="freeNote" style="margin-top:6px"></div>
+
+  <div class="row">
+    <div class="seg" id="modeSeg">
+      <button data-mode="contain" class="on" title="Fit the whole design inside the size (and inside the safe area)">Fit</button>
+      <button data-mode="cover" title="Fill the size edge to edge, cropping overflow">Fill</button>
+    </div>
+  </div>
+  <label class="p" style="margin-top:6px"><input type="checkbox" id="guides"> Add safe zone guides <span id="guidesLock" class="lock">PRO</span></label>
+
+  <button class="btn" id="go">Make sizes</button>
+
+  <hr>
+  <div class="row">
+    <select id="fmt" style="flex:1"><option>PNG</option><option>JPG</option></select>
+    <select id="scale" style="flex:1"><option value="1">1x</option><option value="2">2x</option></select>
+  </div>
+  <button class="btn sec" id="zip">Export all as ZIP <span class="lock" id="zipLock">PRO</span></button>
+  <div class="msg" id="zipMsg"></div>
+
+  <div class="card" id="upgrade">
+    <h2>Launch Sizes Pro, $12 once</h2>
+    <ul>
+      <li>All 27 sizes: App Store, Google Play, Product Hunt, Reels, TikTok, Shorts, YouTube, banners</li>
+      <li>Many frames and sizes in one click</li>
+      <li>Fill mode and safe zone guides</li>
+      <li>Export everything as one ZIP</li>
+    </ul>
+    <button class="btn" id="buy">Get Pro</button>
+    <div style="margin-top:10px">
+      <input type="text" id="key" placeholder="Paste your license key">
+      <button class="btn sec" id="activate">Activate</button>
+      <div class="msg" id="licMsg"></div>
+    </div>
+  </div>
+
+  <div class="card hide" id="proCard">
+    <h2>Pro is active</h2>
+    <p class="small" id="proKey"></p>
+    <a id="deactivate">Remove license from this computer</a>
+  </div>
+</main>
+
+<script>/*JSZIP*/</script>
+<script>
+var CONFIG = {
+  productId: "GUMROAD_PRODUCT_ID",
+  buyUrl: "GUMROAD_URL",
+  recheckDays: 14,
+  offlineGraceDays: 60
+};
+var state = { pro: false, presets: [], freeMax: 3, mode: "contain", selCount: 0, license: null };
+var $ = function (id) { return document.getElementById(id); };
+function send(m) { parent.postMessage({ pluginMessage: m }, "*"); }
+
+function render() {
+  $("badge").textContent = state.pro ? "Pro" : "Free";
+  $("badge").className = "badge" + (state.pro ? " pro" : "");
+  $("upgrade").classList.toggle("hide", state.pro);
+  $("proCard").classList.toggle("hide", !state.pro);
+  if (state.pro && state.license) $("proKey").textContent = "Key ending " + state.license.key.slice(-6);
+  $("guidesLock").classList.toggle("hide", state.pro);
+  $("zipLock").classList.toggle("hide", state.pro);
+  $("guides").disabled = !state.pro;
+  var coverBtn = document.querySelector('[data-mode=cover]');
+  coverBtn.disabled = !state.pro;
+  if (!state.pro) setMode("contain");
+  $("freeNote").textContent = state.pro ? "" : "Free: one frame, up to " + state.freeMax + " sizes per click.";
+
+  var box = $("presets");
+  var checked = {};
+  box.querySelectorAll("input[type=checkbox]").forEach(function (c) { checked[c.value] = c.checked; });
+  box.innerHTML = "";
+  var groups = {};
+  state.presets.forEach(function (p) { (groups[p.group] = groups[p.group] || []).push(p); });
+  Object.keys(groups).forEach(function (g) {
+    var head = document.createElement("div");
+    head.className = "group";
+    head.innerHTML = "<span></span><button>All</button>";
+    head.firstChild.textContent = g;
+    head.lastChild.onclick = function () {
+      var inputs = Array.prototype.slice.call(box.querySelectorAll('input[data-group="' + g + '"]:not(:disabled)'));
+      var all = inputs.every(function (i) { return i.checked; });
+      inputs.forEach(function (i) { i.checked = !all; });
+      enforceFree();
+    };
+    box.appendChild(head);
+    groups[g].forEach(function (p) {
+      var locked = !state.pro && !p.free;
+      var l = document.createElement("label");
+      l.className = "p" + (locked ? " locked" : "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = p.id; cb.disabled = locked; cb.dataset.group = g;
+      cb.checked = !locked && !!checked[p.id];
+      cb.onchange = enforceFree;
+      l.appendChild(cb);
+      var t = document.createElement("span"); t.textContent = p.name; l.appendChild(t);
+      if (locked) { var k = document.createElement("span"); k.className = "lock"; k.textContent = "PRO"; l.appendChild(k); }
+      var d = document.createElement("span"); d.className = "dim"; d.textContent = p.w + "×" + p.h; l.appendChild(d);
+      box.appendChild(l);
+    });
+  });
+}
+
+function enforceFree() {
+  if (state.pro) return;
+  var on = Array.prototype.slice.call(document.querySelectorAll("#presets input:checked"));
+  if (on.length > state.freeMax) {
+    on.slice(state.freeMax).forEach(function (c) { c.checked = false; });
+    send({ type: "notify", text: "Free makes " + state.freeMax + " sizes per click. Pro makes all of them at once." });
+  }
+}
+
+function setMode(m) {
+  state.mode = m;
+  document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === m); });
+}
+document.querySelectorAll("#modeSeg button").forEach(function (b) { b.onclick = function () { setMode(b.dataset.mode); }; });
+
+$("go").onclick = function () {
+  var ids = Array.prototype.slice.call(document.querySelectorAll("#presets input:checked")).map(function (c) { return c.value; });
+  if (!state.selCount) { send({ type: "notify", text: "Select a frame first" }); return; }
+  if (!ids.length) { send({ type: "notify", text: "Pick at least one size" }); return; }
+  send({ type: "generate", presets: ids, mode: state.mode, guides: $("guides").checked, pro: state.pro });
+};
+
+$("zip").onclick = function () {
+  if (!state.pro) { $("zipMsg").className = "msg err"; $("zipMsg").textContent = "ZIP export is part of Pro."; return; }
+  $("zip").disabled = true;
+  $("zipMsg").className = "msg"; $("zipMsg").textContent = "Exporting…";
+  send({ type: "export", format: $("fmt").value, scale: Number($("scale").value) });
+};
+
+$("buy").onclick = function () { send({ type: "open", url: CONFIG.buyUrl }); };
+
+function verify(key, firstTime) {
+  var body = new URLSearchParams();
+  body.set("product_id", CONFIG.productId);
+  body.set("license_key", key.trim());
+  body.set("increment_uses_count", firstTime ? "true" : "false");
+  return fetch("https://api.gumroad.com/v2/licenses/verify", { method: "POST", body: body })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.success) return { ok: false, reason: j.message || "That key didn't work." };
+      var p = j.purchase || {};
+      if (p.refunded || p.chargebacked || p.disputed) return { ok: false, reason: "This purchase was refunded." };
+      if (p.subscription_ended_at || p.subscription_cancelled_at || p.subscription_failed_at) return { ok: false, reason: "This subscription has ended." };
+      return { ok: true };
+    });
+}
+
+$("activate").onclick = function () {
+  var key = $("key").value.trim();
+  if (!key) return;
+  $("activate").disabled = true;
+  $("licMsg").className = "msg"; $("licMsg").textContent = "Checking…";
+  verify(key, true).then(function (res) {
+    $("activate").disabled = false;
+    if (!res.ok) { $("licMsg").className = "msg err"; $("licMsg").textContent = res.reason; return; }
+    state.license = { key: key, verifiedAt: Date.now() };
+    send({ type: "save-license", license: state.license });
+    state.pro = true; render();
+  }).catch(function () {
+    $("activate").disabled = false;
+    $("licMsg").className = "msg err"; $("licMsg").textContent = "Couldn't reach the license server. Check your connection and try again.";
+  });
+};
+
+$("deactivate").onclick = function () {
+  send({ type: "clear-license" });
+  state.license = null; state.pro = false; render();
+};
+
+function checkStored(lic) {
+  if (!lic || !lic.key) { state.pro = false; render(); return; }
+  state.license = lic;
+  var age = (Date.now() - (lic.verifiedAt || 0)) / 86400000;
+  state.pro = age < CONFIG.offlineGraceDays;
+  render();
+  if (age < CONFIG.recheckDays) return;
+  verify(lic.key, false).then(function (res) {
+    if (res.ok) {
+      lic.verifiedAt = Date.now(); send({ type: "save-license", license: lic });
+      state.pro = true;
+    } else {
+      send({ type: "clear-license" }); state.license = null; state.pro = false;
+      $("licMsg").className = "msg err"; $("licMsg").textContent = res.reason;
+    }
+    render();
+  }).catch(function () { /* offline: keep grace period */ });
+}
+
+onmessage = function (e) {
+  var m = e.data.pluginMessage;
+  if (!m) return;
+  if (m.type === "init") {
+    state.presets = m.presets; state.freeMax = m.freeMax;
+    render();
+    if (!document.querySelector("#presets input:checked")) {
+      ["ig-post", "x-post", "li-post"].forEach(function (id) { var c = document.querySelector('#presets input[value="' + id + '"]'); if (c) c.checked = true; });
+    }
+    checkStored(m.license);
+  } else if (m.type === "selection") {
+    state.selCount = m.count;
+    var s = $("sel");
+    if (!m.count) { s.textContent = "Select a frame to resize."; }
+    else {
+      s.innerHTML = "";
+      var b = document.createElement("b");
+      b.textContent = m.count === 1 ? m.names[0] : m.count + " frames";
+      s.appendChild(document.createTextNode("Source: ")); s.appendChild(b);
+      if (m.count > 1 && !state.pro) s.appendChild(document.createTextNode(" (Free uses the first one)"));
+    }
+  } else if (m.type === "export-progress") {
+    $("zipMsg").textContent = "Exporting " + (m.done + 1) + " of " + m.total + "…";
+  } else if (m.type === "export-done") {
+    $("zip").disabled = false;
+    if (!m.files.length) { $("zipMsg").textContent = ""; return; }
+    var zip = new JSZip();
+    m.files.forEach(function (f) { zip.file(f.name, f.bytes); });
+    zip.generateAsync({ type: "blob" }).then(function (blob) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "launch-sizes.zip";
+      document.body.appendChild(a); a.click(); a.remove();
+      $("zipMsg").className = "msg ok"; $("zipMsg").textContent = "Saved " + m.files.length + " files as launch-sizes.zip";
+    });
+  }
+};
+
+send({ type: "ready" });
+</script>
+</body>
+</html>

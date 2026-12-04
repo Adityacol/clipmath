@@ -1,0 +1,13 @@
+{
+  "name": "Launch Sizes",
+  "id": "0000000000000000001",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://api.gumroad.com"],
+    "reasoning": "Checks a Pro license key with Gumroad, where Pro is sold. No design data is sent."
+  }
+}
