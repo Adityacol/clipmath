@@ -352,7 +352,7 @@ function drawFinale(T,lt,dur){
 }
 
 function watermark(){
-  const s=Z(26);ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free at ClipMath · Nice List Video';const w=ctx.measureText(txt).width+Z(44),h=s*2;
+  const s=Z(26);ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free at Northcut · Nice List Video';const w=ctx.measureText(txt).width+Z(44),h=s*2;
   const x=(W-w)/2,y=H-Z(44)-h;ctx.globalAlpha=.9;ctx.fillStyle='rgba(0,0,0,.5)';roundRect(x,y,w,h,h/2);ctx.fill();
   ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(txt,W/2,y+h/2+1);ctx.restore();
 }
