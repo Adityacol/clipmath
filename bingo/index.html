@@ -205,11 +205,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   <details class="faq"><summary>Can I get a refund?</summary><p>Yes. If Pro isn't for you, reply to your Gumroad receipt within 14 days and you'll get your $5 back.</p></details>
 </section>
 </main>
-<footer><div class="wrap">Goal Bingo is a small project from <a href="../">ClipMath</a>. Runs in your browser, no sign up. <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+<footer><div class="wrap">Goal Bingo is a small project from <a href="../">Northcut</a>. Runs in your browser, no sign up. <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
 
 <script>
 (()=>{
-const GUMROAD_PRODUCT_ID='REPLACE_ME';
+const GUMROAD_PRODUCT_ID='yuK_ORCKagshN1Sr5ZL5pQ==';
 const STORE='goalbingo.v1';
 const SITE='goalbingo · adityacol.github.io/clipmath/bingo';
 const $=id=>document.getElementById(id);
@@ -450,7 +450,7 @@ function tick(){cx.clearRect(0,0,cc.width,cc.height);parts=parts.filter(p=>p.l--
 // ====== Ideas list (SEO) ======
 $('ideaList').innerHTML=Object.entries(IDEAS).map(([c,l])=>`<h3>${c}</h3>`+l.map(x=>`<li>${x}</li>`).join('')).join('');
 
-window.__gbLayout=()=>layout;
+
 // ====== Init ======
 function fontsReady(){const fs=['600 20px "Inter Tight"','900 20px "Inter Tight"','italic 400 20px "Instrument Serif"','800 20px "Bricolage Grotesque"','600 20px "Bricolage Grotesque"','500 20px "Fraunces"','italic 500 20px "Fraunces"','700 20px "Caveat"','500 20px "Pixelify Sans"','700 20px "Pixelify Sans"','400 20px "Space Mono"','700 20px "Space Mono"'];
   return Promise.all(fs.map(f=>document.fonts.load(f).catch(()=>0)))}

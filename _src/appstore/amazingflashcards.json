@@ -1,0 +1,44 @@
+{
+  "slug": "amazingflashcards",
+  "brand": {"name": "Amazing Flash Cards", "bg": "#edf3ff", "ink": "#0f1a33", "accent": "#2563eb",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dd/12/e5/dd12e593-7a06-7ed6-e19d-6aecf27e8934/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg",
+    "hfont": "Bricolage Grotesque", "gfonts": "family=Bricolage+Grotesque:opsz,wght@12..96,700"},
+  "headline": "Amazing Flash Cards, App Store screenshots redone",
+  "intro": "4.8 stars from 1,400+ ratings, but the listing shows plain captures with no words on them, so someone scrolling search can't tell what makes it better than the 50 other flashcard apps. Here's a 5 frame set made only from your current screenshots, sized for the 6.9 inch iPhone slot.",
+  "before": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/70/61/e9706144-9efa-ed4d-41e0-383d2e04ea65/a7076aa0-653c-40d4-bf09-f866633bf5d2_1.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0f/2c/8b/0f2c8b8e-6a39-dc0a-76cc-ff8af51a1f86/eacd2582-8c2c-4d7a-bef9-4ced39d734ac_2.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2e/fb/22/2efb2283-695b-abba-396b-374250c1efcd/38849950-de06-4db1-981b-6b04f4932345_3.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b1/b5/7c/b1b57ca5-c362-e430-bb31-e292643a9775/580f9246-1b6f-43b6-8b80-c816b312b3ce_4.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c4/15/92/c415927d-de25-bd82-cb53-a37f2c2998f4/ee3927b3-4799-4a7e-9335-036d17d943db_5.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9d/09/fa/9d09fa0a-7df1-c17a-bb2e-990f4f8a3f47/1a21f8b2-2006-47f6-9ed0-14f81dfeff36_6.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/05/be/a4/05bea4d7-a8d1-bb70-66d0-f01e0acfee39/5dd51584-38b3-4b9f-bb31-3816d67c1897_7.png/392x696bb.png"
+  ],
+  "frames": [
+    {"kind": "phone", "title": "Memorize anything. <em>No ads, ever.</em>", "sub": "Make cards, study them, actually remember them",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0f/2c/8b/0f2c8b8e-6a39-dc0a-76cc-ff8af51a1f86/eacd2582-8c2c-4d7a-bef9-4ced39d734ac_2.png/392x696bb.png",
+     "chips": [{"text": "★ 4.8 · 1,405 ratings", "style": "left:6cqw;top:150cqw"}],
+     "why": "Hero frame: the two things reviewers praise most (it works, no ads) in one line."},
+    {"kind": "phone", "title": "Turn your notes into cards <em>in seconds</em>", "sub": "Generate flash cards from PDFs, photos or a prompt",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b1/b5/7c/b1b57ca5-c362-e430-bb31-e292643a9775/580f9246-1b6f-43b6-8b80-c816b312b3ce_4.png/392x696bb.png",
+     "chips": [{"text": "📄 Lecture.pdf → 42 cards", "style": "right:5cqw;top:132cqw;background:#2563eb;color:#fff"}],
+     "why": "Card generation is the newest and most searched feature, but it doesn't appear anywhere on the current screenshots."},
+    {"kind": "phone", "title": "Study the cards <em>you keep missing</em>", "sub": "Multiple choice, type the answer, match sides",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2e/fb/22/2efb2283-695b-abba-396b-374250c1efcd/38849950-de06-4db1-981b-6b04f4932345_3.png/392x696bb.png",
+     "chips": [{"text": "✓ Multiple choice", "style": "left:5cqw;top:140cqw"}, {"text": "⌨ Type answer", "style": "right:5cqw;top:176cqw"}],
+     "why": "Turns a bland results screen into the study modes story, which is what Premium sells."},
+    {"kind": "phone", "title": "Every subject, <em>neatly sorted</em>", "sub": "Decks and subdecks, synced across iPhone, iPad and Mac",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c4/15/92/c415927d-de25-bd82-cb53-a37f2c2998f4/ee3927b3-4799-4a7e-9335-036d17d943db_5.png/392x696bb.png",
+     "why": "Organisation + sync, for students with lots of classes."},
+    {"kind": "phone", "title": "Easy on the eyes <em>at 1 AM</em>", "sub": "Full dark mode for late night cramming", "bg": "#0f1a33", "ink": "#ffffff", "hl": "#7fb0ff",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/05/be/a4/05bea4d7-a8d1-bb70-66d0-f01e0acfee39/5dd51584-38b3-4b9f-bb31-3816d67c1897_7.png/392x696bb.png",
+     "why": "A dark frame at the end breaks the rhythm and shows off dark mode."}
+  ],
+  "notes": [
+    "Built only from the screenshots on your current listing, no new captures yet.",
+    "Every frame now has a headline you can read at thumbnail size, since most people decide from the first 2 or 3 frames in search.",
+    "Frames are 1290 x 2796 (6.9 inch). The full set would also cover iPad and Mac, recaptured on current devices.",
+    "Optional: a 15 to 30 second App Preview video that shows a PDF turning into cards."
+  ],
+  "footer": "Spec work made by aditya to show the idea. Not affiliated with Amazing Flash Cards and not live anywhere."
+}

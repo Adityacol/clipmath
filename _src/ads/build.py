@@ -22,7 +22,7 @@ def ad_versus(a, b):
     L, R = a['left'], a['right']
     rows = ''.join(f'<div class="vr"><span>{E(x)}</span><span>{E(y)}</span></div>' for x, y in a['rows'])
     return f'''<div class="ad" style="background:{b['bg']};color:{b['ink']}">
-  <div class="h vt">{E(a['title'])}</div>
+  <div class="h vt">{a["title"]}</div>
   <div class="vs">
     <div class="vc"><div class="ph2" style="background-image:url({img(L['photo'],700)});{L.get('style','')}"></div><div class="m vl">{E(L['label'])}</div></div>
     <div class="vc"><div class="ph2" style="background-image:url({img(R['photo'],700)})"></div><div class="m vl" style="background:{b['ink']};color:{b['bg']}">{E(R['label'])}</div></div>

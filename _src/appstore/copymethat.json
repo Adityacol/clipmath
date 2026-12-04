@@ -1,0 +1,43 @@
+{
+  "slug": "copymethat",
+  "brand": {"name": "Copy Me That", "bg": "#fbf3ea", "ink": "#2a1418", "accent": "#c8102e",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9c/31/b7/9c31b7d0-9cc7-8f94-d712-0a241549540b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.jpg",
+    "hfont": "Fraunces", "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600"},
+  "headline": "Copy Me That, App Store screenshots redone",
+  "intro": "Your app is great and the reviews say so, but the store page still shows plain captures from a few iPhones ago, one with a 2018 meal plan. Here's a 5 frame set built only from your current screenshots, sized for the 6.9 inch iPhone slot.",
+  "before": [
+    "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/09/2f/ce/092fce0b-51be-5be3-2a3c-5a5ae981af40/pr_source.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/73/ff/6f73fffc-ab11-a804-a736-23df218ba660/pr_source.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/f2/73/3cf27331-0ff3-d277-b4f9-505039cc57cc/pr_source.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/94/f6/f594f65b-3aec-6e80-9518-b477f8f9b711/mzl.lrxggxxg.png/392x696bb.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dd/82/ad/dd82ad90-a878-9fc1-0939-659b2959b027/pr_source.png/392x696bb.png"
+  ],
+  "frames": [
+    {"kind": "phone", "title": "Every recipe you love, <em>in one place</em>", "sub": "Recipe box, shopping list and meal planner in one app",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/09/2f/ce/092fce0b-51be-5be3-2a3c-5a5ae981af40/pr_source.png/392x696bb.png",
+     "chips": [{"text": "★ 4.6 · 1,196 ratings", "style": "left:7cqw;top:150cqw"}],
+     "why": "Hero frame: says what it is in one line. Most people only see the first two frames in search."},
+    {"kind": "phone", "title": "Save any recipe <em>without the life story</em>", "sub": "Copy from any website or social app. You keep the full recipe, not just a link.",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3c/f2/73/3cf27331-0ff3-d277-b4f9-505039cc57cc/pr_source.png/392x696bb.png",
+     "chips": [{"text": "Share → Copy Me That", "style": "right:6cqw;top:120cqw;background:#c8102e;color:#fff"}],
+     "why": "The main reason people download: grabbing recipes off cluttered blogs. Leads with the pain, not the feature."},
+    {"kind": "phone", "title": "A shopping list that's <em>sorted by aisle</em>", "sub": "Add a recipe, the ingredients land in the right section",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/94/f6/f594f65b-3aec-6e80-9518-b477f8f9b711/mzl.lrxggxxg.png/392x696bb.png",
+     "chips": [{"text": "🧀 Cheese", "style": "left:5cqw;top:138cqw"}, {"text": "🥕 Produce", "style": "right:5cqw;top:178cqw"}],
+     "why": "Shopping list gets its own frame with callouts, since it's the feature competitors charge extra for."},
+    {"kind": "phone", "title": "Plan the week <em>in a few taps</em>", "sub": "Drag recipes onto days, then shop for all of them at once",
+     "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dd/82/ad/dd82ad90-a878-9fc1-0939-659b2959b027/pr_source.png/392x696bb.png",
+     "covers": [{"style": "left:18%;right:18%;top:0;height:3.4%;font-weight:600", "text": "Dec 7 – 13, 2026 ▾"}],
+     "why": "Same meal planner screen, with the 2018 date swapped for this week. In the real set I'd recapture it fresh."},
+    {"kind": "features", "title": "Yours to keep, <em style=\"color:#ffd9de\">always</em>", "foot": "Free for 40 recipes · then $0.99/month",
+     "items": [["Syncs across all your devices", "iPhone, iPad and web"], ["Edit any recipe", "Save your tweaks and add your own photos"], ["Screen stays awake", "No relocking while your hands are messy"], ["Export anytime", "Your recipes belong to you"]],
+     "why": "Closing frame answers the trust questions (price, lock-in) that stop people from installing."}
+  ],
+  "notes": [
+    "Built only from the 5 screenshots on your current listing, no new captures yet.",
+    "Big serif headlines in your red, so the set reads at thumbnail size in search results.",
+    "Frames are 1290 x 2796 (6.9 inch). The full set would also cover 6.5 inch and iPad, and I'd recapture screens on a current iPhone with fresh dates and recipes.",
+    "Optional: a 15 to 30 second App Preview video that autoplays at the top of the listing."
+  ],
+  "footer": "Spec work made by aditya to show the idea. Not affiliated with Copy Me That and not live anywhere."
+}
