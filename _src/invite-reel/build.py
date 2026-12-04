@@ -307,7 +307,7 @@ def build():
 <a class="other" href="../{other_slug}/">{other_txt} →</a>
 </section>
 </main>
-<footer><div class="wrap">Invite Reel is part of <a href="../">ClipMath</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+<footer><div class="wrap">Invite Reel is part of <a href="../">Northcut</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
 <script>window.IR_PRODUCT_ID={json.dumps(PRODUCT_ID)};</script>
 <script>
 {js}

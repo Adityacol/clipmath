@@ -1,4 +1,4 @@
-# ClipMath free tools site: what's built and what you need to do
+# Northcut free tools site: what's built and what you need to do
 
 ## What's built (in tools-site/site/)
 12 free calculators for video editors and creators, plus home, about, contact, privacy, terms:
