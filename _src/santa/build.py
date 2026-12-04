@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = "https://adityacol.github.io/clipmath"
 SLUG = "personalized-santa-video"
-PRODUCT_ID = ""  # set once the Gumroad product exists; empty hides the HD offer
+PRODUCT_ID = "kAxGU_g-AqbIuuqRlFIUGw=="  # set once the Gumroad product exists; empty hides the HD offer
 BUY_URL = "https://launchmotion.gumroad.com/l/nicelist"
 PRICE = "$9"
 PRICE_NUM = "9"
