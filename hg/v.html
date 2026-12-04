@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:S;src:url(fonts/InstrumentSerif-Italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#000;font-family:I}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.c{position:absolute;left:0;right:0;text-align:center}
+.w{display:inline-block;will-change:transform,opacity}
+.ser{font-family:S;font-weight:400}
+.lab{position:absolute;top:60px;left:0;right:0;text-align:center;font:700 24px I;letter-spacing:.32em;text-transform:uppercase;z-index:40}
+canvas#snow{position:absolute;inset:0;z-index:30;pointer-events:none}
+.mask{overflow:hidden;display:inline-block;vertical-align:bottom;padding:0 .06em}
+</style></head><body>
+<!-- persistent topic label -->
+<div class="lab" id="lab"></div>
+
+<div class="scene" id="s1"><div class="c" id="s1t" style="top:470px;font:900 150px/1 I;letter-spacing:-.04em"></div>
+  <div class="c" id="s1b" style="top:690px;font:700 44px I;letter-spacing:-.01em;opacity:.75"></div></div>
+
+<div class="scene" id="s2"><div class="c ser" id="s2t" style="top:440px;font-size:220px;line-height:1;white-space:nowrap"></div>
+  <div class="c" id="s2b" style="top:790px;font:900 64px I;letter-spacing:-.03em"></div></div>
+
+<div class="scene" id="s3"><div id="s3lines" style="position:absolute;left:110px;top:400px;font:900 104px/1.12 I;letter-spacing:-.035em"></div>
+  <div id="s3rule" style="position:absolute;left:110px;top:1000px;height:6px;width:0"></div></div>
+
+<div class="scene" id="s4"><div class="c" id="s4a" style="top:360px;font-size:120px" ></div>
+  <div class="c" style="top:520px"><span id="yr" style="display:inline-block;white-space:nowrap;font:900 340px/1 I;letter-spacing:-.05em"></span></div></div>
+
+<div class="scene" id="s5"><svg id="mono" width="300" height="300" viewBox="0 0 300 300" style="position:absolute;left:390px;top:330px">
+  <circle id="ring" cx="150" cy="150" r="138" fill="none" stroke-width="6"/>
+  <text id="monot" x="150" y="150" text-anchor="middle" dominant-baseline="central" font-family="S" font-size="150"></text></svg>
+  <div class="c" id="s5n" style="top:700px;font:900 84px I;letter-spacing:.02em;text-transform:uppercase"></div>
+  <div class="c" id="s5g" style="top:820px;font-size:96px"></div></div>
+
+<div class="scene" id="s6"><div class="c" id="s6a" style="top:520px;font-size:150px;line-height:1"></div>
+  <div class="c" id="s6b" style="top:720px;font:700 40px I;letter-spacing:.24em;text-transform:uppercase"></div></div>
+
+<canvas id="snow" width="1080" height="1350"></canvas>
+<script>
+(()=>{const q=new URLSearchParams(location.search),b={};const m={n:'name',m:'mono',bg:'bg',a:'accent',p:'paper',l:'label'};for(const k in m){if(q.get(k)){let v=q.get(k);if(['bg','a','p'].includes(k)&&!v.startsWith('#'))v='#'+v;b[m[k]]=v}}if(b.bg)b.dark=b.bg;if(b.name&&!b.mono)b.mono=b.name.trim()[0];window.BRAND=Object.assign(b,window.BRAND||{})})();
+const P = Object.assign({
+  name:'Harlow & Pine', mono:'H', label:'Season’s greetings',
+  bg:'#0d1b2a', paper:'#f4efe6', ink:'#f4efe6', dark:'#0d1b2a', accent:'#d9a441',
+  hook:['2026','went','by'], hookAcc:'fast.', hookSub:'Before it ends, one thing.',
+  thanks:'Thank you', thanksSub:'for a great year.',
+  lines:[['to','our','clients,','clients,'],['our','partners,','partners,'],['and','our','team.','team.']],
+  greet:'Happy holidays', end:'See you in 2027', from:'from all of us'
+}, window.BRAND||{});
+const FPS=30, FRAMES=Math.round(20.5*FPS); window.FRAMES=FRAMES;
+const $=id=>document.getElementById(id);
+// easing
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>x>=1?1:1-Math.pow(2,-10*x);            // expo out (fast in, slow settle)
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;  // cubic in-out
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ein=x=>x*x*x;
+const seg=(t,a,d)=>cl((t-a)/d);
+// build words
+function words(el, arr, accIdx){ el.innerHTML=arr.map((w,i)=>`<span class="mask"><span class="w${i===accIdx?' ser':''}"${i===accIdx?` style="color:${P.accent};font-size:1.12em"`:''}>${w}</span></span>`).join(' '); return [...el.querySelectorAll('.w')]; }
+$('lab').textContent=P.label;
+const h1=words($('s1t'), [...P.hook, P.hookAcc], P.hook.length);
+$('s1b').textContent=P.hookSub;
+$('s2t').innerHTML=[...P.thanks].map(ch=>`<span class="w ser">${ch===' '?'&nbsp;':ch}</span>`).join('');
+const h2=[...$('s2t').querySelectorAll('.w')];
+$('s2b').innerHTML=P.thanksSub;
+// s3 lines: last item = accent word
+$('s3lines').innerHTML=P.lines.map(l=>{const ws=l.slice(0,-1),acc=l[l.length-1];return '<div>'+ws.map(w=>`<span class="mask"><span class="w${w===acc?' ser':''}"${w===acc?` style="color:${P.accent};font-size:1.1em"`:''}>${w}</span></span>`).join(' ')+'</div>'}).join('');
+const h3=[...$('s3lines').querySelectorAll('div')].map(d=>[...d.querySelectorAll('.w')]);
+$('s4a').innerHTML=`<span class="ser" style="color:${P.accent}">here’s to</span>`;
+$('monot').textContent=P.mono; $('s5n').textContent=P.name;
+function fitW(el,max){el.style.whiteSpace='nowrap';el.style.display='block';let fs=parseFloat(getComputedStyle(el).fontSize);const w=()=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width};while(w()>max&&fs>30){fs-=2;el.style.fontSize=fs+'px'}}
+$('s5g').innerHTML=`<span class="ser">${P.greet}</span>`;
+$('s6a').innerHTML=`<span class="ser">${P.end.replace(/(\d{4})/,`<span style="color:${P.accent}">$1</span>`)}</span>`;
+$('s6b').textContent=P.name;
+// colours
+const dark=[$('s1'),$('s3'),$('s5')], light=[$('s2'),$('s4'),$('s6')];
+dark.forEach(s=>{s.style.background=`radial-gradient(120% 80% at 50% 0%, ${shade(P.bg,18)} 0%, ${P.bg} 60%, ${shade(P.bg,-14)} 100%)`;s.style.color=P.ink});
+light.forEach(s=>{s.style.background=P.paper;s.style.color=P.dark});
+$('s3rule').style.background=P.accent; $('ring').setAttribute('stroke',P.accent); $('monot').setAttribute('fill',P.ink);
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>cl(Math.round(v+(p/100)*255),0,255);return `rgb(${f(r)},${f(g)},${f(b)})`}
+// snow (deterministic)
+const cv=$('snow'),cx=cv.getContext('2d');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const flakes=[...Array(140)].map(()=>({x:rnd()*1080,y:rnd()*1350,r:1.5+rnd()*rnd()*7,v:22+rnd()*60,sw:rnd()*6.28,a:.25+rnd()*.6}));
+function snow(t,amt,col){cx.clearRect(0,0,1080,1350);if(amt<=0)return;cx.fillStyle=col;
+  for(const f of flakes){const y=(f.y+t*f.v*(0.6+f.r/7))%1450-50,x=f.x+Math.sin(t*0.7+f.sw)*18*f.r/4;cx.globalAlpha=f.a*amt;cx.beginPath();cx.arc(x,y,f.r,0,6.283);cx.fill();}}
+// timeline (s)
+const T={s1:[0,2.6],s2:[2.6,6.6],s3:[6.6,11.2],s4:[11.2,15.0],s5:[15.0,18.3],s6:[18.3,20.5]};
+function show(id,t){const [a,b]=T[id];const on=t>=a-0.001&&t<b+0.5;$(id).style.visibility=on?'visible':'hidden';return t-a}
+// wipe in: circle reveal from centre, eased (big move = expo)
+function wipe(id,t,dur=.55){const [a]=T[id];const k=eo(seg(t,a,dur));$(id).style.clipPath=k>=1?'none':`circle(${k*110}% at 50% 55%)`;$(id).style.zIndex=Math.round(a*10);}
+window.renderFrame=f=>{const t=f/FPS;
+  for(const id in T){show(id,t);wipe(id,t, id==='s1'?0.001:0.6)}
+  // label colour follows scene
+  const inLight=(t>=T.s2[0]+.3&&t<T.s3[0]+.3)||(t>=T.s4[0]+.3&&t<T.s5[0]+.3)||t>=T.s6[0]+.3;
+  $('lab').style.color=inLight?P.dark:P.ink; $('lab').style.opacity=.55*eo(seg(t,.2,.6));
+  // S1 hook: fast stagger slam, slow settle
+  let l=t-T.s1[0];
+  h1.forEach((w,i)=>{const k=eo(seg(l,.1+i*.12,.7));w.style.transform=`translateY(${(1-k)*110}%)`;w.style.opacity=k;});
+  const kb=eo(seg(l,1.0,.8)); $('s1b').style.opacity=.75*kb; $('s1b').style.transform=`translateY(${(1-kb)*30}px)`;
+  // slow push-in on hook
+  $('s1t').style.transform=`scale(${1+0.04*eio(seg(l,0,2.6))})`;
+  // S2 thanks: letters rise with overshoot (small pops), sub fades
+  l=t-T.s2[0];
+  h2.forEach((w,i)=>{const k=seg(l,.35+i*.05,.55);w.style.transform=`translateY(${(1-back(k))*140}px) rotate(${(1-eo(k))*-8}deg)`;w.style.opacity=eo(k);});
+  const k2=eo(seg(l,1.2,.7)); $('s2b').style.opacity=k2; $('s2b').style.transform=`translateY(${(1-k2)*40}px)`;
+  $('s2t').style.transform=`scale(${1+0.03*eio(seg(l,.3,4))})`;
+  // S3 lines: one line at a time, words stagger inside each
+  l=t-T.s3[0];
+  h3.forEach((ws,li)=>ws.forEach((w,i)=>{const k=eo(seg(l,.45+li*.95+i*.09,.65));w.style.transform=`translateY(${(1-k)*105}%)`;}));
+  $('s3rule').style.width=(eio(seg(l,3.3,.9))*860)+'px';
+  // S4 year roll 2026 -> 2027 (anticipation dip, then fast roll)
+  l=t-T.s4[0];
+  const ka=eo(seg(l,.4,.7)); $('s4a').style.opacity=ka; $('s4a').style.transform=`translateY(${(1-ka)*40}px)`;
+  const roll=seg(l,1.5,.8); const yr=$('yr');
+  const pre=seg(l,1.3,.2); const dip=Math.sin(pre*Math.PI)*0.04;
+  yr.innerHTML=`<span style="display:inline-block;height:1em;line-height:1;vertical-align:top">202</span><span style="display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1"><span style="display:block;transform:translateY(${-eo(roll)*50}%)"><span style="display:block;height:1em">6</span><span style="display:block;height:1em;color:${P.accent}">7</span></span></span>`;
+  yr.style.transform=`scale(${1-dip+0.05*eo(seg(l,1.5,1.5))})`; yr.style.opacity=eo(seg(l,.2,.6));
+  // S5 logo: ring draws, mono pops, name tracks in
+  l=t-T.s5[0]; const C=2*Math.PI*138;
+  $('ring').setAttribute('stroke-dasharray',C); $('ring').setAttribute('stroke-dashoffset',C*(1-eio(seg(l,.3,1.1))));
+  $('mono').style.transform=`rotate(${(1-eo(seg(l,.3,1.4)))*-90}deg)`;
+  const km=seg(l,.7,.5); $('monot').style.opacity=eo(km); $('monot').setAttribute('transform',`translate(150 150) scale(${.6+.4*back(km)}) translate(-150 -150)`);
+  const kn=eo(seg(l,1.0,1.0)); $('s5n').style.opacity=kn; $('s5n').style.letterSpacing=(0.02+(1-kn)*0.25)+'em';
+  const kg=eo(seg(l,1.6,.7)); $('s5g').style.opacity=kg; $('s5g').style.transform=`translateY(${(1-kg)*30}px)`;
+  // S6 end card: keeps moving (slow drift + snow)
+  l=t-T.s6[0];
+  const ke=eo(seg(l,.3,.7)); $('s6a').style.opacity=ke; $('s6a').style.transform=`translateY(${(1-ke)*40-l*6}px)`;
+  const kf=eo(seg(l,.7,.6)); $('s6b').style.opacity=.7*kf;
+  // snow: on dark scenes white, on paper scenes soft accent
+  snow(t, t<T.s2[0]+.3?eo(seg(t,0,1)):(inLight?.35:1), inLight?P.accent:'#ffffff');
+  // fade to black last 0.25s
+  document.body.style.opacity=1-seg(t,20.25,.25);
+};
+document.fonts.ready.then(()=>{fitW($('s5n'),960);window.renderFrame(0);window.__ready=true;
+  if(new URLSearchParams(location.search).get('play')){let t0=performance.now();const loop=n=>{let f=Math.floor((n-t0)/1000*FPS);if(f>=FRAMES+20){t0=n;f=0}window.renderFrame(Math.min(f,FRAMES-1));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  window.addEventListener('message',e=>{if(e.data==='replay')t0=performance.now()})}});
+</script></body></html>

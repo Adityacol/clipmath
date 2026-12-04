@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuralSat · homepage concept</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#05060a;--panel:#0b0d14;--line:rgba(190,205,255,.12);--fg:#eef1f8;--muted:#8a91a6;--beam:#7cf0ff;--laser:#ff7a45;--ok:#9dff9d;
+--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--beam);color:#012;font:500 12px/1.4 var(--mono);text-align:center;padding:7px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,6,10,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:500;letter-spacing:.32em;font-size:14px;display:flex;align-items:center;gap:12px}
+.logo i{width:18px;height:18px;border:1.5px solid var(--beam);border-radius:50%;position:relative}
+.logo i::after{content:"";position:absolute;inset:5px;background:var(--laser);border-radius:50%}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:12px 20px;font-weight:500;font-size:14px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.lit{background:var(--fg);color:var(--void)}
+.btn.out{border:1px solid var(--line)}
+.btn.out:hover{border-color:var(--beam)}
+
+.hero{position:relative;min-height:calc(100vh - 95px);display:flex;align-items:center;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--beam)}
+h1{font-weight:400;font-size:clamp(46px,7vw,104px);line-height:.95;letter-spacing:-.035em;margin:22px 0 26px;max-width:900px}
+h1 span{color:var(--muted)}
+.lede{font-size:19px;color:#b4bacb;max-width:540px}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hud{position:absolute;right:24px;bottom:28px;z-index:2;font:12px var(--mono);color:var(--muted);text-align:right;line-height:1.9}
+.hud b{color:var(--fg);font-weight:500}
+.hud .ok{color:var(--ok)}
+
+.backers{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.backers .wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:center;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.backers b{color:var(--fg);font-weight:500}
+
+section{padding:120px 0}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--laser);margin-bottom:18px}
+h2{font-weight:400;font-size:clamp(36px,4.8vw,64px);line-height:1;letter-spacing:-.03em;max-width:860px}
+h2 span{color:var(--muted)}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin-top:20px}
+
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px;border-radius:14px;overflow:hidden}
+.b{background:var(--void);padding:34px 28px}
+.b strong{display:block;font-weight:300;font-size:64px;letter-spacing:-.04em;line-height:1}
+.b p{color:var(--muted);margin-top:12px;font-size:15px}
+.b small{display:block;font:11px var(--mono);color:#5d6478;margin-top:14px;letter-spacing:.04em}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;counter-reset:s}
+.f{border:1px solid var(--line);border-radius:14px;padding:26px;background:linear-gradient(180deg,rgba(124,240,255,.04),transparent);position:relative}
+.f::before{counter-increment:s;content:"0" counter(s);font:12px var(--mono);color:var(--beam)}
+.f h4{font-weight:500;font-size:22px;margin:30px 0 8px}
+.f p{color:var(--muted);font-size:15px}
+.f svg{position:absolute;top:22px;right:22px;width:34px;height:34px;stroke:var(--fg);fill:none;stroke-width:1.2;opacity:.8}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.spec{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:14px}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.spec div:last-child{border-bottom:0}
+.spec span{color:var(--muted)}
+.spec b{font-weight:500;text-align:right}
+
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.u{border-top:1px solid var(--line);padding-top:22px}
+.u h4{font-weight:500;font-size:20px}
+.u p{color:var(--muted);font-size:15px;margin-top:8px}
+
+.quote{font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.02em;max-width:1000px}
+.quote em{font-style:normal;color:var(--beam)}
+.who{margin-top:24px;font:12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.p{border:1px solid var(--line);border-radius:14px;padding:22px}
+.p b{font-weight:500;font-size:18px;display:block}
+.p span{color:var(--muted);font-size:14px}
+
+.end{border:1px solid var(--line);border-radius:20px;padding:64px;background:radial-gradient(700px 300px at 80% 0%,rgba(255,122,69,.16),transparent 70%),var(--panel);display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:end}
+footer{padding:40px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:900px){.big3,.flow,.uses,.team{grid-template-columns:1fr 1fr}.split,.end{grid-template-columns:1fr}.links{display:none}.hud{display:none}section{padding:84px 0}.end{padding:36px 26px}}
+@media (max-width:560px){.wrap{padding:0 16px}.big3,.flow,.uses,.team{grid-template-columns:1fr}nav .btn{display:none}}
+</style></head>
+<body>
+<div class="concept">Homepage concept for NeuralSat · not the live site · made by Aditya</div>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>NEURALSAT</a>
+  <div class="links"><a href="#problem">Why</a><a href="#how">How it works</a><a href="#network">Network</a><a href="#team">Team</a></div>
+  <a class="btn lit" href="#contact">Talk to mission control</a>
+</div></nav>
+
+<header class="hero">
+  <canvas id="sky"></canvas>
+  <div class="wrap">
+    <div class="tag">Data relay + compute in orbit</div>
+    <h1>The network <span>your satellites</span> were launched without.</h1>
+    <p class="lede">NeuralSat nodes relay, process and prioritise satellite data in orbit, then send it down through whichever ground station is free. Insights in near real time, not after the next pass.</p>
+    <div class="cta"><a class="btn lit" href="#contact">Reserve network capacity →</a><a class="btn out" href="#how">How it works</a></div>
+  </div>
+  <div class="hud">LINK <b>OPTICAL</b> · <span class="ok">LOCKED</span><br>THROUGHPUT <b id="gbps">0.0</b> Gbps<br>NEXT GROUND STATION <b>FREE</b></div>
+</header>
+
+<div class="backers"><div class="wrap"><span>Backed by</span><b>Capnamic</b><b>Bayern Kapital</b><b>ZOHO.VC</b><b>Robin Capital</b><b>BAB Bremen</b><b>Mission E Capital</b></div></div>
+
+<section id="problem"><div class="wrap">
+  <div class="kicker">The problem</div>
+  <h2>Millions in hardware up there. <span>No way to talk to each other.</span></h2>
+  <p class="sub">Most satellites still fly with no onboard networking. Data waits for a ground-station pass, gets downlinked raw, and is processed on Earth. For emergency response and security, that wait has real consequences.</p>
+  <div class="big3">
+    <div class="b reveal"><strong>~100k</strong><p>satellites could be in orbit by 2030, all competing for the same ground stations and bandwidth.</p><small>SOURCE: ESA</small></div>
+    <div class="b reveal"><strong>Raw</strong><p>Most imagery and sensor data comes down unprocessed, so operators pay to move data they'll throw away.</p></div>
+    <div class="b reveal"><strong>Wait</strong><p>Time-critical insight sits on the satellite until the next pass over a station.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>Hand off the data. <span>Keep the mission.</span></h2>
+  <p class="sub">Operators use shared NeuralSat infrastructure instead of building comms and compute into every spacecraft, so more of each satellite's space and power goes to its actual job.</p>
+  <div class="flow">
+    <div class="f reveal"><svg viewBox="0 0 34 34"><rect x="12" y="12" width="10" height="10"/><path d="M2 17h10M22 17h10M17 2v10"/></svg><h4>Collect</h4><p>Your satellite captures imagery or sensor data, as it does today.</p></div>
+    <div class="f reveal"><svg viewBox="0 0 34 34"><path d="M3 28L31 6"/><circle cx="3" cy="28" r="2"/><circle cx="31" cy="6" r="2"/></svg><h4>Relay</h4><p>High-throughput optical and RF links send it to the nearest NeuralSat node.</p></div>
+    <div class="f reveal"><svg viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" rx="3"/><path d="M11 11h12v12H11zM5 13H1M5 21H1M33 13h-4M33 21h-4"/></svg><h4>Process in orbit</h4><p>Distributed compute filters, analyses and prioritises it where it was collected.</p></div>
+    <div class="f reveal"><svg viewBox="0 0 34 34"><path d="M17 4v18M10 15l7 7 7-7M5 30h24"/></svg><h4>Deliver</h4><p>Only what matters goes down, through whichever ground station is available.</p></div>
+  </div>
+</div></section>
+
+<section id="network" style="padding-top:0"><div class="wrap split">
+  <div class="reveal">
+    <div class="kicker">The network</div>
+    <h2>Built for <span>throughput</span> and decisions.</h2>
+    <p class="sub">Not a data centre in space. Infrastructure that makes the satellites already up there faster and smarter.</p>
+  </div>
+  <div class="spec reveal">
+    <div><span>Relay links</span><b>Optical + high-frequency RF</b></div>
+    <div><span>Target throughput</span><b>Up to 50 Gbps</b></div>
+    <div><span>Compute</span><b>Distributed, in orbit</b></div>
+    <div><span>Ground segment</span><b>Any available station</b></div>
+    <div><span>Built in</span><b>Würzburg, Germany</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="kicker">Who it's for</div>
+  <h2>When every second matters.</h2>
+  <div class="uses">
+    <div class="u reveal"><h4>Earth observation</h4><p>Downlink the insight, not terabytes of raw imagery.</p></div>
+    <div class="u reveal"><h4>Emergency response</h4><p>Floods, fires and disasters seen and shared in near real time.</p></div>
+    <div class="u reveal"><h4>Communications</h4><p>More capacity and fewer gaps between passes.</p></div>
+    <div class="u reveal"><h4>Security &amp; defence</h4><p>Sovereign European infrastructure for time-critical missions.</p></div>
+  </div>
+</div></section>
+
+<section id="team" style="padding-top:0"><div class="wrap">
+  <p class="quote reveal">“Today, most satellites are launched without onboard networking. <em>We send hardware worth millions into space without giving it the ability to communicate</em> with other satellites.”</p>
+  <div class="who">MOHD BILAL · CO-FOUNDER &amp; CEO</div>
+  <div class="team">
+    <div class="p reveal"><b>Mohd Bilal</b><span>CEO · embedded software</span></div>
+    <div class="p reveal"><b>Rishi Jaiswal</b><span>CTO · mechatronics</span></div>
+    <div class="p reveal"><b>Manohar Karnal</b><span>COO · thermal engineering</span></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="end reveal">
+  <div><div class="kicker">Early access</div><h2>Fly with us <span>on the first nodes.</span></h2><p class="sub">Satellite operators, ground segment providers and mission teams: tell us what you need moved and processed.</p></div>
+  <div style="justify-self:end"><a class="btn lit" href="#">info@neuralsat.space →</a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 NeuralSat GmbH · Würzburg</span><span>Concept design by Aditya · not affiliated, not the live site</span></div></footer>
+
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],t=0;
+function size(){const d=devicePixelRatio||1,r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
+  stars=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1,a:.2+Math.random()*.6}))}
+size();addEventListener('resize',size);
+const sats=Array.from({length:7},(_,i)=>({a:i/7*Math.PI*2,s:.0016+Math.random()*.001,r:1.06+Math.random()*.1}));
+function frame(){t++;x.clearRect(0,0,W,H);
+  for(const s of stars){x.globalAlpha=s.a;x.fillStyle='#fff';x.fillRect(s.x,s.y,s.r,s.r)}x.globalAlpha=1;
+  const R=Math.max(W*.5,H*.75),cx=W*.82,cy=H+R*.55;
+  const g=x.createRadialGradient(cx,cy,R*.95,cx,cy,R*1.12);g.addColorStop(0,'rgba(124,240,255,.18)');g.addColorStop(1,'rgba(124,240,255,0)');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*1.12,0,7);x.fill();
+  const e=x.createLinearGradient(0,cy-R,0,cy);e.addColorStop(0,'#0d1a2b');e.addColorStop(1,'#05060a');x.fillStyle=e;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  x.strokeStyle='rgba(124,240,255,.35)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R,Math.PI*1.05,Math.PI*1.95);x.stroke();
+  // node (NeuralSat) fixed high
+  const na=-Math.PI/2-.28+Math.sin(t*.002)*.08,nr=R*1.32,nx=cx+Math.cos(na)*nr,ny=cy+Math.sin(na)*nr;
+  // ground station on the limb
+  const ga=-Math.PI/2+.08,gx=cx+Math.cos(ga)*R,gy=cy+Math.sin(ga)*R;
+  const pos=[];for(const s of sats){s.a+=s.s;const a=-Math.PI*.95+((s.a%(Math.PI*2))/(Math.PI*2))*Math.PI*.9;const px=cx+Math.cos(a)*R*s.r,py=cy+Math.sin(a)*R*s.r;pos.push([px,py]);
+    if(py<H&&px>0&&px<W){x.fillStyle='#eef1f8';x.fillRect(px-2,py-2,4,4);x.strokeStyle='rgba(238,241,248,.3)';x.beginPath();x.moveTo(px-7,py);x.lineTo(px+7,py);x.stroke();
+      const d=Math.hypot(px-nx,py-ny);if(d<R*.9&&px>W*.45){x.strokeStyle=`rgba(124,240,255,${.6-d/(R*1.4)})`;x.setLineDash([4,6]);x.lineDashOffset=-t*.8;x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke();x.setLineDash([])}}}
+  // downlink
+  x.strokeStyle='rgba(255,122,69,.85)';x.lineWidth=1.6;x.setLineDash([10,8]);x.lineDashOffset=-t*1.4;x.beginPath();x.moveTo(nx,ny);x.lineTo(gx,gy);x.stroke();x.setLineDash([]);x.lineWidth=1;
+  x.fillStyle='#ff7a45';x.beginPath();x.arc(gx,gy,4,0,7);x.fill();
+  x.strokeStyle='#7cf0ff';x.beginPath();x.arc(nx,ny,9+Math.sin(t*.06)*2,0,7);x.stroke();x.fillStyle='#7cf0ff';x.fillRect(nx-3,ny-3,6,6);
+  x.font='11px JetBrains Mono, monospace';x.fillStyle='rgba(238,241,248,.7)';x.fillText('NEURALSAT NODE',nx+16,ny+4);x.fillText('GROUND',gx+10,gy-8);
+  requestAnimationFrame(frame)}
+frame();
+const gb=document.getElementById('gbps');setInterval(()=>{gb.textContent=(38+Math.random()*11).toFixed(1)},700);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
