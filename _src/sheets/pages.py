@@ -1,4 +1,4 @@
-"""Build ClipMath spreadsheet template pages. python3 pages.py REPO_DIR"""
+"""Build Northcut spreadsheet template pages. python3 pages.py REPO_DIR"""
 import sys, os, json, shutil, subprocess, html
 REPO = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://adityacol.github.io/clipmath/"
@@ -14,7 +14,7 @@ KIT = "https://launchmotion.gumroad.com/l/smallbizsheets"; BUD = "https://launch
 
 def page(slug, title, desc, h1, body, faq, img):
     url = BASE + slug + "/"
-    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "ClipMath"}},
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Northcut"}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE}, {"@type": "ListItem", "position": 2, "name": "Spreadsheet templates", "item": BASE + "spreadsheet-templates/"}] + ([{"@type": "ListItem", "position": 3, "name": h1, "item": url}] if slug != "spreadsheet-templates" else [])}]
     if faq: ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     faq_html = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
@@ -29,7 +29,7 @@ def page(slug, title, desc, h1, body, faq, img):
 {FAV}
 {CSS}
 {''.join('<script type="application/ld+json">' + json.dumps(x) + '</script>' for x in ld)}</head><body>
-<header><div class="wrap bar"><a class="logo" href="{up}">Clip<span>Math</span></a>
+<header><div class="wrap bar"><a class="logo" href="{up}">North<span>cut</span></a>
 <nav><a href="{up}spreadsheet-templates/">Templates</a><a href="{up}#tools">Tools</a><a href="{up}about/">About</a></nav></div></header>
 <main class="wrap"><div class="crumbs">{crumbs}</div>
 <h1>{html.escape(h1)}</h1>
@@ -40,7 +40,7 @@ def page(slug, title, desc, h1, body, faq, img):
 <a class="card" href="{up}small-business-bookkeeping-spreadsheet/"><h3>Small Business Bookkeeping</h3><p>Income, expenses, monthly profit and loss, tax set-aside and invoices.</p></a>
 <a class="card" href="{up}inventory-spreadsheet-template/"><h3>Inventory &amp; Sales Tracker</h3><p>Stock levels, reorder alerts, sales by channel and profit per product.</p></a>
 </div></main>
-<footer><div class="wrap" style="padding:20px 16px">ClipMath · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms</a> · Templates are for record keeping, not tax or financial advice.</div></footer>
+<footer><div class="wrap" style="padding:20px 16px">Northcut · <a href="{up}privacy/">Privacy</a> · <a href="{up}terms/">Terms</a> · Templates are for record keeping, not tax or financial advice.</div></footer>
 </body></html>"""
     d = os.path.join(REPO, slug); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(out)
@@ -55,7 +55,7 @@ def cmp(rows):
     return f'<table class="cmp"><tr><th>What you get</th><th>Free</th><th>Full</th></tr>{r}</table>'
 
 # ---- budget
-page("2027-budget-template", "Free 2027 Budget Template for Google Sheets and Excel | ClipMath",
+page("2027-budget-template", "Free 2027 Budget Template for Google Sheets and Excel | Northcut",
      "Download a free 2027 monthly budget template for Google Sheets and Excel: budget vs actual by category, savings rate and a 50/30/20 check. Full version adds a yearly dashboard, savings goals and debt payoff.",
      "Free 2027 Budget Template (Google Sheets and Excel)",
      f"""<p class="lead">A monthly budget spreadsheet that does the maths for you. Set your budget once, log what you spend, and pick a month to see where the money went. Works in Google Sheets and Excel.</p>
@@ -83,7 +83,7 @@ page("2027-budget-template", "Free 2027 Budget Template for Google Sheets and Ex
       ("Can I change the categories and currency?", "Yes. Rename, add or delete categories on the Setup tab (up to 30). Amounts are plain numbers, so it works in any currency.")],
      "budget-monthly.jpg")
 
-page("small-business-bookkeeping-spreadsheet", "Free Small Business Bookkeeping Spreadsheet (2027) for Google Sheets and Excel | ClipMath",
+page("small-business-bookkeeping-spreadsheet", "Free Small Business Bookkeeping Spreadsheet (2027) for Google Sheets and Excel | Northcut",
      "A free bookkeeping spreadsheet for freelancers and small businesses: income and expense log, monthly profit and loss by category and tax set-aside. Full version adds a dashboard, invoice tracker and mileage log.",
      "Free Small Business Bookkeeping Spreadsheet (2027)",
      f"""<p class="lead">Simple bookkeeping for freelancers, side hustles and small shops. Log money in and money out; the profit and loss statement and the tax you should set aside fill themselves in.</p>
@@ -106,7 +106,7 @@ page("small-business-bookkeeping-spreadsheet", "Free Small Business Bookkeeping 
       ("Does it work in Google Sheets?", "Yes. Upload the .xlsx to Google Drive and open it with Google Sheets.")],
      "books-dashboard.jpg")
 
-page("inventory-spreadsheet-template", "Free Inventory Spreadsheet Template with Sales Tracker (Google Sheets, Excel) | ClipMath",
+page("inventory-spreadsheet-template", "Free Inventory Spreadsheet Template with Sales Tracker (Google Sheets, Excel) | Northcut",
      "Free inventory and sales tracking spreadsheet for small online shops: stock on hand, reorder alerts, stock value, sales log with profit per order. Works in Google Sheets and Excel.",
      "Free Inventory Spreadsheet Template with Sales Tracker",
      f"""<p class="lead">Know what's in stock and what's actually making money. Built for small Shopify, Etsy, Amazon and market-stall sellers who don't need (or want to pay for) inventory software yet.</p>
@@ -125,7 +125,7 @@ page("inventory-spreadsheet-template", "Free Inventory Spreadsheet Template with
       ("Does it work in Google Sheets?", "Yes. Upload it to Google Drive and open it with Google Sheets.")],
      "inv-products.jpg")
 
-page("spreadsheet-templates", "Free Spreadsheet Templates for 2027: Budget, Bookkeeping, Inventory | ClipMath",
+page("spreadsheet-templates", "Free Spreadsheet Templates for 2027: Budget, Bookkeeping, Inventory | Northcut",
      "Free Google Sheets and Excel templates for 2027: a monthly budget planner, small business bookkeeping with profit and loss, and an inventory and sales tracker.",
      "Free Spreadsheet Templates for 2027",
      f"""<p class="lead">Three tidy, formula-driven templates. Each has a free version you can download right now and a full version with dashboards and extra tabs.</p>
