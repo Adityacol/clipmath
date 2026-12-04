@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aqura Systems · homepage concept</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#04121a;--deep:#072230;--sea:#0c3445;--line:rgba(160,220,230,.14);
+  --fg:#e9f4f3;--muted:#8fb0b4;--teal:#3fd6c4;--algae:#c8e86b;--warn:#ffb35c;--alert:#ff6b5c;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--abyss);color:var(--fg);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--algae);color:#122;font:500 12px/1.4 var(--mono);text-align:center;padding:7px 16px;letter-spacing:.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(4,18,26,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;font-size:15px}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:500;font-size:14px;transition:transform .2s,background .2s}
+.btn.primary{background:var(--teal);color:#032}
+.btn.primary:hover{transform:translateY(-1px);background:#62e6d6}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--teal)}
+
+/* hero */
+.hero{position:relative;padding:88px 0 96px;background:radial-gradient(1200px 600px at 75% 20%,rgba(63,214,196,.12),transparent 60%),linear-gradient(180deg,var(--deep),var(--abyss));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(63,214,196,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,214,196,.55)}80%,100%{box-shadow:0 0 0 10px rgba(63,214,196,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.01em;margin:22px 0 24px}
+h1 em{color:var(--algae)}
+.lede{font-size:18px;color:var(--muted);max-width:520px}
+.cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.backers{margin-top:44px;font:12px var(--mono);color:var(--muted);letter-spacing:.06em}
+.backers b{color:var(--fg);font-weight:500}
+
+/* readout panel */
+.panel{background:linear-gradient(180deg,rgba(12,52,69,.75),rgba(7,34,48,.9));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);font-family:var(--mono)}
+.panel-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:2px 4px 14px;border-bottom:1px solid var(--line)}
+.panel-head .live{color:var(--teal)}
+.panel-body{display:grid;grid-template-columns:150px 1fr;gap:16px;padding-top:16px}
+.column{position:relative;height:300px;border-radius:12px;background:linear-gradient(180deg,#0f4a5c 0%,#0a3343 45%,#061f2b 100%);overflow:hidden}
+.column .depth{position:absolute;left:8px;font-size:10px;color:rgba(233,244,243,.45)}
+.column .band{position:absolute;left:0;right:0;height:46px;top:118px;background:linear-gradient(180deg,transparent,rgba(200,232,107,.28),transparent)}
+.column .scan{position:absolute;left:0;right:0;height:2px;background:var(--teal);box-shadow:0 0 14px var(--teal);animation:scan 5s ease-in-out infinite}
+@keyframes scan{0%,100%{top:6%}50%{top:92%}}
+.cell{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--algae);opacity:.8;animation:drift 7s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(6px,-8px)}}
+.bot{position:absolute;right:16px;top:12px;bottom:12px;width:2px;background:rgba(233,244,243,.25)}
+.bot::after{content:"";position:absolute;left:-7px;width:16px;height:22px;border-radius:5px;background:var(--fg);animation:scan 5s ease-in-out infinite}
+.readings{display:flex;flex-direction:column;gap:10px}
+.row{background:rgba(4,18,26,.55);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row .k{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.row .v{font-size:15px;margin-top:3px;display:flex;justify-content:space-between;align-items:baseline}
+.row .v small{font-size:11px;color:var(--muted)}
+.tag{font-size:10px;padding:2px 8px;border-radius:999px;letter-spacing:.06em}
+.tag.ok{background:rgba(63,214,196,.15);color:var(--teal)}
+.tag.watch{background:rgba(255,179,92,.15);color:var(--warn)}
+.alert{border-color:rgba(255,179,92,.45);background:rgba(255,179,92,.07)}
+.alert .v{font-size:13px;line-height:1.4}
+.note{font-size:10px;color:var(--muted);margin-top:12px;text-align:right}
+
+/* sections */
+section{padding:110px 0;border-top:1px solid var(--line)}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.04;max-width:760px}
+h2 em{color:var(--algae)}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin-top:18px}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.card{border:1px solid var(--line);border-radius:18px;padding:30px;background:rgba(12,52,69,.25)}
+.card h3{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.card.now h3{color:var(--teal)}
+.timeline{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.timeline li{display:grid;grid-template-columns:70px 1fr;gap:14px;font-size:15px}
+.timeline span{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.card.now .timeline span{color:var(--teal)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:56px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.step{background:var(--abyss);padding:30px 26px 34px}
+.step .n{font:12px var(--mono);color:var(--teal)}
+.step h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:16px 0 10px}
+.step p{color:var(--muted);font-size:15px}
+.step svg{width:40px;height:40px;margin-top:6px;stroke:var(--fg);fill:none;stroke-width:1.3}
+
+.threats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.threat{border:1px solid var(--line);border-radius:18px;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(12,52,69,.2)}
+.threat.live{border-color:rgba(200,232,107,.45);background:linear-gradient(180deg,rgba(200,232,107,.08),transparent)}
+.threat h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}
+.threat p{color:var(--muted);font-size:14px;margin-top:10px}
+.threat .tag{align-self:flex-start;margin-bottom:18px}
+.tag.lv{background:rgba(200,232,107,.16);color:var(--algae)}
+.tag.dev{background:rgba(143,176,180,.12);color:var(--muted)}
+
+.proof{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.quote{font-family:var(--serif);font-size:clamp(28px,3.3vw,42px);line-height:1.15}
+.quote em{color:var(--algae)}
+.who{margin-top:22px;font:13px var(--mono);color:var(--muted)}
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.fact .big{font-family:var(--serif);font-size:40px;line-height:1}
+.fact .lbl{color:var(--muted);font-size:14px;margin-top:6px}
+
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.person{border-top:1px solid var(--line);padding-top:18px}
+.person b{font-weight:500;font-size:17px;display:block}
+.person span{color:var(--muted);font-size:14px}
+
+.contact{background:radial-gradient(900px 500px at 20% 100%,rgba(63,214,196,.14),transparent 60%),var(--deep)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;background:rgba(4,18,26,.6);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg);font:15px var(--sans)}
+input::placeholder,textarea::placeholder{color:#6b8c90}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hero .wrap,.proof,.contact .wrap,.compare{grid-template-columns:1fr}
+  .steps,.threats,.team{grid-template-columns:1fr 1fr}
+  .links{display:none}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .steps,.threats,.team,.two{grid-template-columns:1fr}
+  .panel-body{grid-template-columns:110px 1fr}
+  nav .btn{display:none}
+}
+</style></head>
+<body>
+<div class="concept">Homepage concept for Aqura Systems · not the live site · made by Aditya</div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#3fd6c4" stroke-width="1.6"/><path d="M4 18c4-3 8 3 12 0s8 3 12 0" stroke="#e9f4f3" stroke-width="1.6"/><circle cx="16" cy="11" r="2.4" fill="#c8e86b"/></svg>AQURA</a>
+  <div class="links"><a href="#how">How it works</a><a href="#threats">What it detects</a><a href="#pilots">Pilots</a><a href="#team">Team</a></div>
+  <a class="btn primary" href="#contact">Talk to us</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow"><span class="dot"></span>MIAbot · real-time biological monitoring</div>
+    <h1>See the bloom <em>before</em> it reaches the pens.</h1>
+    <p class="lede">MIAbot is a fully automated robot that samples the water column at depth, identifies harmful microorganisms to species level and tells your team what's coming, while there's still time to act.</p>
+    <div class="cta"><a class="btn primary" href="#contact">Book a pilot conversation →</a><a class="btn ghost" href="#how">How MIAbot works</a></div>
+    <div class="backers">BACKED BY <b>ARCHANGELS</b> · <b>SCOTTISH ENTERPRISE</b></div>
+  </div>
+
+  <div class="panel reveal" aria-label="Illustrative MIAbot readout">
+    <div class="panel-head"><span>Site 04 · Pen 7</span><span class="live">● live</span></div>
+    <div class="panel-body">
+      <div class="column" id="col">
+        <span class="depth" style="top:6px">0 m</span><span class="depth" style="top:94px">5 m</span>
+        <span class="depth" style="top:186px">10 m</span><span class="depth" style="bottom:6px">15 m</span>
+        <div class="band"></div><div class="scan"></div><div class="bot"></div>
+      </div>
+      <div class="readings">
+        <div class="row"><div class="k">Phytoplankton</div><div class="v"><span><span class="count" data-to="1840">0</span> <small>cells/L</small></span><span class="tag watch">watch</span></div></div>
+        <div class="row"><div class="k">Densest layer</div><div class="v"><span>6.5 – 8 m</span><span class="tag ok">tracking</span></div></div>
+        <div class="row"><div class="k">Water temp</div><div class="v"><span>11.8 °C</span><small>at 8 m</small></div></div>
+        <div class="row alert"><div class="k" style="color:var(--warn)">Early warning</div><div class="v">Concentration rising at depth. Consider holding the next feed and re-sampling in 2 h.</div></div>
+      </div>
+    </div>
+    <div class="note">Illustrative data</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="kicker">The problem</div>
+  <h2>Most farms still find out <em>under a microscope</em>, hours too late.</h2>
+  <p class="sub">Manual sampling is slow, infrequent and only as good as the moment and depth someone happened to dip a bottle. Blooms don't wait for the next sample.</p>
+  <div class="compare">
+    <div class="card reveal"><h3>Today: manual sampling</h3>
+      <ul class="timeline">
+        <li><span>07:00</span>Bottle sample from the surface at one spot</li>
+        <li><span>09:30</span>Back to shore, microscope count by hand</li>
+        <li><span>12:00</span>Result shared, already hours old</li>
+        <li><span>Next</span>Repeat tomorrow, maybe</li>
+      </ul></div>
+    <div class="card now reveal"><h3>With MIAbot</h3>
+      <ul class="timeline">
+        <li><span>Always</span>Samples multiple depths and locations automatically</li>
+        <li><span>Minutes</span>On-board imaging + AI identify species and count them</li>
+        <li><span>Live</span>Concentration, depth and water quality in one view</li>
+        <li><span>Early</span>Your team acts before fish are affected</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>From seawater to a decision, <em>without a microscope</em>.</h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n">01</div><svg viewBox="0 0 40 40"><path d="M20 4v26"/><rect x="14" y="26" width="12" height="10" rx="3"/><path d="M4 12c5-3 9 3 16 0s11 3 16 0"/></svg><h4>Sample at depth</h4><p>MIAbot moves through the water column and takes samples at the depths and locations that matter.</p></div>
+    <div class="step reveal"><div class="n">02</div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="4"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4"/></svg><h4>Image</h4><p>A proprietary imaging system captures every microorganism in the sample.</p></div>
+    <div class="step reveal"><div class="n">03</div><svg viewBox="0 0 40 40"><path d="M6 30l8-10 7 6 13-16"/><circle cx="34" cy="10" r="2.5"/></svg><h4>Identify &amp; count</h4><p>Aqura's AI engine names organisms to species level and measures their concentration.</p></div>
+    <div class="step reveal"><div class="n">04</div><svg viewBox="0 0 40 40"><path d="M20 6l15 26H5z"/><path d="M20 16v8M20 28v1"/></svg><h4>Act early</h4><p>Your team gets the picture, with depth and water quality, while there's still time to prevent losses.</p></div>
+  </div>
+</div></section>
+
+<section id="threats"><div class="wrap">
+  <div class="kicker">What it detects</div>
+  <h2>Starting with algal blooms. <em>Built for more.</em></h2>
+  <p class="sub">MIAbot is monitoring harmful phytoplankton today, with more of the biology that costs farms the most on the roadmap.</p>
+  <div class="threats">
+    <div class="threat live reveal"><span class="tag lv">Monitoring now</span><div><h4>Harmful phytoplankton</h4><p>The organisms behind algal blooms, identified to species with live concentrations by depth.</p></div></div>
+    <div class="threat reveal"><span class="tag dev">In development</span><div><h4>Micro jellyfish</h4><p>Small, hard to spot by eye and damaging to gill health.</p></div></div>
+    <div class="threat reveal"><span class="tag dev">In development</span><div><h4>Sea lice</h4><p>Early signals in the water, before they show on the fish.</p></div></div>
+    <div class="threat reveal"><span class="tag dev">In development</span><div><h4>Amoebae</h4><p>Monitoring for the organisms linked to amoebic gill disease.</p></div></div>
+  </div>
+</div></section>
+
+<section id="pilots"><div class="wrap proof">
+  <div class="reveal">
+    <div class="kicker">Pilots</div>
+    <p class="quote">“Globally, aquaculture is a £371 billion industry, but many of its processes are still manual, so <em>there's a huge opportunity</em> to harness technology to improve fish health and increase efficiencies.”</p>
+    <div class="who">CHRIS HYDE · CEO, AQURA SYSTEMS</div>
+  </div>
+  <div class="facts">
+    <div class="fact reveal"><div class="big">Scotland</div><div class="lbl">Pilots underway with major salmon farming companies</div></div>
+    <div class="fact reveal"><div class="big">£2.1M</div><div class="lbl">Raised, led by Archangels with Scottish Enterprise</div></div>
+    <div class="fact reveal"><div class="big">Going global</div><div class="lbl">Norwegian salmon farming veteran Charles Høstlund joins as Chair for international rollout</div></div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <div class="kicker">Team</div>
+  <h2>Engineers and <em>fish people</em>.</h2>
+  <div class="team">
+    <div class="person reveal"><b>Chris Hyde</b><span>Co-founder &amp; CEO</span></div>
+    <div class="person reveal"><b>Steve Ball</b><span>Co-founder</span></div>
+    <div class="person reveal"><b>Gareth Hammond</b><span>Co-founder</span></div>
+    <div class="person reveal"><b>Charles Høstlund</b><span>Chair</span></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div>
+    <div class="kicker">Get in touch</div>
+    <h2>Put a MIAbot <em>in your water</em>.</h2>
+    <p class="sub">We're working with a small number of farms ahead of commercial launch. Tell us about your sites and we'll come back within two working days.</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks, this is a concept page';">
+    <div class="two"><input placeholder="Name"><input placeholder="Company"></div>
+    <input type="email" placeholder="Work email">
+    <div class="two"><select><option>Region</option><option>Scotland</option><option>Norway</option><option>Faroe Islands</option><option>Ireland</option><option>Chile</option><option>Canada</option><option>Other</option></select><select><option>Number of sites</option><option>1–5</option><option>6–20</option><option>20+</option></select></div>
+    <textarea rows="4" placeholder="What are you dealing with? (blooms, jellyfish, lice, gill health...)"></textarea>
+    <button class="btn primary" style="justify-content:center;border:0;cursor:pointer;padding:14px">Book a pilot conversation</button>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© Aqura Systems · Scotland</span><span>Concept design by Aditya · not affiliated, not the live site</span></div></footer>
+
+<script>
+// floating cells in the water column
+const col=document.getElementById('col');
+for(let i=0;i<46;i++){const c=document.createElement('span');c.className='cell';
+  const inBand=Math.random()<.65;const top=inBand?118+Math.random()*46:Math.random()*290;
+  c.style.top=top+'px';c.style.left=(10+Math.random()*100)+'px';c.style.animationDelay=(-Math.random()*7)+'s';
+  if(!inBand)c.style.opacity=.35;col.appendChild(c)}
+// count up
+const cnt=document.querySelector('.count');let t0=null;const to=+cnt.dataset.to;
+function tick(t){t0??=t;const p=Math.min((t-t0)/1600,1);cnt.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>

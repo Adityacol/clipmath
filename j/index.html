@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your Christmas song</title>
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:S;src:url(fonts/InstrumentSerif-Italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0b0b0d;overflow:hidden;font-family:I}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;color:#fff}
+#bgc,#fx{position:absolute;inset:0}
+.lab{position:absolute;top:120px;left:0;right:0;text-align:center;font:700 30px I;letter-spacing:.3em;text-transform:uppercase;opacity:.8;z-index:5}
+.line{position:absolute;left:90px;right:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:4}
+.w{display:inline-block;will-change:transform,opacity;margin-right:.22em;transform-origin:50% 80%}
+.ser{font-family:S;font-weight:400;letter-spacing:0}
+.row{display:block;overflow:visible}
+#play{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer;z-index:9;font:700 18px I;letter-spacing:.08em;text-transform:uppercase}
+#play i{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#play i:after{content:"";margin-left:8px;border-left:30px solid #111;border-top:19px solid transparent;border-bottom:19px solid transparent}
+body.render #play{display:none}
+</style></head><body>
+<div id="wrap"><div id="stage">
+  <canvas id="bgc" width="1080" height="1920"></canvas>
+  <div class="lab" id="lab"></div>
+  <div id="lines"></div>
+  <canvas id="fx" width="1080" height="1920" style="z-index:6;pointer-events:none"></canvas>
+</div></div>
+<button id="play"><i></i><span id="pl">Play</span></button>
+<audio id="au" src="jingle.mp3" preload="auto"></audio>
+<script>
+const q=new URLSearchParams(location.search);
+const hex=(v,d)=>v?(v[0]=='#'?v:'#'+v):d;
+const N=(q.get('n')||'Rosie’s Bakery').slice(0,40);
+const TYPE=(q.get('t')||'bakery').toLowerCase();
+const BG=hex(q.get('bg'),'#14110f'), AC=hex(q.get('a'),'#e8b04a'), RED='#d6453d';
+const L={
+ bakery:['Jingle bells, sweetest smells','warm bread on the way','Cinnamon buns and Christmas cakes','fresh at {n} today. Hey!','Jingle bells, the oven yells','cookies by the tray','Order early, pick up fresh','{n} this holiday','Pre-order your Christmas bakes'],
+ cafe:['Jingle bells, the coffee smells','steaming on the way','Gingerbread and peppermint','poured at {n} today. Hey!','Jingle bells, it’s cold outside','warm up while you stay','Bring your friends and grab a seat','{n} this holiday','Open all December'],
+ gym:['Jingle bells, squats and swings','lifting all the way','Burn the pies and Christmas treats','train at {n} today. Hey!','Jingle bells, the new year calls','start before the rush','January you, but stronger','{n}. Come join us','Ask about the New Year deal'],
+ salon:['Jingle bells, fresh new looks','party-ready day','Curls and colour, cuts and shine','book at {n} today. Hey!','Jingle bells, the season’s here','slots go fast this way','Grab your chair before they’re gone','{n} this holiday','Book your Christmas slot'],
+};
+const LY=(L[TYPE]||L.bakery).map(s=>s.replace('{n}',N));
+// accent word per line (index into words; -1 = name)
+const ACC=[1,1,3,-1,1,1,3,-1];
+const BPM=140,BT=60/BPM,INTRO=2,DUR=33;
+const mel={1:[1,1,1,2],2:[1,1,2],3:[1,1,1.5,.5],4:[4],5:[1,1,1.5,.5],6:[1,1,1,.5,.5],7:[1,1,1,1],8:[2,2],13:[1,1,1,1],14:[1,1,1,.5,.5],15:[1,1,1,1],16:[4]};
+mel[1]=[1,1,2];for(const k of[9,10,11,12])mel[k]=mel[k-8];
+function onsets(line){const o=[];for(const b of[2*line+1,2*line+2]){let p=(INTRO+b-1)*4;for(const d of mel[b]){o.push(p*BT);p+=d}}return o}
+const lineStart=i=>(INTRO+2*i)*4*BT, lineEnd=i=>(INTRO+2*i+2)*4*BT;
+const END=lineEnd(7);
+// ease helpers
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>x>=1?1:1-Math.pow(2,-10*x);            // expo out
+const ei=x=>x<=0?0:Math.pow(2,10*x-10);            // expo in
+const bk=x=>{const c=1.7;x=cl(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // back out
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+// build DOM
+const lines=document.getElementById('lines');
+document.getElementById('lab').textContent=N+' · a Christmas song';
+const styles=[
+ {cls:'',size:132,align:'center',font:'900'},
+ {cls:'ser',size:170,align:'left',font:'400'},
+ {cls:'',size:120,align:'left',font:'900'},
+ {cls:'',size:118,align:'center',font:'900'},
+];
+const LS=[];
+function mk(text,i){const el=document.createElement('div');el.className='line';const st=styles[i%4];
+ el.style.textAlign=st.align;const box=document.createElement('div');box.style.cssText=`font:${st.font} ${st.size}px/1.06 ${st.cls?'S':'I'};letter-spacing:${st.cls?'0':'-.035em'}`;
+ const words=[];
+ const isName=i==3||i==7;
+ let parts;
+ if(isName){const k=text.indexOf(N);parts=[];text.slice(0,k).trim().split(/\s+/).filter(Boolean).forEach(w=>parts.push({w}));parts.push({w:N,name:1});text.slice(k+N.length).trim().split(/\s+/).filter(Boolean).forEach(w=>parts.push({w}))}
+ else parts=text.split(/\s+/).map(w=>({w}));
+ const accIdx=parts.reduce((b,p,j)=>j>0&&p.w.replace(/\W/g,'').length>parts[b].w.replace(/\W/g,'').length?j:b,1);
+ parts.forEach((p,j)=>{const s=document.createElement('span');s.className='w';s.textContent=p.w;
+   if(p.name){s.style.cssText='display:block;color:'+AC+';font-size:'+Math.min(190,Math.floor(1700/Math.max(6,N.length)))+'px;line-height:1.02;margin:.08em 0;letter-spacing:-.04em'}
+   else if(!isName&&j==accIdx){s.style.color=AC}
+   if(p.w=='Hey!'){s.style.color=RED;s.style.fontFamily='S';s.style.fontWeight='400';s.style.fontSize='1.35em'}
+   box.appendChild(s);words.push(s)});
+ el.appendChild(box);lines.appendChild(el);return {el,words,box}}
+for(let i=0;i<8;i++){const o=mk(LY[i],i);o.on=onsets(i);LS.push(o)}
+// intro hook + end card
+const hook=document.createElement('div');hook.className='line';hook.style.textAlign='center';
+hook.innerHTML=`<div style="font:900 120px/1.02 I;letter-spacing:-.04em"><span class="w" id="h1">We</span><span class="w" id="h2">wrote</span><br><span class="w" id="h3" style="color:${AC};font-family:S;font-weight:400;font-size:150px">${N}</span><br><span class="w" id="h4">a</span><span class="w" id="h5">song.</span></div>`;
+lines.appendChild(hook);
+const endc=document.createElement('div');endc.className='line';endc.style.textAlign='center';
+endc.innerHTML=`<div id="e1" style="font:400 120px/1 S;color:${AC}">Merry Christmas</div><div id="e2" style="font:900 ${Math.min(120,Math.floor(1500/Math.max(8,N.length)))}px/1.05 I;letter-spacing:-.04em;margin-top:40px">${N}</div><div id="e3" style="display:inline-block;margin:70px auto 0;padding:26px 44px;border-radius:999px;background:${AC};color:${BG};font:900 44px I;letter-spacing:-.01em">${LY[8]}</div>`;
+lines.appendChild(endc);
+// background: lights + snow, deterministic
+const bg=document.getElementById('bgc').getContext('2d'),fx=document.getElementById('fx').getContext('2d');
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const bulbs=[...Array(26)].map((_,k)=>({x:k*44+rnd()*20,y:0,c:[AC,RED,'#7fbf8f','#f3efe6'][k%4],ph:rnd()*6}));
+const flakes=[...Array(140)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:1.5+rnd()*4.5,v:40+rnd()*70,s:rnd()*6}));
+const bokeh=[...Array(14)].map(()=>({x:rnd()*1080,y:300+rnd()*1500,r:60+rnd()*140,c:[AC,RED,'#7fbf8f'][Math.floor(rnd()*3)],v:6+rnd()*14}));
+function drawBG(t){
+ const v2=eo(lin(t,lineStart(4)-.3,lineStart(4)+.4))*(1-eo(lin(t,END-.3,END+.3)));
+ bg.fillStyle=BG;bg.fillRect(0,0,1080,1920);bg.globalAlpha=v2*.9;bg.fillStyle='#0f2a1e';bg.fillRect(0,0,1080,1920);
+ const v3=eo(lin(t,END-.3,END+.3));bg.globalAlpha=v3*.85;bg.fillStyle='#3a0f12';bg.fillRect(0,0,1080,1920);bg.globalAlpha=1;
+ const g=bg.createRadialGradient(540,1100,100,540,1100,1300);g.addColorStop(0,'rgba(255,255,255,.07)');g.addColorStop(1,'rgba(0,0,0,.35)');bg.fillStyle=g;bg.fillRect(0,0,1080,1920);
+ bg.globalCompositeOperation='lighter';
+ for(const b of bokeh){const y=(b.y-b.v*t+1920)%1920;const gg=bg.createRadialGradient(b.x,y,0,b.x,y,b.r);gg.addColorStop(0,b.c+'26');gg.addColorStop(1,b.c+'00');bg.fillStyle=gg;bg.beginPath();bg.arc(b.x,y,b.r,0,7);bg.fill()}
+ // string of lights along the top, pulses on the beat
+ const beat=t/BT,pulse=Math.pow(1-(beat%1),3);
+ bg.strokeStyle='rgba(255,255,255,.18)';bg.lineWidth=2;bg.beginPath();for(let x=0;x<=1080;x+=10)bg.lineTo(x,40+18*Math.sin(x/90));bg.stroke();
+ for(const b of bulbs){const y=46+18*Math.sin(b.x/90);const on=.55+.45*(Math.floor(beat+b.ph)%2?pulse:.4);const gg=bg.createRadialGradient(b.x,y,0,b.x,y,34);gg.addColorStop(0,b.c);gg.addColorStop(.25,b.c+'aa');gg.addColorStop(1,b.c+'00');bg.globalAlpha=on;bg.fillStyle=gg;bg.beginPath();bg.arc(b.x,y,34,0,7);bg.fill()}
+ bg.globalAlpha=1;bg.globalCompositeOperation='source-over';
+ fx.clearRect(0,0,1080,1920);fx.fillStyle='rgba(255,255,255,.85)';
+ for(const f of flakes){const y=(f.y+f.v*t)%1960-20,x=f.x+18*Math.sin(t*.8+f.s);fx.globalAlpha=.35+f.r/10;fx.beginPath();fx.arc(x,y,f.r,0,7);fx.fill()}
+ fx.globalAlpha=1}
+function wordIn(s,t,t0,i){const p=lin(t,t0-.04,t0+.22);const y=(1-eo(p))*70;const sc=.86+.14*bk(lin(t,t0-.04,t0+.3));s.style.opacity=cl(p*2.2);s.style.transform=`translateY(${y}px) scale(${sc})`;
+ const lit=t>=t0;s.style.filter=lit?'none':'none'}
+function render(t){
+ drawBG(t);
+ // hook 0..INTRO bars
+ const hs=['h1','h2','h3','h4','h5'].map(id=>document.getElementById(id));const hEnd=lineStart(0);
+ hook.style.visibility=t<hEnd+.1?'visible':'hidden';
+ hs.forEach((s,k)=>wordIn(s,t,.05+k*.32,k));
+ if(t>hEnd-.35){const o=eo(lin(t,hEnd-.35,hEnd+.05));hook.style.opacity=1-o;hook.style.transform=`translateY(${-140*o}px)`}else{hook.style.opacity=1;hook.style.transform=''}
+ LS.forEach((o,i)=>{const a=lineStart(i)-.12,b=lineEnd(i);const vis=t>=a&&t<b+.12&&!(i==7&&t>END+.5);o.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+   const nW=o.words.length,on=o.on;
+   o.words.forEach((s,j)=>{const k=Math.min(on.length-1,Math.floor(j*on.length/nW));wordIn(s,t,on[k]-.06,j)});
+   // exit: slide up + fade, fast in / fast out
+   const ex=eo(lin(t,b-.3,b+.08));o.el.style.opacity=1-ex;o.el.style.transform=`translateY(${-120*ex}px)`;
+ });
+ // end card
+ const es=END-.2;endc.style.visibility=t>=es?'visible':'hidden';
+ const e1=document.getElementById('e1'),e2=document.getElementById('e2'),e3=document.getElementById('e3');
+ [[e1,es],[e2,es+.15],[e3,es+.4]].forEach(([el,t0])=>{const p=lin(t,t0,t0+.45);el.style.opacity=cl(p*2);el.style.transform=`translateY(${(1-eo(p))*80}px) scale(${.9+.1*bk(p)})`});
+ e3.style.transform+=` scale(${1+.03*Math.sin(t*5)})`;
+}
+// sizing
+const stage=document.getElementById('stage');
+function fit(){if(document.body.classList.contains('render'))return;const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(${(innerWidth-1080*s)/2}px,${(innerHeight-1920*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+window.renderAt=render;window.DUR=DUR;
+if(q.get('render')){document.body.classList.add('render');stage.style.transform='none'}
+document.fonts.ready.then(()=>{render(0);window.__ready=1});
+const au=document.getElementById('au'),pb=document.getElementById('play');
+function loop(){render(au.currentTime);if(!au.paused)requestAnimationFrame(loop)}
+pb.onclick=()=>{au.currentTime=0;au.play();pb.style.display='none';requestAnimationFrame(loop)};
+au.onended=()=>{document.getElementById('pl').textContent='Play again';pb.style.display='flex'};
+</script></body></html>
