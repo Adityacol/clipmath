@@ -3,8 +3,8 @@
   'use strict';
   const RB = window.RB, RBPDF = window.RBPDF;
   // Gumroad membership product (filled in once the product exists)
-  const GUMROAD_PRODUCT_ID = '';
-  const GUMROAD_URL = '';
+  const GUMROAD_PRODUCT_ID = 'l6h1Eco9_acotwAGq8oJrA==';
+  const GUMROAD_URL = 'https://launchmotion.gumroad.com/l/rechnungsbruecke-pro';
   const FREE_PER_MONTH = 3;
 
   const $ = s => document.querySelector(s);
@@ -241,7 +241,7 @@
   }
   $('#keyBtn').addEventListener('click', () => { const k = $('#key').value.trim(); if (k) verify(k, false); });
   (function recheck() { const l = store.get('rb_license', null); if (l && l.key && Date.now() - (l.t || 0) > 3 * 864e5) verify(l.key, true); })();
-  if (GUMROAD_URL) { ['#buyMonthly', '#buyYearly'].forEach(s => { $(s).href = GUMROAD_URL + (s === '#buyYearly' ? '?option=yearly' : ''); }); $('#buyBtn').href = GUMROAD_URL; $('#buyBtn').target = '_blank'; }
+  if (GUMROAD_URL) { ['#buyMonthly', '#buyYearly'].forEach(s => { $(s).href = GUMROAD_URL + (s === '#buyYearly' ? '?recurrence=yearly' : ''); }); $('#buyBtn').href = GUMROAD_URL; $('#buyBtn').target = '_blank'; }
   else { ['#buyMonthly', '#buyYearly'].forEach(s => { $(s).textContent = 'Startet in Kürze'; $(s).removeAttribute('href'); $(s).setAttribute('aria-disabled', 'true'); }); }
 
   // ---------- output ----------
