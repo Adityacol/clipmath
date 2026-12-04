@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the ClipMath static site into ./site. Edit CONFIG then run: python3 build.py"""
+"""Builds the Northcut static site into ./site. Edit CONFIG then run: python3 build.py"""
 import json, os, html, datetime
 
 CONFIG = {
-    "name": "ClipMath",
+    "name": "Northcut",
     "tagline": "Free calculators for video editors and creators",
     "base_url": os.environ.get("BASE_URL", "https://adityacol.github.io/clipmath"),
     "adsense_client": os.environ.get("ADSENSE_CLIENT", ""),   # e.g. ca-pub-1234567890123456 (leave empty until approved)
@@ -81,16 +81,16 @@ def page(path, title, desc, body, schema=None, crumbs=None):
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow"><meta name="google-site-verification" content="5Rrgk1FXsKtMBaziN7wGIIT_TaT6aooLo5CkNRYBJQ0">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e8572a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>C</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e8572a%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>N</text></svg>">
 <style>{CSS}</style>
 {head_extra}{sch}</head><body>
-<header><div class="wrap bar"><a class="logo" href="{root}">Clip<span>Math</span></a>
-<nav><a href="{root}#tools">Tools</a><a href="{root}about/">About</a></nav></div></header>
+<header><div class="wrap bar"><a class="logo" href="{root}">North<span>cut</span></a>
+<nav><a href="{root}#tools">Tools</a><a href="{root}about/">About</a><a href="{root}northcut/">Studio</a></nav></div></header>
 <main class="wrap">{crumb_html}{body}</main>
 <footer><div class="wrap" style="padding:20px 16px">
 <p>{CONFIG["name"]}: {CONFIG["tagline"]}. Everything runs in your browser, nothing is uploaded.</p>
 <p><a href="{root}about/">About</a> · <a href="{root}privacy/">Privacy policy</a> · <a href="{root}terms/">Terms</a> · <a href="{root}contact/">Contact</a></p>
-<p>© {datetime.date.today().year} {CONFIG["name"]}</p></div></footer></body></html>'''
+<p>© {datetime.date.today().year} {CONFIG["name"]} · <a href="https://adityacol.github.io/clipmath/northcut/">Northcut Studio</a> makes launch videos and websites</p></div></footer></body></html>'''
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(doc)
@@ -102,7 +102,7 @@ TOOLS = []
 def tool(**k): TOOLS.append(k)
 
 tool(slug="video-file-size-calculator", short="Video file size",
- title="Video File Size Calculator (Bitrate × Duration) | ClipMath",
+ title="Video File Size Calculator (Bitrate × Duration) | Northcut",
  h1="Video File Size Calculator",
  desc="Work out how big a video file will be from its bitrate and length. Supports Mbps, kbps, audio bitrate and hours/minutes/seconds.",
  ui='''<div class="row"><div><label>Video bitrate</label><input id="vb" type="number" value="10" step="any"></div>
@@ -125,7 +125,7 @@ out.innerHTML=`Estimated file size: <b>${gb>=1?gb.toFixed(2)+' GB':mb.toFixed(1)
  promo="video", related=["bitrate-calculator","aspect-ratio-calculator","social-video-specs"])
 
 tool(slug="bitrate-calculator", short="Bitrate for a target size",
- title="Bitrate Calculator: Fit a Video Under a File Size Limit | ClipMath",
+ title="Bitrate Calculator: Fit a Video Under a File Size Limit | Northcut",
  h1="Bitrate Calculator for a Target File Size",
  desc="Find the video bitrate you need to export a video under a size limit like 25 MB, 100 MB or 2 GB. Includes audio and a safety margin.",
  ui='''<div class="row"><div><label>Target size</label><input id="ts" type="number" value="100" step="any"></div>
@@ -145,7 +145,7 @@ out.innerHTML=v<=0?'That size is too small for this length, even for the audio. 
  promo="video", related=["video-file-size-calculator","social-video-specs","timecode-calculator"])
 
 tool(slug="aspect-ratio-calculator", short="Aspect ratio & resize",
- title="Aspect Ratio Calculator: 16:9, 9:16, 4:5, 1:1 Resize | ClipMath",
+ title="Aspect Ratio Calculator: 16:9, 9:16, 4:5, 1:1 Resize | Northcut",
  h1="Aspect Ratio Calculator",
  desc="Find the aspect ratio of any resolution, or resize width and height while keeping the ratio. Presets for 16:9, 9:16 Reels, 4:5 and 1:1.",
  ui='''<div class="row"><div><label>Preset</label><select id="pr" onchange="preset()"><option value="">Custom</option><option>16:9</option><option>9:16</option><option>4:5</option><option>1:1</option><option>4:3</option><option>21:9</option><option>2.39:1</option></select></div>
@@ -167,7 +167,7 @@ function detect(){const d=g(+w.value,+hh.value);rw.value=+w.value/d;rh.value=+hh
  promo="video", related=["social-video-specs","video-file-size-calculator","frame-rate-converter"])
 
 tool(slug="timecode-calculator", short="Timecode add / subtract",
- title="Timecode Calculator: Add & Subtract SMPTE Timecode | ClipMath",
+ title="Timecode Calculator: Add & Subtract SMPTE Timecode | Northcut",
  h1="Timecode Calculator",
  desc="Add or subtract timecodes (HH:MM:SS:FF) at 23.976, 24, 25, 29.97, 30, 50 or 60 fps. Get total frames and duration.",
  ui='''<div class="row"><div><label>Timecode A</label><input id="a" value="00:01:30:12"></div><div><label>Operation</label><select id="op"><option value="1">+ add</option><option value="-1">− subtract</option></select></div>
@@ -184,7 +184,7 @@ function calc(){const r=toF(a.value)+(+op.value)*toF(b.value);out.innerHTML=`<b>
  promo="biz", related=["frame-rate-converter","script-to-video-length","video-file-size-calculator"])
 
 tool(slug="frame-rate-converter", short="Frames ↔ time & fps",
- title="Frames to Seconds Converter & Frame Rate Calculator | ClipMath",
+ title="Frames to Seconds Converter & Frame Rate Calculator | Northcut",
  h1="Frames to Time Converter",
  desc="Convert a frame count to seconds and timecode, or seconds to frames, at any frame rate. See how a clip's length changes when you conform 24 to 25 fps.",
  ui='''<div class="row"><div><label>Frames</label><input id="fr" type="number" value="240" oninput="f2s()"></div><div><label>Seconds</label><input id="sec" type="number" step="any" oninput="s2f()"></div>
@@ -201,7 +201,7 @@ function f2s(){sec.value=(+fr.value/+fps.value).toFixed(3);show()}function s2f()
  promo="video", related=["timecode-calculator","aspect-ratio-calculator","bitrate-calculator"])
 
 tool(slug="script-to-video-length", short="Script length → video time",
- title="Words to Minutes: Script to Video Length Calculator | ClipMath",
+ title="Words to Minutes: Script to Video Length Calculator | Northcut",
  h1="Script to Video Length Calculator",
  desc="Paste a script or enter a word count to see how long the voiceover will run. Pick slow, normal or fast speaking pace. Great for ads, Reels and YouTube.",
  ui='''<label>Paste your script (or just type a word count below)</label><textarea id="t" oninput="count()" placeholder="Paste script here..."></textarea>
@@ -218,7 +218,7 @@ function calc(){const s=Math.round(+w.value/+p.value*60);out.innerHTML=`About <b
  promo="video", related=["timecode-calculator","youtube-earnings-calculator","video-editing-rate-calculator"])
 
 tool(slug="video-editing-rate-calculator", short="Editing price quote",
- title="Video Editing Rate Calculator: How Much to Charge | ClipMath",
+ title="Video Editing Rate Calculator: How Much to Charge | Northcut",
  h1="Video Editing Rate Calculator",
  desc="Work out what to charge for a video editing project. Enter your hourly rate, footage length, finished length, revisions and extras for a fair quote.",
  ui='''<div class="row"><div><label>Your hourly rate</label><input id="hr" type="number" value="30"></div><div><label>Currency</label><select id="cur"><option>$</option><option>€</option><option>£</option><option>₹</option></select></div>
@@ -236,7 +236,7 @@ out.innerHTML=`Suggested price: <b>${c}${Math.round(tot)}</b><br><small>~${hrs.t
  promo="biz", related=["freelance-hourly-rate-calculator","script-to-video-length","youtube-earnings-calculator"])
 
 tool(slug="freelance-hourly-rate-calculator", short="Freelance hourly rate",
- title="Freelance Hourly Rate Calculator for Creatives | ClipMath",
+ title="Freelance Hourly Rate Calculator for Creatives | Northcut",
  h1="Freelance Hourly Rate Calculator",
  desc="Find the hourly rate you need as a freelance editor, designer or creator, from your income goal, expenses, taxes and billable hours.",
  ui='''<div class="row"><div><label>Yearly take-home goal</label><input id="g" type="number" value="40000"></div><div><label>Yearly business costs (software, gear)</label><input id="c" type="number" value="3000"></div>
@@ -252,7 +252,7 @@ out.innerHTML=`Minimum rate: <b>${r.toFixed(0)} / hour</b><br><small>You need ${
  promo="biz", related=["video-editing-rate-calculator","youtube-earnings-calculator","engagement-rate-calculator"])
 
 tool(slug="youtube-earnings-calculator", short="YouTube earnings (RPM)",
- title="YouTube Earnings Calculator by Views and RPM | ClipMath",
+ title="YouTube Earnings Calculator by Views and RPM | Northcut",
  h1="YouTube Earnings Calculator",
  desc="Estimate YouTube ad revenue from views and RPM, for long videos and Shorts. See daily, monthly and yearly income by niche.",
  ui='''<div class="row"><div><label>Views per day</label><input id="v" type="number" value="5000"></div>
@@ -268,7 +268,7 @@ tool(slug="youtube-earnings-calculator", short="YouTube earnings (RPM)",
  promo="video", related=["engagement-rate-calculator","script-to-video-length","freelance-hourly-rate-calculator"])
 
 tool(slug="engagement-rate-calculator", short="Engagement rate",
- title="Engagement Rate Calculator for Instagram & TikTok | ClipMath",
+ title="Engagement Rate Calculator for Instagram & TikTok | Northcut",
  h1="Engagement Rate Calculator",
  desc="Calculate engagement rate for Instagram, TikTok or YouTube posts by followers or by views. See if your rate is low, average or high.",
  ui='''<div class="row"><div><label>Likes</label><input id="l" type="number" value="420"></div><div><label>Comments</label><input id="c" type="number" value="35"></div>
@@ -285,7 +285,7 @@ out.innerHTML=`Engagement rate: <b>${r.toFixed(2)}%</b><br><small>${e} engagemen
  promo="video", related=["youtube-earnings-calculator","social-video-specs","script-to-video-length"])
 
 tool(slug="srt-subtitle-shifter", short="SRT subtitle time shift",
- title="SRT Subtitle Shifter: Delay or Advance Captions Online | ClipMath",
+ title="SRT Subtitle Shifter: Delay or Advance Captions Online | Northcut",
  h1="SRT Subtitle Time Shifter",
  desc="Fix out-of-sync subtitles. Paste an SRT file and shift every caption earlier or later by milliseconds. Free, runs in your browser.",
  ui='''<label>Paste SRT contents</label><textarea id="src">1
@@ -311,7 +311,7 @@ function dl(){if(!res.value)shift();const a=document.createElement('a');a.href=U
  promo="video", related=["timecode-calculator","script-to-video-length","frame-rate-converter"])
 
 tool(slug="social-video-specs", short="Social video sizes 2027",
- title="Social Media Video Sizes & Specs Cheat Sheet (2027) | ClipMath",
+ title="Social Media Video Sizes & Specs Cheat Sheet (2027) | Northcut",
  h1="Social Media Video Size & Spec Finder",
  desc="Pick a platform and placement to get the right video size, aspect ratio, max length and file limits for Instagram, TikTok, YouTube, LinkedIn, X and Facebook.",
  ui='''<label>Platform and placement</label><select id="pf" onchange="show()"></select><div class="out" id="out"></div>''',
@@ -333,7 +333,7 @@ for(const k in S)pf.add(new Option(k,k));function show(){const v=S[pf.value];out
  promo="video", related=["aspect-ratio-calculator","bitrate-calculator","video-file-size-calculator"])
 
 tool(slug="memory-card-recording-time", short="Card recording time",
- title="Memory Card Recording Time Calculator (Minutes per GB) | ClipMath",
+ title="Memory Card Recording Time Calculator (Minutes per GB) | Northcut",
  h1="Memory Card Recording Time Calculator",
  desc="How many minutes of video fit on a 64 GB, 128 GB or 256 GB card? Enter the card size and camera bitrate, or plan storage for a multi-camera shoot.",
  ui='''<div class="row"><div><label>Card size (GB)</label><select id="cg"><option>32</option><option>64</option><option selected>128</option><option>256</option><option>512</option><option>1000</option><option>2000</option></select></div>
@@ -351,7 +351,7 @@ out.innerHTML=`One card holds about <b>${Math.floor(min/60)}h ${Math.round(min%6
  promo="video", related=["video-file-size-calculator","upload-time-calculator","bitrate-calculator"])
 
 tool(slug="upload-time-calculator", short="Upload / download time",
- title="Upload Time Calculator: How Long to Upload a Video | ClipMath",
+ title="Upload Time Calculator: How Long to Upload a Video | Northcut",
  h1="Upload Time Calculator",
  desc="Estimate how long a video takes to upload or download from its file size and your internet speed in Mbps. Useful for client delivery and YouTube uploads.",
  ui='''<div class="row"><div><label>File size</label><input id="fs" type="number" value="4" step="any"></div><div><label>Unit</label><select id="fu"><option value="0.001">MB</option><option value="1" selected>GB</option></select></div>
@@ -367,7 +367,7 @@ out.innerHTML=`About <b>${h?h+'h ':''}${m}m ${ss}s</b><br><small>Use your upload
  promo="biz", related=["video-file-size-calculator","bitrate-calculator","memory-card-recording-time"])
 
 tool(slug="shutter-speed-calculator", short="Shutter speed (180° rule)",
- title="180 Degree Shutter Rule Calculator: Shutter Speed for Any FPS | ClipMath",
+ title="180 Degree Shutter Rule Calculator: Shutter Speed for Any FPS | Northcut",
  h1="Shutter Speed Calculator (180° Rule)",
  desc="Get the right shutter speed for 24, 25, 30, 50, 60 or 120 fps using the 180-degree rule, or any shutter angle. Includes the closest setting your camera offers.",
  ui='''<div class="row"><div><label>Frame rate</label><select id="fps"><option>23.976</option><option selected>24</option><option>25</option><option>29.97</option><option>30</option><option>48</option><option>50</option><option>59.94</option><option>60</option><option>100</option><option>120</option><option>240</option></select></div>
@@ -384,7 +384,7 @@ out.innerHTML=`Shutter speed: <b>1/${Math.round(d)}</b><br><small>Closest common
  promo="video", related=["frame-rate-converter","memory-card-recording-time","timecode-calculator"])
 
 tool(slug="video-speed-calculator", short="Clip speed / duration",
- title="Video Speed Calculator: Speed % to Fit a Duration | ClipMath",
+ title="Video Speed Calculator: Speed % to Fit a Duration | Northcut",
  h1="Video Speed Calculator",
  desc="Find the speed percentage that makes a clip fit an exact length, or the new duration at 50%, 200% or any speed. Works for Premiere, Resolve, CapCut and Final Cut.",
  ui='''<div class="row"><div><label>Clip length (seconds)</label><input id="cl" type="number" value="45" step="any"></div><div><label>Target length (seconds)</label><input id="tl" type="number" value="30" step="any"></div></div>
@@ -401,7 +401,7 @@ function dur(){const n=+cl.value*100/(+pc.value);out.innerHTML=`New length: <b>$
  promo="video", related=["frame-rate-converter","timecode-calculator","script-to-video-length"])
 
 tool(slug="loudness-targets", short="LUFS loudness targets",
- title="LUFS Loudness Targets for YouTube, Spotify, Podcasts & TV | ClipMath",
+ title="LUFS Loudness Targets for YouTube, Spotify, Podcasts & TV | Northcut",
  h1="Loudness (LUFS) Targets by Platform",
  desc="What LUFS should you mix to? Pick a platform for its integrated loudness and true-peak target: YouTube, Spotify, Apple, podcasts, Instagram, TikTok and broadcast TV.",
  ui='''<label>Platform</label><select id="pf" onchange="show()"></select>
@@ -418,7 +418,7 @@ out.innerHTML=`Target: <b>${v[0]} LUFS</b> integrated, true peak ≤ ${v[1]} dBT
  promo="video", related=["social-video-specs","caption-speed-checker","script-to-video-length"])
 
 tool(slug="caption-speed-checker", short="Caption reading speed",
- title="Subtitle Reading Speed Checker (Characters per Second) | ClipMath",
+ title="Subtitle Reading Speed Checker (Characters per Second) | Northcut",
  h1="Caption Reading Speed Checker",
  desc="Paste an SRT file to find captions that are too fast to read. Flags lines over your characters-per-second limit and lines longer than 42 characters.",
  ui='''<label>Paste SRT contents</label><textarea id="src">1
@@ -470,7 +470,7 @@ GUIDES = []
 def guide(**k): GUIDES.append(k)
 
 guide(slug="best-free-video-editors", h1="Best Free Video Editors (No Watermark)",
- title="Best Free Video Editors With No Watermark (2027) | ClipMath",
+ title="Best Free Video Editors With No Watermark (2027) | Northcut",
  desc="An editor's honest comparison of the best free video editing software: DaVinci Resolve, CapCut, Shotcut, Kdenlive and Clipchamp. Which one to pick for YouTube, Reels or client work.",
  body=lambda: f'''<p>Free editors have got good enough for paid client work. Here's how the main options compare from someone who edits for a living. Prices and features change, so check each site before you commit.</p>
 <table><tr><th>Editor</th><th>Best for</th><th>Platforms</th><th>Catch</th></tr>
@@ -488,7 +488,7 @@ guide(slug="best-free-video-editors", h1="Best Free Video Editors (No Watermark)
  promo="video")
 
 guide(slug="premiere-pro-vs-davinci-resolve", h1="Premiere Pro vs DaVinci Resolve",
- title="Premiere Pro vs DaVinci Resolve: Which Should Editors Use? | ClipMath",
+ title="Premiere Pro vs DaVinci Resolve: Which Should Editors Use? | Northcut",
  desc="Premiere Pro or DaVinci Resolve? Pricing model, performance, colour, audio, collaboration and what clients expect, compared by a working editor.",
  body=lambda: f'''<p>Both are professional editors used on real client work. The right pick depends on budget, your hardware, and who you work with.</p>
 <table><tr><th></th><th>{L("Premiere Pro")}</th><th>{L("DaVinci Resolve")}</th></tr>
@@ -504,7 +504,7 @@ guide(slug="premiere-pro-vs-davinci-resolve", h1="Premiere Pro vs DaVinci Resolv
  promo="biz")
 
 guide(slug="free-music-for-youtube-videos", h1="Where to Get Free Music for YouTube Videos",
- title="Free Music for YouTube & Reels Without Copyright Claims | ClipMath",
+ title="Free Music for YouTube & Reels Without Copyright Claims | Northcut",
  desc="Safe places to get free and royalty-free background music for YouTube, Reels and client videos, and when a paid music subscription is worth it.",
  body=lambda: f'''<p>Using a popular song in your video usually ends in a copyright claim, a muted video or lost monetisation. These sources are built for creators. Always read each track's licence, especially for client and ad work.</p>
 <table><tr><th>Source</th><th>Cost</th><th>Good for</th><th>Watch out for</th></tr>
@@ -530,9 +530,9 @@ def GIFT(name, price, why, q):
     return f'<div class="card"><h3>{name}</h3><p><b>{price}</b> · {why}</p><p style="margin-top:8px">{AMZ(q, "See options on Amazon →")}</p></div>'
 
 guide(slug="gifts-for-video-editors", h1="Gifts for Video Editors and YouTubers (2026)",
- title="20+ Gifts for Video Editors & YouTubers They'll Actually Use (2026) | ClipMath",
+ title="20+ Gifts for Video Editors & YouTubers They'll Actually Use (2026) | Northcut",
  desc="Gift ideas for video editors, YouTubers and content creators picked by a working editor: from $10 stocking stuffers to the upgrades they keep putting off. Grouped by budget.",
- body=lambda: f'''<p class="tool" style="font-size:14px"><b>Disclosure:</b> some links on this page are affiliate links. If you buy through them we may earn a small commission at no extra cost to you.{" As an Amazon Associate ClipMath earns from qualifying purchases." if CONFIG["amazon_tag"] else ""}</p>
+ body=lambda: f'''<p class="tool" style="font-size:14px"><b>Disclosure:</b> some links on this page are affiliate links. If you buy through them we may earn a small commission at no extra cost to you.{" As an Amazon Associate Northcut earns from qualifying purchases." if CONFIG["amazon_tag"] else ""}</p>
 <p>Buying for someone who edits videos or runs a channel is hard because the gear they talk about costs a fortune. The good news: most editors are short on the boring stuff (storage, cables, light, comfort), and that's where a gift really gets used. These are grouped by budget. Links open a search so you can pick the brand and price that suits you; check reviews and that it works with their computer and camera.</p>
 <p><b>Shipping:</b> order by mid-December for Christmas delivery, and check the delivery date on the product page before you buy.</p>
 
@@ -567,7 +567,7 @@ guide(slug="gifts-for-video-editors", h1="Gifts for Video Editors and YouTubers 
 
 <h2>Gifts that aren't gear</h2>
 <p><b>A music or stock footage subscription.</b> Editors spend hours hunting for safe tracks. A year of {L("Epidemic Sound")}, {L("Artlist")} or {L("Uppbeat")} saves that time and avoids copyright claims. See <a href="../free-music-for-youtube-videos/">free vs paid music</a>.</p>
-<p><b>Templates and presets.</b> Motion templates, LUT packs and transitions are cheap and used straight away. <a href="{CONFIG["store_url"]}" rel="noopener" target="_blank">ClipMath's own template store</a> starts at $9.99.</p>
+<p><b>Templates and presets.</b> Motion templates, LUT packs and transitions are cheap and used straight away. <a href="{CONFIG["store_url"]}" rel="noopener" target="_blank">Northcut's own template store</a> starts at $9.99.</p>
 <p><b>Software licence.</b> If they use DaVinci Resolve's free version, the paid Studio upgrade is a one-off purchase they'll appreciate. Compare in <a href="../premiere-pro-vs-davinci-resolve/">Premiere Pro vs DaVinci Resolve</a>.</p>
 
 <h2>How to pick without asking them</h2>
@@ -615,7 +615,7 @@ def build():
     static = {
      "about": ("About", f'''<h1>About {CONFIG["name"]}</h1><p>{CONFIG["name"]} is a set of small, fast calculators built by a working freelance video editor and motion designer. They answer the questions that come up on every project: will this file fit, what bitrate do I export at, how long will this script run, and what should I charge.</p>
 <p>Every tool runs in your browser. Nothing you type or upload is sent to a server.</p><p>Spotted a mistake or want a new tool? <a href="../contact/">Get in touch</a>.</p>'''),
-     "contact": ("Contact", f'''<h1>Contact</h1><p>Questions, bug reports or tool ideas: {('email <a href="mailto:'+CONFIG["contact_email"]+'">'+CONFIG["contact_email"]+'</a>') if CONFIG["contact_email"] else 'open a request on <a href="https://github.com/Adityacol/clipmath/issues">GitHub</a>'}.</p>'''),
+     "contact": ("Contact", f'''<h1>Contact</h1><p>Video or website project? Use the <a href="../northcut/#contact">Northcut Studio form</a>, we reply within 24 hours.</p><p>Questions, bug reports or tool ideas: {('email <a href="mailto:'+CONFIG["contact_email"]+'">'+CONFIG["contact_email"]+'</a>') if CONFIG["contact_email"] else 'open a request on <a href="https://github.com/Adityacol/clipmath/issues">GitHub</a>'}.</p>'''),
      "privacy": ("Privacy policy", f'''<h1>Privacy policy</h1><p>Last updated {TODAY}.</p>
 <p>The calculators on {CONFIG["name"]} run entirely in your browser. We do not collect, store or send what you type into them.</p>
 <h2>Advertising and cookies</h2><p>We may show ads from Google AdSense and other ad partners. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet. You can opt out of personalised advertising at <a href="https://www.google.com/settings/ads" rel="nofollow">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow">aboutads.info</a>.</p>
