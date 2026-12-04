@@ -630,6 +630,7 @@ def build():
 
     urls.append(f"{CONFIG['base_url']}/year-reel/")  # hand-built app, not generated
     urls.append(f"{CONFIG['base_url']}/address-labels/")  # hand-built app, not generated
+    urls.append(f"{CONFIG['base_url']}/project-report/")  # hand-built app, not generated
     urls.append(f"{CONFIG['base_url']}/wedding-invitation-video-maker/")  # built by _src/invite-reel/build.py
     urls.append(f"{CONFIG['base_url']}/new-year-greeting-video-maker/")
     urls.append(f"{CONFIG['base_url']}/personalized-santa-video/")  # built by _src/santa/build.py
