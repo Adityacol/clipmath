@@ -10,7 +10,7 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = "https://adityacol.github.io/clipmath"
-PRODUCT_ID = ""  # set once the Gumroad product exists; empty hides the HD offer
+PRODUCT_ID = "PfliMlxN2hAP-DbwgUNw9g=="
 BUY_URL = "https://launchmotion.gumroad.com/l/invitereel"
 PRICE = "₹499"
 PRICE_NUM = "499"
