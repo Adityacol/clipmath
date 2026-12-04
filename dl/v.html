@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:I;src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:S;src:url(fonts/InstrumentSerif-Italic.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:I}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.c{position:absolute;left:0;right:0;text-align:center}
+.w{display:inline-block;will-change:transform,opacity}
+.ser{font-family:S;font-weight:400}
+.mask{overflow:hidden;display:inline-block;vertical-align:bottom;padding:0 .06em}
+.lab{position:absolute;top:90px;left:0;right:0;text-align:center;font:700 26px I;letter-spacing:.3em;text-transform:uppercase;z-index:60;color:#fff}
+.ph{position:absolute;background-size:cover;background-position:center;will-change:transform}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.82) 100%)}
+.tag{position:absolute;left:80px;right:80px;bottom:250px;color:#fff}
+.tag .t1{font:900 84px/1.02 I;letter-spacing:-.035em}
+.tag .t2{display:inline-block;margin-top:22px;font:900 60px I;padding:10px 26px;border-radius:14px;letter-spacing:-.02em}
+.card{position:absolute;left:70px;right:70px;border-radius:34px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.card .ph{inset:0}
+.cta{display:inline-block;font:900 54px I;padding:26px 54px;border-radius:999px;letter-spacing:-.01em}
+</style></head><body>
+<div class="lab" id="lab"></div>
+
+<!-- s1 hook -->
+<div class="scene" id="s1">
+  <div class="c" id="s1a" style="top:620px;font:900 210px/0.95 I;letter-spacing:-.05em"></div>
+  <div class="c" id="s1b" style="top:1060px;font:700 54px I;opacity:.8"></div>
+</div>
+<!-- s2 car 1: full bleed -->
+<div class="scene" id="s2"><div class="ph" id="p1" style="inset:-60px"></div><div class="shade"></div>
+  <div class="tag"><div class="t1" id="c1"></div><div class="t2" id="c1p"></div></div></div>
+<!-- s3 car 2: card on colour -->
+<div class="scene" id="s3"><div class="c" id="s3h" style="top:300px;font:900 96px/1 I;letter-spacing:-.04em"></div>
+  <div class="card" id="k2" style="top:520px;height:820px"><div class="ph" id="p2"></div></div>
+  <div class="c" id="c2" style="top:1420px;font:900 72px/1.05 I;letter-spacing:-.03em;padding:0 70px"></div>
+  <div class="c" id="c2p" style="top:1530px;font:900 60px I"></div></div>
+<!-- s4 car 3: full bleed, slide pan -->
+<div class="scene" id="s4"><div class="ph" id="p3" style="inset:-60px -160px"></div><div class="shade"></div>
+  <div class="tag"><div class="t1" id="c3"></div><div class="t2" id="c3p"></div></div></div>
+<!-- s5 offer -->
+<div class="scene" id="s5"><div id="s5l" style="position:absolute;left:90px;top:620px;font:900 132px/1.06 I;letter-spacing:-.045em"></div>
+  <div id="s5r" style="position:absolute;left:90px;top:1240px;height:10px;width:0"></div></div>
+<!-- s6 end card -->
+<div class="scene" id="s6"><div class="ph" id="p4" style="inset:0;filter:blur(18px) brightness(.45)"></div>
+  <div class="c" id="s6n" style="top:640px;font:900 112px/1 I;letter-spacing:-.04em;color:#fff;padding:0 60px"></div>
+  <div class="c" id="s6c" style="top:800px;font:700 46px I;color:#fff;opacity:.8"></div>
+  <div class="c" style="top:960px"><span class="cta" id="s6b"></span></div>
+  <div class="c" id="s6u" style="top:1150px;font:700 40px I;color:#fff;opacity:.7"></div></div>
+
+<script>
+(()=>{const q=new URLSearchParams(location.search),b={};
+ const s=(k,f)=>{const v=q.get(k);if(v)b[f]=v};
+ s('n','name');s('c','city');s('u','url');s('l','label');
+ ['a','bg','fg'].forEach(k=>{let v=q.get(k);if(v){if(!v.startsWith('#'))v='#'+v;b[{a:'accent',bg:'bg',fg:'fg'}[k]]=v}});
+ if(q.get('img'))b.imgs=q.get('img').split('|');
+ if(q.get('cars'))b.cars=q.get('cars').split('|');
+ if(q.get('px'))b.prices=q.get('px').split('|');
+ window.BRAND=Object.assign(b,window.BRAND||{})})();
+const P=Object.assign({
+  name:'Your Dealership', city:'', url:'', label:'Year-end clearance',
+  bg:'#0b1220', fg:'#ffffff', accent:'#e8b931',
+  imgs:[], cars:['Sedans','Trucks','SUVs'], prices:[],
+  hook:['Year-end'], hookAcc:'clearance', hookSub:'Every car has to go by Dec 31.',
+  s3h:'Priced to move.', offer:[['Last','chance'],['for','a','2026','deal.','deal.']], cta:'Shop the lot'
+},window.BRAND||{});
+const FPS=30,FRAMES=Math.round(15.5*FPS);window.FRAMES=FRAMES;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const seg=(t,a,d)=>cl((t-a)/d);
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>cl(Math.round(v+(p/100)*255),0,255);return `rgb(${f(r)},${f(g)},${f(b)})`}
+function lum(hex){const n=parseInt(hex.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255}
+const accInk=lum(P.accent)>.6?'#111':'#fff';
+function words(el,arr,acc){el.innerHTML=arr.map((w,i)=>`<span class="mask"><span class="w${i===acc?' ser':''}"${i===acc?` style="color:${P.accent};font-size:1.08em"`:''}>${w}</span></span>`).join(' ');return [...el.querySelectorAll('.w')]}
+// content
+$('lab').textContent=(P.name?P.name+'  ·  ':'')+P.label;
+const h1=words($('s1a'),[...P.hook,P.hookAcc],P.hook.length);
+$('s1a').innerHTML=$('s1a').innerHTML.replace('</span></span> <span class="mask">','</span></span><br><span class="mask">');
+const h1w=[...$('s1a').querySelectorAll('.w')];
+$('s1b').textContent=P.hookSub;
+const img=i=>P.imgs.length?P.imgs[i%P.imgs.length]:'';
+['p1','p2','p3','p4'].forEach((id,i)=>{const u=img(i===3?0:i);if(u)$(id).style.backgroundImage=`url("${u}")`;else $(id).style.background=`linear-gradient(160deg,${shade(P.bg,22)},${P.bg})`});
+const car=i=>P.cars[i%P.cars.length]||'', pr=i=>P.prices[i]||'';
+[['c1','c1p',0],['c2','c2p',1],['c3','c3p',2]].forEach(([a,b,i])=>{$(a).textContent=car(i);const p=pr(i);$(b).textContent=p;if(!p)$(b).style.display='none'});
+['c1p','c3p'].forEach(id=>{$(id).style.background=P.accent;$(id).style.color=accInk});
+$('c2p').style.color=P.accent;
+$('s3h').innerHTML=`<span class="ser" style="color:${P.accent}">${P.s3h}</span>`;
+$('s5l').innerHTML=P.offer.map(l=>{const ws=l.length>2&&l[l.length-1]===l[l.length-2]?l.slice(0,-1):l,acc=l.length>2&&l[l.length-1]===l[l.length-2]?l[l.length-1]:null;return '<div>'+ws.map(w=>`<span class="mask"><span class="w${w===acc?' ser':''}"${w===acc?` style="color:${P.accent};font-size:1.08em"`:''}>${w}</span></span>`).join(' ')+'</div>'}).join('');
+const h5=[...$('s5l').querySelectorAll('div')].map(d=>[...d.querySelectorAll('.w')]);
+$('s5r').style.background=P.accent;
+$('s6n').textContent=P.name; $('s6c').textContent=P.city; $('s6u').textContent=P.url;
+$('s6b').textContent=P.cta; $('s6b').style.background=P.accent; $('s6b').style.color=accInk;
+['s1','s5'].forEach(id=>{$(id).style.background=`radial-gradient(120% 70% at 50% 0%, ${shade(P.bg,16)} 0%, ${P.bg} 60%, ${shade(P.bg,-12)} 100%)`;$(id).style.color=P.fg});
+$('s3').style.background='#f3f1ec';$('s3').style.color='#111';
+function fitW(el,max,min=40){const r=()=>{const g=document.createRange();g.selectNodeContents(el);return g.getBoundingClientRect().width};let fs=parseFloat(getComputedStyle(el).fontSize);el.style.whiteSpace='nowrap';while(r()>max&&fs>min){fs-=2;el.style.fontSize=fs+'px'}}
+// timeline
+const T={s1:[0,2.4],s2:[2.4,5.3],s3:[5.3,8.3],s4:[8.3,11.0],s5:[11.0,13.3],s6:[13.3,15.5]};
+function show(id,t){const[a,b]=T[id];$(id).style.visibility=(t>=a-0.001&&t<b+0.45)?'visible':'hidden'}
+function wipe(id,t,type){const[a]=T[id];$(id).style.zIndex=Math.round(a*10);if(id==='s1'){$(id).style.clipPath='none';return}
+  const k=eo(seg(t,a,.5));
+  if(type==='up')$(id).style.clipPath=k>=1?'none':`inset(${(1-k)*100}% 0 0 0)`;
+  else if(type==='left')$(id).style.clipPath=k>=1?'none':`inset(0 0 0 ${(1-k)*100}%)`;
+  else $(id).style.clipPath=k>=1?'none':`circle(${k*120}% at 50% 50%)`;}
+const WT={s2:'up',s3:'left',s4:'up',s5:'circle',s6:'circle'};
+function tagIn(t1,t2,l){const k=eo(seg(l,.45,.6));$(t1).style.transform=`translateY(${(1-k)*80}px)`;$(t1).style.opacity=k;
+  const kp=seg(l,.85,.45);$(t2).style.transform=`scale(${.6+.4*back(kp)})`;$(t2).style.opacity=eo(kp);$(t2).style.transformOrigin='0 50%'}
+window.renderFrame=f=>{const t=f/FPS;
+  for(const id in T){show(id,t);wipe(id,t,WT[id])}
+  const lk=eo(seg(t,.15,.5));$('lab').style.opacity=.75*lk;$('lab').style.color=(t>=T.s3[0]+.25&&t<T.s4[0]+.25)?'#111':'#fff';
+  // s1 hook: words slam up fast, settle slow, slow push
+  let l=t-T.s1[0];
+  h1w.forEach((w,i)=>{const k=eo(seg(l,.08+i*.16,.7));w.style.transform=`translateY(${(1-k)*110}%)`});
+  const kb=eo(seg(l,.9,.7));$('s1b').style.opacity=.8*kb;$('s1b').style.transform=`translateY(${(1-kb)*30}px)`;
+  $('s1a').style.transform=`scale(${1+.05*eio(seg(l,0,2.6))})`;
+  // s2 car1: push-in on real photo
+  l=t-T.s2[0];$('p1').style.transform=`scale(${1.12-.1*eio(seg(l,0,3.2))})`;tagIn('c1','c1p',l);
+  // s3 car2: card rises with overshoot, photo slow drift
+  l=t-T.s3[0];const kh=eo(seg(l,.25,.6));$('s3h').style.opacity=kh;$('s3h').style.transform=`translateY(${(1-kh)*40}px)`;
+  const kc=seg(l,.35,.7);$('k2').style.transform=`translateY(${(1-eo(kc))*260}px) rotate(${(1-eo(kc))*3}deg)`;$('k2').style.opacity=eo(kc);
+  $('p2').style.transform=`scale(${1.04+.06*eio(seg(l,.3,3))}) translateX(${-20*eio(seg(l,.3,3))}px)`;
+  const k2=eo(seg(l,.9,.6));$('c2').style.opacity=k2;$('c2').style.transform=`translateY(${(1-k2)*40}px)`;
+  const k2p=seg(l,1.2,.45);$('c2p').style.opacity=eo(k2p);$('c2p').style.transform=`scale(${.7+.3*back(k2p)})`;
+  // s4 car3: lateral pan
+  l=t-T.s4[0];$('p3').style.transform=`translateX(${80-160*eio(seg(l,0,3))}px) scale(1.06)`;tagIn('c3','c3p',l);
+  // s5 offer lines
+  l=t-T.s5[0];h5.forEach((ws,li)=>ws.forEach((w,i)=>{const k=eo(seg(l,.35+li*.5+i*.08,.6));w.style.transform=`translateY(${(1-k)*105}%)`}));
+  $('s5r').style.width=(eio(seg(l,1.4,.7))*760)+'px';
+  // s6 end: keeps moving
+  l=t-T.s6[0];$('p4').style.transform=`scale(${1.1+.05*(l/2.2)})`;
+  const kn=eo(seg(l,.3,.7));$('s6n').style.opacity=kn;$('s6n').style.transform=`translateY(${(1-kn)*50-l*5}px)`;
+  const kc2=eo(seg(l,.55,.6));$('s6c').style.opacity=.8*kc2;
+  const kt=seg(l,.75,.5);$('s6b').style.transform=`scale(${.6+.4*back(kt)+.015*Math.sin(l*5)*(kt>=1?1:0)})`;$('s6b').style.opacity=eo(kt);
+  $('s6u').style.opacity=.7*eo(seg(l,1.0,.6));
+  document.body.style.opacity=1-seg(t,15.25,.25);
+};
+document.fonts.ready.then(()=>{fitW($('s6n'),960,50);['c1','c3'].forEach(id=>{$(id).style.whiteSpace='normal'});window.renderFrame(0);window.__ready=true;
+  if(new URLSearchParams(location.search).get('play')){let t0=performance.now();const loop=n=>{let f=Math.floor((n-t0)/1000*FPS);if(f>=FRAMES+20){t0=n;f=0}window.renderFrame(Math.min(f,FRAMES-1));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  addEventListener('message',e=>{if(e.data==='replay')t0=performance.now()})}});
+</script></body></html>
