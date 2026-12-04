@@ -47,7 +47,7 @@ ul{padding-left:20px;margin:0 0 14px;color:var(--mute)}li{margin:4px 0}
 <script>
 const q=new URLSearchParams(location.search);q.set('play','1');
 document.getElementById('v').src='v.html?'+q.toString();
-const n=q.get('n');if(n){document.getElementById('title').textContent=n+', year-end clearance ad';document.title=n+' ad preview';}
+let n=q.get('n');const d=q.get('d');if(!n&&d&&/^[a-z0-9-]+$/.test(d)){try{const x=new XMLHttpRequest();x.open('GET','d/'+d+'.json',false);x.send();if(x.status==200)n=JSON.parse(x.responseText).n}catch(e){}}if(n){document.getElementById('title').textContent=n+', year-end clearance ad';document.title=n+' ad preview';}
 const fr=document.getElementById('fr'),v=document.getElementById('v');
 const fit=()=>{v.style.transform='scale('+(fr.clientWidth/1080)+')'};fit();addEventListener('resize',fit);
 document.getElementById('rp').onclick=()=>v.contentWindow.postMessage('replay','*');
