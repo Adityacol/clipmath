@@ -386,7 +386,7 @@ function topLabel(T,t,sc){
   ctx.save();ctx.globalAlpha=.75*clamp(seg(t-sc.start,0,.6));track(txt,W/2,M*.62+30*U+(T.deco.includes('toran')?300*U:0),24*U,T.mute,1,.3);ctx.restore();
 }
 function watermark(T){
-  const s=24*U;ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free with Invite Reel · ClipMath';const w=ctx.measureText(txt).width+40*U,h=s*2;
+  const s=24*U;ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free with Invite Reel · Northcut';const w=ctx.measureText(txt).width+40*U,h=s*2;
   const x=(W-w)/2,y=H-42*U-h-24*U;ctx.globalAlpha=.9;ctx.fillStyle='rgba(0,0,0,.5)';roundRect(x,y,w,h,h/2);ctx.fill();
   ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(txt,W/2,y+h/2+U);ctx.restore();
 }
