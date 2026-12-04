@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday greeting video preview</title>
+<style>
+:root{--bg:#f6f3ee;--ink:#14161a;--mute:#666b73;--line:rgba(0,0,0,.1);--card:#fff;--acc:#b8862b}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1013;--ink:#f1efe9;--mute:#9da2aa;--line:rgba(255,255,255,.12);--card:#171a1f;--acc:#e0b153}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:24px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:34px 0 10px}
+p{margin:0 0 14px;color:var(--mute)}
+.frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.frame iframe{position:absolute;top:0;left:0;width:1080px;height:1350px;border:0;transform-origin:0 0}
+.row{display:flex;gap:10px;align-items:center;margin:12px 0 0;flex-wrap:wrap}
+button{font:600 14px inherit;font-family:inherit;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+small{color:var(--mute);font-size:13px}
+.tiers{display:grid;gap:10px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.t b{font-size:17px}.t .pr{float:right;font-weight:700;color:var(--acc)}
+.t p{margin:6px 0 0;font-size:14px}
+ul{padding-left:20px;margin:0 0 14px;color:var(--mute)}li{margin:4px 0}
+</style></head><body><main>
+<h1 id="title">Holiday greeting video</h1>
+<p id="sub">A 20 second greeting to send your clients, partners and team before the holidays. This is a live preview with your name and colours.</p>
+<div class="frame" id="fr"><iframe id="v" title="Greeting preview" scrolling="no"></iframe></div>
+<div class="row"><button id="rp">Replay</button><small>Silent preview. The final has music, sound design and your real logo.</small></div>
+
+<h2>What you get</h2>
+<ul>
+<li>Your logo, colours and your own message (we write it with you)</li>
+<li>Licensed music and matched sound design</li>
+<li>3 sizes: 4:5 for LinkedIn and email, 9:16 for stories, 16:9 for your site and YouTube</li>
+<li>A short GIF preview to drop into your holiday email</li>
+<li>Delivered in 3 days, one round of changes included</li>
+</ul>
+
+<h2>Prices</h2>
+<div class="tiers">
+<div class="t"><b>Greeting</b><span class="pr">$300</span><p>One branded greeting in all 3 sizes.</p></div>
+<div class="t"><b>Personal</b><span class="pr">$500</span><p>Plus 25 named versions that open with each key client's name ("Thank you, Acme").</p></div>
+<div class="t"><b>Team</b><span class="pr">$800</span><p>Plus your team photos or office footage cut in, and up to 60 named versions.</p></div>
+</div>
+<p style="margin-top:14px">Paid by PayPal, half to start. To get it out before the break, orders close 18 December.</p>
+<p>Want it? Just reply to the message that brought you here.</p>
+<small>Made by aditya, a motion designer. Preview names and colours come from the link, not from your company.</small>
+</main>
+<script>
+const q=new URLSearchParams(location.search);q.set('play','1');
+document.getElementById('v').src='v.html?'+q.toString();
+const n=q.get('n');if(n){document.getElementById('title').textContent=n+', season’s greetings';document.title=n+' greeting preview';}
+const fr=document.getElementById('fr'),v=document.getElementById('v');
+const fit=()=>{v.style.transform='scale('+(fr.clientWidth/1080)+')'};fit();addEventListener('resize',fit);
+document.getElementById('rp').onclick=()=>v.contentWindow.postMessage('replay','*');
+</script></body></html>
