@@ -3,3 +3,5 @@ Allow: /
 Disallow: /c/
 Sitemap: https://adityacol.github.io/clipmath/sitemap.xml
 Disallow: /r/
+Disallow: /j/
+Disallow: /dl/

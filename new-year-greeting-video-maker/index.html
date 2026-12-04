@@ -98,7 +98,7 @@ progress{width:100%;height:8px;accent-color:var(--ink)}
 <body data-mode="newyear">
 <header><div class="wrap bar">
 <a class="logo" href="./" style="gap:8px"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5a0f1e"/><path d="M30 78V44a20 20 0 0 1 40 0v34" fill="none" stroke="#e6b85c" stroke-width="8"/></svg>Invite Reel</a>
-<nav><a href="#faq">FAQ</a><a href="../">More free tools</a></nav>
+<nav><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="../">More free tools</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -238,9 +238,9 @@ progress{width:100%;height:8px;accent-color:var(--ink)}
 <h2 id="pricing">Pricing</h2>
 <div class="cards">
   <div class="card"><div>Free</div><div class="p">₹0</div><ul><li>All styles, formats and functions</li><li>720p MP4</li><li>Small "Made free with Invite Reel" tag</li></ul></div>
-
+  <div class="card"><div>HD</div><div class="p">₹499 <span style="font-size:15px;font-weight:500;color:var(--mute)">once</span></div><ul><li>1080p, no tag</li><li>Unlimited videos: wedding, save the date and New Year</li><li>Every screen as an image too</li></ul><a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="https://launchmotion.gumroad.com/l/invitereel" target="_blank" rel="noopener">Get HD</a></div>
 </div>
-
+<p class="note">Paid securely by card through Gumroad. You get a license key on the receipt, paste it under the preview and HD unlocks on that device.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>Is it really free?</h3>
@@ -259,8 +259,8 @@ progress{width:100%;height:8px;accent-color:var(--ink)}
 <a class="other" href="../wedding-invitation-video-maker/">Making a wedding invite or save the date? Use the wedding video maker. →</a>
 </section>
 </main>
-<footer><div class="wrap">Invite Reel is part of <a href="../">ClipMath</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
-<script>window.IR_PRODUCT_ID="";</script>
+<footer><div class="wrap">Invite Reel is part of <a href="../">Northcut</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+<script>window.IR_PRODUCT_ID="PfliMlxN2hAP-DbwgUNw9g==";</script>
 <script>
 (()=>{
 'use strict';
@@ -650,7 +650,7 @@ function topLabel(T,t,sc){
   ctx.save();ctx.globalAlpha=.75*clamp(seg(t-sc.start,0,.6));track(txt,W/2,M*.62+30*U+(T.deco.includes('toran')?300*U:0),24*U,T.mute,1,.3);ctx.restore();
 }
 function watermark(T){
-  const s=24*U;ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free with Invite Reel · ClipMath';const w=ctx.measureText(txt).width+40*U,h=s*2;
+  const s=24*U;ctx.save();ctx.font=`600 ${Math.round(s)}px "Inter Tight",system-ui,sans-serif`;const txt='Made free with Invite Reel · Northcut';const w=ctx.measureText(txt).width+40*U,h=s*2;
   const x=(W-w)/2,y=H-42*U-h-24*U;ctx.globalAlpha=.9;ctx.fillStyle='rgba(0,0,0,.5)';roundRect(x,y,w,h,h/2);ctx.fill();
   ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(txt,W/2,y+h/2+U);ctx.restore();
 }

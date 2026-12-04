@@ -22,11 +22,11 @@ DESC = ("Make a free personalised message-from-Santa video in 2 minutes. Your ch
         "the elves list their good deeds, their wish, an APPROVED stamp and Santa's sleigh. No sign up, no app, nothing uploaded.")
 
 PRICING = f"""<div class="cards">
-  <div class="card"><div>Free</div><div class="p">$0</div><ul><li>Every scene, style and format</li><li>720p MP4</li><li>Small "Made free at ClipMath" tag</li></ul></div>
+  <div class="card"><div>Free</div><div class="p">$0</div><ul><li>Every scene, style and format</li><li>720p MP4</li><li>Small "Made free at Northcut" tag</li></ul></div>
   <div class="card"><div>HD</div><div class="p">{PRICE} <span style="font-size:15px;font-weight:500;color:var(--mute)">once</span></div><ul><li>1080p, no tag</li><li>Printable Nice List certificate</li><li>Unlimited videos for all your kids, nieces and nephews</li></ul><a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="{BUY_URL}" target="_blank" rel="noopener">Get HD</a></div>
 </div>
 <p class="note">Paid securely by card or PayPal through Gumroad. You get a license key on the receipt. Paste it under the preview and HD unlocks on that device.</p>"""
-FREE_ONLY = """<p>It's free: every scene, style and format, as a 720p MP4 with a small "Made free at ClipMath" tag at the bottom.</p>"""
+FREE_ONLY = """<p>It's free: every scene, style and format, as a 720p MP4 with a small "Made free at Northcut" tag at the bottom.</p>"""
 
 BODY = """
 <h2>How it works</h2>
@@ -217,7 +217,7 @@ def build():
 {body}
 </section>
 </main>
-<footer><div class="wrap">Nice List Video is part of <a href="../">ClipMath</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+<footer><div class="wrap">Nice List Video is part of <a href="../">Northcut</a>, free tools for video makers. · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
 <script>window.NL_PRODUCT_ID={json.dumps(PRODUCT_ID)};</script>
 <script>
 {js}
