@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clevr ad ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f2ee;color:#1b1b1b;font:16px/1.5 Inter,system-ui,sans-serif}
+header{max-width:1100px;margin:0 auto;padding:48px 16px 8px}header h1{font:600 clamp(28px,4vw,44px)/1.1 Inter,sans-serif;margin:6px 0 12px;letter-spacing:-.02em}header p{max-width:640px;color:#555;margin:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px!important;color:#888!important}
+.grid{max-width:1100px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card{margin:0}.card figcaption{padding:10px 2px;font-size:14px;color:#444}.card figcaption b{display:block;color:#111}.pt{margin:6px 0 0;color:#666;font-size:13px}
+.ad{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.08)}
+.ph,.ph2,.ss{position:absolute;background-size:cover;background-position:center}.ph2{position:relative;width:100%;aspect-ratio:3/4;border-radius:1.6cqw}
+.h{font-family:'Fraunces',Georgia,serif;line-height:1.02;letter-spacing:-.01em}.m{font-family:'Inter',system-ui,sans-serif}
+.h em{font-style:italic}
+.logo{position:absolute;top:4.5cqw;left:0;right:0;text-align:center;font:700 5cqw/1 'Fraunces',Georgia,serif;letter-spacing:.06em}.logo.sm{font-size:3.6cqw;top:auto;bottom:4cqw}
+.band{position:absolute;left:0;right:0;bottom:0;height:38%;padding:5cqw 7cqw;display:flex;flex-direction:column;justify-content:center}
+.stars{opacity:.85;font-size:4.2cqw;letter-spacing:.3em}.q{font-size:8.4cqw;margin:2cqw 0}.band .m{font-size:3.4cqw;opacity:.8}
+.vt{font-size:8.6cqw;text-align:center;padding:7cqw 6cqw 4cqw}.vs{display:flex;gap:3cqw;padding:0 6cqw}.vc{flex:1;position:relative}
+.vl{position:absolute;left:3cqw;top:3cqw;background:#fff;color:#111;font-size:3cqw;padding:1.2cqw 2.4cqw;border-radius:99px}
+.vrows{padding:3cqw 6cqw 0;font-size:3.2cqw}.vr{display:flex;border-top:1px solid currentColor;padding:1.6cqw 0}.vr span{flex:1}.vr span:last-child{font-weight:700;padding-left:3cqw}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.hook{position:absolute;left:7cqw;right:7cqw;bottom:22cqw;font-size:11cqw}
+.cta{position:absolute;left:7cqw;bottom:8cqw;font-size:3.6cqw;padding:2.4cqw 4.4cqw;border-radius:99px}
+.ct{position:absolute;top:7cqw;left:6cqw;right:6cqw;text-align:center;font-size:9cqw}
+.fg{position:absolute;left:6cqw;right:6cqw;bottom:16cqw;display:grid;grid-template-columns:1fr 1fr;gap:0 4cqw}.co{font-size:3.2cqw;border-top:1.5px solid;padding:1.6cqw 0}
+.price{position:absolute;bottom:5cqw;left:50%;transform:translateX(-50%);font-size:3.4cqw;padding:2cqw 4cqw;border-radius:99px;white-space:nowrap}
+.notes{position:absolute;left:6cqw;top:8cqw;width:56cqw;background:#fffdf5;border-radius:2.4cqw;padding:4cqw 4.4cqw;font:3.6cqw/1.45 -apple-system,'Helvetica Neue',Arial,sans-serif;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25)}
+.nh{font-weight:700;font-size:4.6cqw;margin-bottom:1.6cqw}.ni:before{content:"☐ ";color:#e0a800}.ni:last-child:before{content:"☑ "}
+.tag{position:absolute;top:9cqw;left:9cqw;font-size:3.2cqw;padding:1.6cqw 3.4cqw;border-radius:99px}
+.of{position:absolute;left:7cqw;right:7cqw;bottom:6cqw}.of .h{font-size:9.4cqw}.of .m{font-size:3.4cqw;margin-top:2cqw}
+.storywrap{max-width:1100px;margin:20px auto 40px;padding:0 16px;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.storybox{flex:0 0 min(330px,100%)}.storytext{flex:1;min-width:260px;color:#444}.storytext b{color:#111}
+.story{position:relative;container-type:inline-size;width:min(330px,100%);aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.ss{inset:0;opacity:0;animation:shot var(--t) infinite;animation-fill-mode:both}
+.sw{position:absolute;left:8cqw;right:8cqw;bottom:30cqw;font-size:12cqw;opacity:0;animation:word var(--t) infinite;animation-fill-mode:both}
+.scta{position:absolute;left:8cqw;bottom:12cqw;font-size:4.4cqw;padding:3cqw 5cqw;border-radius:99px;opacity:0;animation:word var(--t) infinite}
+footer{max-width:1100px;margin:0 auto;padding:10px 16px 60px;color:#777;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ss,.sw,.scta{animation:none;opacity:1}}
+</style></head><body>
+<header><p class="eyebrow">spec work for Clevr</p><h1>6 January ad ideas for Clevr</h1>
+<p>Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is when people actually start the routine they planned in December, so these lean into calmer energy and better sleep, using only claims from your own product pages.</p></header>
+<main class="grid"><figure class="card"><div class="ad" style="background:#FBF4E8;color:#3B2414">
+  <div class="ph" style="inset:0 0 38% 0;background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr9373_RT_ed019178-ce55-460b-a90d-845e8afb63c7.jpg?width=1200);background-position:center 40%"></div>
+  <div class="band" style="background:#FBF4E8">
+    <div class="stars" style="color:#3B2414">★★★★★</div>
+    <div class="h q">“As featured in Oprah&#x27;s Favorite Things.”</div>
+    <div class="m">— 8 bestselling SuperLattes &amp; SuperTeas, one box</div>
+  </div>
+  <div class="logo" style="color:#FBF4E8">Clevr</div>
+</div>
+<figcaption><b>1. Oprah proof card</b><span>The strongest proof you have, up front. Works as a cold-audience opener.</span><p class="pt">Primary text: Lattes upgraded with adaptogens, mushrooms and probiotics. Just add water.</p></figcaption></figure><figure class="card"><div class="ad" style="color:#fff">
+  <div class="ph" style="inset:0;background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr9609_RT_3c8bb570-4e77-4a9c-96d8-d5dc66228c4c.jpg?width=1200);background-position:center"></div>
+  <div class="shade"></div>
+  <div class="hook h"><div>Keep the latte.</div><div><em>Lose</em></div><div>the 3pm crash.</div></div>
+  <div class="cta m" style="background:#FBF4E8;color:#3B2414">Shop SuperLattes</div>
+  <div class="logo" style="color:#fff">Clevr</div>
+</div>
+<figcaption><b>2. New year swap</b><span>Resolution-season hook for coffee drinkers who want steadier energy.</span><p class="pt">Primary text: 80 calories, 2g sugar, and adaptogens for cortisol and gut support. The easiest resolution you&#x27;ll keep.</p></figcaption></figure><figure class="card"><div class="ad" style="background:#F1E6D3;color:#3B2414">
+  <div class="h ct">Your <em>liquid pause</em> button</div>
+  <div class="ph" style="top:21%;left:6cqw;right:6cqw;height:42%;border-radius:2cqw;background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr_DCM_Glass_Small_d09e4da4-a756-4b88-9831-e290d8040914.jpg?width=1200);background-position:center"></div>
+  <div class="fg"><div class="co m" style="border-color:#3B2414">8-in-1 calm blend</div><div class="co m" style="border-color:#3B2414">Clinically dosed</div><div class="co m" style="border-color:#3B2414">For calm, cortisol &amp; sleep</div><div class="co m" style="border-color:#3B2414">Sip, then unwind</div></div>
+  <div class="price m" style="background:#3B2414;color:#FBF4E8">Magic Calm Magnesium+ · $52</div>
+</div>
+<figcaption><b>3. Magic Calm feature card</b><span>Spec-sheet static for the sleep angle. Strong in January when everyone is resetting bedtime.</span><p class="pt">Primary text: Unwind the mind. Relax the body. Build stress resilience over time.</p></figcaption></figure><figure class="card"><div class="ad" style="color:#111">
+  <div class="ph" style="inset:0;background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Rebrandlifestyletopangashoot_Marissa-Feed-square.jpg?width=1200);background-position:center"></div>
+  <div class="notes"><div class="nh">jan mornings</div><div class="ni">no snooze</div><div class="ni">walk the dog</div><div class="ni">10 sec latte</div><div class="ni">actually eat breakfast</div></div>
+  <div class="logo sm" style="color:#fff">Clevr</div>
+</div>
+<figcaption><b>4. Notes-app morning (UGC style)</b><span>Native-looking post. Usually the cheapest clicks on Meta.</span><p class="pt">Primary text: Zero to latte in 10 seconds with the frother. Hot water, one scoop, done.</p></figcaption></figure><figure class="card"><div class="ad" style="background:#FBF4E8;color:#3B2414">
+  <div class="h vt">One for 8am. One for 10pm.</div>
+  <div class="vs">
+    <div class="vc"><div class="ph2" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/ClevrBlends_StrawberryMatcha_Iced.png?width=700);"></div><div class="m vl">8am</div></div>
+    <div class="vc"><div class="ph2" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr_DCM_Glass_Small_d09e4da4-a756-4b88-9831-e290d8040914.jpg?width=700)"></div><div class="m vl" style="background:#3B2414;color:#FBF4E8">10pm</div></div>
+  </div>
+  <div class="vrows m"><div class="vr"><span>Strawberry Matcha</span><span>Magic Calm</span></div><div class="vr"><span>energy, focus, mood</span><span>calm, cortisol, sleep</span></div></div>
+  <div class="logo sm" style="color:#3B2414">Clevr</div>
+</div>
+<figcaption><b>5. Morning or night?</b><span>Pairs the energy and calm lines so one ad sells two products.</span><p class="pt">Primary text: Sorted from your first sip to your last.</p></figcaption></figure><figure class="card"><div class="ad" style="background:#E9C46A;color:#3B2414">
+  <div class="ph" style="inset:6% 6% 30% 6%;border-radius:2cqw;background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/lattedustRebrandlifestyletopangashoot_Marissa-Feed-square.jpg?width=1200);background-position:center"></div>
+  <div class="tag m" style="background:#3B2414;color:#FBF4E8">Save $92</div>
+  <div class="of"><div class="h">Pick your <em>8 favourites</em></div><div class="m">The Clevr Collection · SuperLattes &amp; SuperTeas</div></div>
+</div>
+<figcaption><b>6. Collection offer</b><span>Bundle static that rolls straight from the Black Friday deal into a January stock-up line.</span><p class="pt">Primary text: Mix and match 8 bestselling flavours. Better energy, sleep, hydration and gut health, all in one box.</p></figcaption></figure></main>
+<section class="storywrap"><div class="storybox"><style>@keyframes shot{0%{opacity:0;transform:scale(1.14)}3%{opacity:1}25.00%{opacity:1;transform:scale(1.02)}28.00%{opacity:0;transform:scale(1)}100%{opacity:0}}@keyframes word{0%{opacity:0;transform:translateY(6cqw)}2%{opacity:1;transform:none}22.00%{opacity:1;transform:none}25.00%{opacity:0}100%{opacity:0}}</style><div class="story" style="--t:8.8s;--n:4;color:#fff">
+  <div class="ss" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/products/Dust-macro.jpg?width=900);animation-delay:0.0s"></div><div class="ss" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Rebrandlifestyletopangashoot_Marissa-Feed-square.jpg?width=900);animation-delay:2.2s"></div><div class="ss" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr9373_RT_ed019178-ce55-460b-a90d-845e8afb63c7.jpg?width=900);animation-delay:4.4s"></div><div class="ss" style="background-image:url(https://cdn.shopify.com/s/files/1/2636/5774/files/Clevr9609_RT_3c8bb570-4e77-4a9c-96d8-d5dc66228c4c.jpg?width=900);animation-delay:6.6000000000000005s"></div><div class="shade"></div><div class="sw h" style="animation-delay:0.25s">One scoop.</div><div class="sw h" style="animation-delay:2.45s"><em>Ten seconds.</em></div><div class="sw h" style="animation-delay:4.65s">80 calories.</div><div class="sw h" style="animation-delay:6.8500000000000005s">No crash.</div>
+  <div class="logo" style="color:#fff">Clevr</div>
+  <div class="scta m" style="background:#FBF4E8;color:#3B2414;animation-delay:6.6000000000000005s">Shop SuperLattes</div>
+</div></div><div class="storytext"><b>Story / Reel ad (9:16, loops)</b><p>Plays here as a preview. The real version gets a quick-cut edit with scoop, whisk and pour sounds, captions and a 2 s end card.</p></div></section>
+<footer><p>Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya.</p></footer>
+</body></html>
