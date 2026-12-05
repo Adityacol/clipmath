@@ -1,0 +1,131 @@
+{
+ "slug": "grind",
+ "brand": {
+  "name": "GRIND",
+  "bg": "#FBEDEF",
+  "bg2": "#F6DDE2",
+  "ink": "#1B1B1B",
+  "accent": "#F2A7B8",
+  "hfont": "'Archivo Black','Arial Black',sans-serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Archivo+Black"
+ },
+ "headline": "6 January ad ideas for Grind",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. Once the gifting rush is done, January is about making the café habit work at home, so most of these lean into that.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. Dry January hook",
+   "why": "Rides Dry January without saying the cocktail can't happen. Cold-audience opener.",
+   "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/espresso_martini_decoration2.webp",
+   "pos": "center",
+   "lines": [
+    "Dry Jan?",
+    "Keep the",
+    "<em>espresso.</em>"
+   ],
+   "cta": "Shop coffee",
+   "text": "Same beans we brew in our cafés, ground for your kitchen."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Chocolate Orange bundle card",
+   "why": "Spec-sheet static for the limited edition while it's still in stock.",
+   "title": "Chocolate <em>Orange</em>, twice",
+   "bg": "#F6DDE2",
+   "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/choc_orange_bundle_noback.webp",
+   "pos": "center",
+   "points": [
+    "30 compostable pods",
+    "8 iced latte cans",
+    "Speciality-grade Arabica",
+    "Natural flavour"
+   ],
+   "price": "Bundle · £29.95",
+   "text": "Our special edition flavour, hot from the machine or cold from the can."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app WFH (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/2606_Ecom_GWSTumbler_PDP_Image6.jpg",
+   "pos": "center",
+   "title": "wfh survival",
+   "items": [
+    "real trousers",
+    "inbox zero (lol)",
+    "walk at lunch",
+    "iced latte, obviously"
+   ],
+   "text": "Café iced coffee, made at your desk. Tumbler and straw included."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Café vs kitchen",
+   "why": "Shows the at-home kit next to the café cup. Easy reason to buy.",
+   "title": "Our café. <em>Your</em> kitchen.",
+   "left": {
+    "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/xmas_cup_hand.webp",
+    "label": "café"
+   },
+   "right": {
+    "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/choc_orange_pods3.webp",
+    "label": "home"
+   },
+   "rows": [
+    [
+     "the pink cup",
+     "compostable pods"
+    ],
+    [
+     "queue",
+     "30 seconds"
+    ]
+   ],
+   "text": "Grind's House Blend in a Nespresso-compatible pod. Same taste, no queue."
+  },
+  {
+   "kind": "hook",
+   "name": "5. Matcha set",
+   "why": "New-habit angle for January, aimed at people trying matcha for the first time.",
+   "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/matcha-pdp-lifestyle-5.webp",
+   "pos": "center",
+   "lines": [
+    "New year,",
+    "<em>new ritual.</em>"
+   ],
+   "cta": "Complete Matcha Set · £50",
+   "text": "Ceremonial-grade matcha plus the same tools we use in our cafés. Whisk, spoon, holder, tin."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Iced can multipack",
+   "why": "Offer static for the ready-to-drink cans. Works for retargeting.",
+   "photo": "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/chocolate_orange_8pack.webp",
+   "pos": "center",
+   "tag": "Limited edition",
+   "title": "Fridge sorted <em>for the week</em>",
+   "sub": "8 iced Chocolate Orange lattes · £16",
+   "text": "Creamy, sweet, expertly balanced. Fresh milk and speciality coffee in a can."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with pod click, pour and ice sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/choc_orange_pods.webp",
+   "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/choc_orange_rtd.webp",
+   "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/2606_Ecom_GWSTumbler_PDP_Image5.jpg",
+   "https://cdn.shopify.com/s/files/1/0123/2928/7737/files/xmas_cup_tree.webp"
+  ],
+  "lines": [
+   "Monday, 8am.",
+   "<em>Pod in.</em>",
+   "Ice on.",
+   "Café, at home."
+  ],
+  "cta": "Shop Grind"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
