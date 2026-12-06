@@ -1,0 +1,102 @@
+{
+ "slug": "flashcardsdeluxe",
+ "brand": {
+  "name": "Flashcards Deluxe",
+  "bg": "#fbf1e2",
+  "ink": "#2b1d0e",
+  "accent": "#d9662b",
+  "ratio": "640/1136",
+  "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/67/79/0167798e-e2bb-8d49-bd47-a0f6ce1c7d01/AppIcon-0-0-1x_U007epad-0-1-85-220.png/256x256bb.jpg",
+  "hfont": "Fraunces",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600"
+ },
+ "headline": "Flashcards Deluxe, App Store screenshots redone",
+ "intro": "Over a decade on the store and a 4.5 rating, but the listing still shows old iPhone captures with no captions, so things like pay once, spaced repetition and 5-sided cards never come across. Here's a 5 frame set made only from your current screenshots, sized for the 6.9 inch iPhone slot.",
+ "before": [
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/d1/94/6a/d1946a6d-a431-d7eb-cfdb-232008800710/mzl.hiniljub.png/392x696bb.png",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/3d/8a/20/3d8a2023-0395-8f38-0601-d2fe71fa7295/mzl.iwqdcsyv.png/392x696bb.png",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/a8/4a/c3/a84ac3bb-26ec-5395-bbef-705d067b5a53/mzl.mjesmqph.png/392x696bb.png",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/65/c1/c7/65c1c74f-3bf9-ad2e-3cfa-b078eac3c697/mzl.icfcluye.png/392x696bb.png",
+  "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/22/57/28/22572868-9807-30b6-31e8-4537658e7b1d/mzl.ywkgdyzo.png/392x696bb.png"
+ ],
+ "frames": [
+  {
+   "kind": "phone",
+   "title": "Learn anything. <em>Pay once.</em>",
+   "sub": "No subscription, ever. Flashcards your way.",
+   "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/a8/4a/c3/a84ac3bb-26ec-5395-bbef-705d067b5a53/mzl.mjesmqph.png/392x696bb.png",
+   "chips": [
+    {
+     "text": "No subscription",
+     "style": "left:6cqw;top:150cqw;background:#d9662b;color:#fff"
+    }
+   ],
+   "why": "Hero frame leads with the line that beats every subscription flashcard app in search."
+  },
+  {
+   "kind": "phone",
+   "title": "Remember it <em>for good</em>",
+   "sub": "Optional spaced repetition shows each card right before you'd forget it",
+   "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/65/c1/c7/65c1c74f-3bf9-ad2e-3cfa-b078eac3c697/mzl.icfcluye.png/392x696bb.png",
+   "chips": [
+    {
+     "text": "✓ Spaced repetition",
+     "style": "right:5cqw;top:132cqw"
+    }
+   ],
+   "why": "SRS is the main reason serious learners pick this app, but no screenshot mentions it."
+  },
+  {
+   "kind": "phone",
+   "title": "Pictures, audio, <em>up to 5 sides</em>",
+   "sub": "Pronunciation, examples, definitions on one card",
+   "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/3d/8a/20/3d8a2023-0395-8f38-0601-d2fe71fa7295/mzl.iwqdcsyv.png/392x696bb.png",
+   "chips": [
+    {
+     "text": "🔊 Offline speech",
+     "style": "left:5cqw;top:170cqw"
+    }
+   ],
+   "why": "The bird card shows the image support; the headline sells the 5 sides nobody else has."
+  },
+  {
+   "kind": "phone",
+   "title": "Art, birds, <em>vocab</em>, anything",
+   "sub": "Build cards in a spreadsheet or import a shared set",
+   "screen": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/d1/94/6a/d1946a6d-a431-d7eb-cfdb-232008800710/mzl.hiniljub.png/392x696bb.png",
+   "why": "Shows range, and the spreadsheet import that power users search for.",
+   "pos": "center"
+  },
+  {
+   "kind": "features",
+   "title": "Trusted <em style=\"color:#ffe1cc\">for over a decade</em>",
+   "foot": "One price, every device",
+   "items": [
+    [
+     "Multiple choice and spelling tests",
+     "Quizzes with exportable results"
+    ],
+    [
+     "Audio slideshows",
+     "Study hands-free"
+    ],
+    [
+     "Huge sets, no slowdown",
+     "Search and list view built in"
+    ],
+    [
+     "Sync and import",
+     "Dropbox, Google Drive, OneDrive"
+    ]
+   ],
+   "why": "Closing frame for the long track record and the power features in one glance."
+  }
+ ],
+ "notes": [
+  "Built only from the screenshots on your current listing, no new captures yet.",
+  "Your current captures are from the 4 inch iPhone era, so on today's listing they show up small and letterboxed. The full set would be recaptured at 6.9 and 6.5 inch plus iPad.",
+  "Headlines first, since people decide from the first 2 or 3 frames in search.",
+  "Optional: a 15 to 30 second App Preview video showing a spreadsheet turning into a deck."
+ ],
+ "footer": "Spec work made by aditya to show the idea. Not affiliated with Flashcards Deluxe and not live anywhere."
+}
