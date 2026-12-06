@@ -1,44 +1,135 @@
 {
  "slug": "recess",
- "brand": {"name": "Recess", "bg": "#FFF6EC", "bg2": "#FDE9E4", "ink": "#1F2A5C", "accent": "#F7C9D2",
-   "hfont": "'Fraunces',Georgia,serif", "mfont": "'Inter',system-ui,sans-serif",
-   "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"},
+ "brand": {
+  "name": "Recess",
+  "bg": "#FFF6EC",
+  "bg2": "#FDE9E4",
+  "ink": "#1F2A5C",
+  "accent": "#F7C9D2",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
  "headline": "6 January ad ideas for Recess",
  "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is back-to-work stress plus Dry January, so most of these lean into calm without the drink, using only claims from your own product pages.",
  "ads": [
-  {"kind":"hook","name":"1. Dry January hook","why":"Speaks to people swapping the evening drink. Cold-audience opener.",
-   "photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/New_TB_Mood_Can_Front_clipvs.png","pos":"center",
-   "lines":["Dry January,","<em>not a dry</em>","evening."],"cta":"Shop Recess Mood",
-   "text":"Real pineapple, passion fruit and coconut, with magnesium L-threonate and adaptogens to help you unwind."},
-  {"kind":"callouts","name":"2. Calming mix card","why":"Spec-sheet static for warm audiences and retargeting.",
-   "title":"Calm, <em>in a stick</em>","bg":"#FDE9E4",
-   "photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersStrawberryRose_8f3d22fe-a4f3-44c5-9bf0-e044f8c3c511.png","pos":"center",
-   "points":["Premium magnesium","Adaptogens","Electrolytes","21 sticks a pouch"],
-   "price":"Calming drink mix · $39.99",
-   "text":"A 3-in-1 blend to promote calm, focus and hydration for the brain. Relax, hydrate, go."},
-  {"kind":"notes","name":"3. Notes-app Monday (UGC style)","why":"Native-looking post. Usually the cheapest clicks on Meta.",
-   "photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/003PowdersOrangeVanilla.png","pos":"center",
-   "title":"first day back 🫠","items":["47 unread emails","standup at 9","pretend i'm fine","stick in my bag"],
-   "text":"For the days that need a little calm. Tear, pour, shake."},
-  {"kind":"versus","name":"4. Pick your flavour","why":"Choice format. Makes the range feel easy and lifts basket size.",
-   "title":"Which <em>calm</em> are you?",
-   "left":{"photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersStrawberryRose.png","label":"strawberry rose"},
-   "right":{"photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersTropicalBliss.png","label":"tropical bliss"},
-   "rows":[["rose + strawberry","pineapple, mango"],["evening wind-down","sunny desk break"]],
-   "text":"Same 3-in-1 calm. Pick the flavour that fits your day."},
-  {"kind":"hook","name":"5. Pocket calm","why":"Shows the sticks go anywhere. Good for commuters and students.",
-   "photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/003PowdersOrangeVanilla.png","pos":"center",
-   "lines":["Calm fits","<em>in a pocket.</em>"],"cta":"Shop calming mix",
-   "text":"Single-serve sticks with magnesium, adaptogens and electrolytes. Add to water, go."},
-  {"kind":"offer","name":"6. Orange vanilla pouch","why":"Offer static. Easy to swap in a January code later.",
-   "photo":"https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersOrangeVanilla_27766e2b-3abc-4128-b4ae-ca67179197f4.png","pos":"center",
-   "tag":"Fan favourite","title":"Orange vanilla, <em>calm included</em>","sub":"21 sticks · $39.99",
-   "text":"Creamy vanilla and bright orange. Calm the mind, brighten the day."}
+  {
+   "kind": "hook",
+   "name": "1. Dry January hook",
+   "why": "Speaks to people swapping the evening drink. Cold-audience opener.",
+   "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersStrawberryRose.png",
+   "pos": "center 30%",
+   "lines": [
+    "Dry January,",
+    "<em>not a dry</em>",
+    "evening."
+   ],
+   "cta": "Shop Recess Mood",
+   "text": "Real pineapple, passion fruit and coconut, with magnesium L-threonate and adaptogens to help you unwind."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Calming mix card",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "Calm, <em>in a stick</em>",
+   "bg": "#FDE9E4",
+   "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersStrawberryRose_8f3d22fe-a4f3-44c5-9bf0-e044f8c3c511.png",
+   "pos": "center",
+   "points": [
+    "Premium magnesium",
+    "Adaptogens",
+    "Electrolytes",
+    "21 sticks a pouch"
+   ],
+   "price": "Calming drink mix · $39.99",
+   "text": "A 3-in-1 blend to promote calm, focus and hydration for the brain. Relax, hydrate, go."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app Monday (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersTropicalBliss.png",
+   "pos": "center",
+   "title": "first day back",
+   "items": [
+    "47 unread emails",
+    "standup at 9",
+    "pretend i'm fine",
+    "calm stick, then go"
+   ],
+   "text": "For the days that need a little calm. Tear, pour, shake."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Pick your flavour",
+   "why": "Choice format. Makes the range feel easy and lifts basket size.",
+   "title": "Which <em>calm</em> are you?",
+   "left": {
+    "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersStrawberryRose_8f3d22fe-a4f3-44c5-9bf0-e044f8c3c511.png",
+    "label": "strawberry rose"
+   },
+   "right": {
+    "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersOrangeVanilla_27766e2b-3abc-4128-b4ae-ca67179197f4.png",
+    "label": "orange vanilla"
+   },
+   "rows": [
+    [
+     "rose + strawberry",
+     "vanilla + orange"
+    ],
+    [
+     "evening wind-down",
+     "sunny desk break"
+    ]
+   ],
+   "text": "Same 3-in-1 calm. Pick the flavour that fits your day."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Recess Mood can",
+   "why": "The sparkling can as an evening swap. Feature card for warm audiences.",
+   "title": "Your <em>dream vacation</em>, canned",
+   "bg": "#E8F1FB",
+   "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/New_TB_Mood_Can_Front_clipvs.png",
+   "pos": "center",
+   "points": [
+    "Real pineapple + passion fruit",
+    "Coconut, hint of banana",
+    "Magnesium L-threonate",
+    "Balancing adaptogens"
+   ],
+   "price": "Recess Mood · Tropical Bliss",
+   "text": "Tastes and feels like your dream vacation. Infused to help you unwind."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Orange vanilla pouch",
+   "why": "Offer static. Easy to swap in a January code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersOrangeVanilla_27766e2b-3abc-4128-b4ae-ca67179197f4.png",
+   "pos": "center",
+   "tag": "Fan favourite",
+   "title": "Orange vanilla, <em>calm included</em>",
+   "sub": "21 sticks · $39.99",
+   "text": "Creamy vanilla and bright orange. Calm the mind, brighten the day."
+  }
  ],
- "story": {"name":"Story / Reel ad (9:16, loops)","why":"Plays here as a preview. The real version gets a quick-cut edit with tear, pour and shake sounds, captions and a 2 s end card.",
-   "beat": 2.2,
-   "photos":["https://cdn.shopify.com/s/files/1/0323/7881/4596/files/003PowdersOrangeVanilla.png","https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersTropicalBliss.png","https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersStrawberryRose.png","https://cdn.shopify.com/s/files/1/0323/7881/4596/files/New_TB_Mood_Can_Front_clipvs.png"],
-   "lines":["3pm. Tense.","<em>Tear.</em>","Pour. Shake.","Breathe out."],
-   "cta":"Shop Recess"},
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with tear, pour and shake sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersTropicalBliss.png",
+   "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/004PowdersStrawberryRose.png",
+   "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/001PowdersOrangeVanilla_27766e2b-3abc-4128-b4ae-ca67179197f4.png",
+   "https://cdn.shopify.com/s/files/1/0323/7881/4596/files/New_TB_Mood_Can_Front_clipvs.png"
+  ],
+  "lines": [
+   "3pm. Tense.",
+   "<em>Tear.</em>",
+   "Pour. Shake.",
+   "Breathe out."
+  ],
+  "cta": "Shop Recess"
+ },
  "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
 }
