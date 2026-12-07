@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gondor · homepage concept</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#e9e4da;--stone2:#d8d0c2;--paper:#f4f1ea;--ink:#1d1b18;--muted:#6b655b;--rust:#a8532e;--line:rgba(29,27,24,.14);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.concept{background:var(--ink);color:var(--paper);font:500 12px/1.4 var(--sans);text-align:center;padding:7px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.18em;font-weight:500}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-weight:500;font-size:14px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+
+.hero{padding:70px 0 90px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,6.6vw,96px);line-height:.95;letter-spacing:-.01em;margin:18px 0 26px}
+h1 em{color:var(--rust)}
+.lede{font-size:18px;color:var(--muted);max-width:500px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.block{position:relative;aspect-ratio:4/5;background:var(--stone);border:1px solid var(--line);overflow:hidden}
+.block canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);background:rgba(244,241,234,.9);padding:10px 12px;border:1px solid var(--line)}
+.readout b{color:var(--ink);font-weight:500}
+
+section{padding:110px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,64px);line-height:1;max-width:860px;margin-top:14px}
+h2 em{color:var(--rust)}
+.sub{color:var(--muted);font-size:17px;max-width:620px;margin-top:18px}
+
+.census{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border:1px solid var(--line)}
+.census div{padding:40px}
+.census div+div{border-left:1px solid var(--line);background:var(--stone)}
+.census b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,8vw,110px);line-height:1;display:block}
+.census span{color:var(--muted);font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
+.st{padding:30px 24px 0 0}
+.st+.st{padding-left:24px;border-left:1px solid var(--line)}
+.st h4{font-family:var(--serif);font-weight:500;font-size:28px;margin:14px 0 8px}
+.st p{color:var(--muted);font-size:15px}
+
+.pilot{background:var(--ink);color:var(--paper)}
+.pilot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pilot h2 em{color:#e09a74}
+.pilot .sub{color:#b8b0a3}
+.bars{display:grid;gap:22px}
+.bar label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#b8b0a3;margin-bottom:8px}
+.bar i{display:block;height:46px;background:#3a3630;position:relative}
+.bar i s{position:absolute;inset:0 auto 0 0;background:#e09a74;width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.bar.h i s{background:#6b655b}
+.pilot .note{font-size:13px;color:#8d867a;margin-top:18px}
+
+.for{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px}
+.f{border:1px solid var(--line);padding:32px;background:#fff}
+.f h4{font-family:var(--serif);font-weight:500;font-size:30px;margin:12px 0 10px;line-height:1.05}
+.f p{color:var(--muted);font-size:15px}
+
+.end{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:60px}
+.end p{color:var(--muted);margin-top:16px;max-width:520px}
+.end .cta{justify-content:flex-end}
+footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media (max-width:900px){.hero .wrap,.pilot .wrap,.end{grid-template-columns:1fr}.for{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.st:nth-child(3){border-left:0;padding-left:0}.links{display:none}section{padding:80px 0}.end .cta{justify-content:flex-start}}
+@media (max-width:560px){.wrap{padding:0 16px}.census{grid-template-columns:1fr}.census div+div{border-left:0;border-top:1px solid var(--line)}.census div{padding:28px}.steps{grid-template-columns:1fr}.st+.st{border-left:0;padding-left:0}nav .btn{display:none}}
+</style></head>
+<body>
+<div class="concept">Homepage concept for Gondor · not the live site · made by Aditya</div>
+<nav><div class="wrap">
+  <a class="logo" href="#">GONDOR</a>
+  <div class="links"><a href="#craft">The craft</a><a href="#process">Process</a><a href="#pilot">Pilot</a><a href="#for">Who it's for</a></div>
+  <a class="btn dark" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="mono">Stone architecture, made affordable again</div>
+    <h1>Robots carve it overnight. <em>Masons finish it by hand.</em></h1>
+    <p class="lede">Gondor runs software-driven stone factories. Robots carve ornamental stone straight from digital models, then skilled masons do the finishing that makes it beautiful. Built for restoration and for new buildings.</p>
+    <div class="cta"><a class="btn dark" href="#process">See how it works</a><a class="btn" href="#contact">Start a project</a></div>
+  </div>
+  <div class="block reveal" aria-label="Animated illustration of a robot carving a stone block">
+    <canvas id="carve"></canvas>
+    <div class="readout"><span>LIMESTONE · OVERNIGHT PASS</span><span>REMOVED <b id="pct">0%</b></span></div>
+  </div>
+</div></header>
+
+<section id="craft"><div class="wrap">
+  <div class="mono">The problem</div>
+  <h2>Britain is running out of <em>people who can carve stone.</em></h2>
+  <p class="sub">Historic buildings still need ornamental stone, and new ones could use it again. But the craft has collapsed, so carved stone has become slow and expensive.</p>
+  <div class="census">
+    <div class="reveal"><b>101,442</b><span>stonemasons in the 1851 census</span></div>
+    <div class="reveal"><b>~2,000</b><span>stonemasons in the UK today, per the Heritage Crafts Red List</span></div>
+  </div>
+</div></section>
+
+<section id="process" style="padding-top:0"><div class="wrap">
+  <div class="mono">Process</div>
+  <h2>Software does the heavy lifting. <em>People do the art.</em></h2>
+  <div class="steps">
+    <div class="st reveal"><div class="mono">01</div><h4>Model</h4><p>Every piece starts as a digital model, from a scan of the original or an architect's drawing.</p></div>
+    <div class="st reveal"><div class="mono">02</div><h4>Carve</h4><p>Robots take the block down overnight, removing about 95% of the stone.</p></div>
+    <div class="st reveal"><div class="mono">03</div><h4>Finish</h4><p>Skilled masons hand-finish the detail, so nothing looks machine-made.</p></div>
+    <div class="st reveal"><div class="mono">04</div><h4>Deliver</h4><p>Ready for restoration or new build, at a cost that makes stone an option again.</p></div>
+  </div>
+</div></section>
+
+<section id="pilot" class="pilot"><div class="wrap">
+  <div>
+    <div class="mono" style="color:#e09a74">Pilot · Ketton, Rutland</div>
+    <h2>From 15 hours <em>to three.</em></h2>
+    <p class="sub">Working with a stonemasonry company in Ketton, Gondor's robots cut the carve-and-finish step for a piece from 15 hours of human work to three.</p>
+  </div>
+  <div class="bars" id="bars">
+    <div class="bar h"><label><span>Traditional carving</span><span>15 hrs</span></label><i><s data-w="100%"></s></i></div>
+    <div class="bar"><label><span>Gondor: robot overnight + hand finish</span><span>3 hrs of human work</span></label><i><s data-w="20%"></s></i></div>
+    <p class="note">Pilot figures. First dedicated Gondor factory planned for next year.</p>
+  </div>
+</div></section>
+
+<section id="for"><div class="wrap">
+  <div class="mono">Who it's for</div>
+  <h2>For the people who still <em>want to build in stone.</em></h2>
+  <div class="for">
+    <div class="f reveal"><div class="mono">Restoration</div><h4>Heritage and cathedral work</h4><p>Replace eroded cornices, finials and tracery faithfully, without years-long waits.</p></div>
+    <div class="f reveal"><div class="mono">Architects</div><h4>New buildings with real ornament</h4><p>Specify carved stone on new projects at a price that survives the cost plan.</p></div>
+    <div class="f reveal"><div class="mono">Stonemasons</div><h4>More capacity for your yard</h4><p>Let the robot take the rough work so your masons spend their hours on finishing.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="end reveal">
+  <div><div class="mono">Backed by Project A, Earthling VC, Felix Capital and Prototype Capital</div><h2>Have a project in stone? <em>Let's talk.</em></h2><p>Architects, restorers, masons and anyone who wants beautiful stone buildings back.</p></div>
+  <div class="cta"><a class="btn dark" href="#">Get in touch →</a><a class="btn" href="#">Join the team</a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© Gondor Industries</span><span>Concept design by Aditya · not affiliated, not the live site</span></div></footer>
+
+<script>
+// carving animation: a block whose top surface is eaten away into a scroll/cornice profile
+const cv=document.getElementById('carve'),cx=cv.getContext('2d'),pct=document.getElementById('pct');
+let W,H,dpr;function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function target(x){// cornice profile, 0..1 of height to carve down
+  const u=x;return .18+.12*Math.sin(u*Math.PI*2)*Math.exp(-((u-.5)**2)*3)+.18*Math.max(0,Math.cos((u-.5)*Math.PI*3))+.06*Math.sin(u*Math.PI*14)*Math.max(0,Math.sin(u*Math.PI))}
+let t=0;const N=160;
+function frame(){t=(t+1)%900;const p=Math.min(t/640,1);
+  cx.clearRect(0,0,W,H);
+  const bx=W*.14,bw=W*.72,by=H*.16,bh=H*.62;
+  // carved profile reached so far (tool sweeps left->right in passes)
+  const passes=6,pp=p*passes,pass=Math.floor(pp),frac=pp-pass;
+  cx.beginPath();cx.moveTo(bx,by+bh);
+  let toolX=bx,toolY=by;
+  for(let i=0;i<=N;i++){const u=i/N,x=bx+u*bw;const full=target(u)*bh;
+    let depth=Math.min(pass,passes)/passes*full;if(pass<passes&&u<frac)depth=(pass+1)/passes*full;
+    const y=by+depth;cx.lineTo(x,y);if(pass<passes&&Math.abs(u-frac)<1/N){toolX=x;toolY=y}}
+  cx.lineTo(bx+bw,by+bh);cx.closePath();
+  const g=cx.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'#cfc6b6');g.addColorStop(1,'#b9ae9b');cx.fillStyle=g;cx.fill();
+  cx.strokeStyle='rgba(29,27,24,.35)';cx.lineWidth=1;cx.stroke();
+  // ghost outline of original block
+  cx.setLineDash([4,5]);cx.strokeStyle='rgba(29,27,24,.25)';cx.strokeRect(bx,by,bw,bh);cx.setLineDash([]);
+  // robot arm
+  if(p<1){const baseX=W*.5,baseY=0;cx.strokeStyle='#1d1b18';cx.lineWidth=6;cx.lineCap='round';
+    const elbowX=(baseX+toolX)/2+30,elbowY=by*.55;cx.beginPath();cx.moveTo(baseX,baseY);cx.lineTo(elbowX,elbowY);cx.lineTo(toolX,toolY-14);cx.stroke();
+    cx.fillStyle='#a8532e';cx.fillRect(toolX-3,toolY-16,6,14);
+    for(let k=0;k<4;k++){cx.fillStyle='rgba(185,174,155,'+(.7-k*.15)+')';cx.beginPath();cx.arc(toolX+(Math.random()-.5)*24,toolY-6-Math.random()*20,1.6,0,7);cx.fill()}}
+  else{cx.fillStyle='#a8532e';cx.font='500 11px IBM Plex Mono, monospace';cx.fillText('READY FOR HAND FINISHING',bx,by+bh+24)}
+  pct.textContent=Math.round(p*95)+'%';
+  requestAnimationFrame(frame)}
+frame();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('s').forEach(s=>s.style.width=s.dataset.w);bo.disconnect()}}),{threshold:.3});
+bo.observe(document.getElementById('bars'));
+</script>
+</body></html>
