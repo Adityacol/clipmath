@@ -1,0 +1,91 @@
+{
+ "slug": "wildgrain",
+ "brand": {
+  "name": "Wildgrain",
+  "bg": "#F6EFE4",
+  "bg2": "#EADFCC",
+  "ink": "#2B2118",
+  "accent": "#E9B872",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
+ "headline": "6 January ad ideas for Wildgrain",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is cold mornings and slow weekends at home, so most of these sell the warm-from-the-oven moment, using only claims from your own product pages.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. Cold morning hook",
+   "why": "Cold-audience opener. Sells the smell and the warmth, not the box.",
+   "photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Cinnamon_Rolls2.png",
+   "pos": "center",
+   "lines": ["It's 8°F out.", "<em>Your kitchen</em>", "smells like this."],
+   "cta": "Start your box",
+   "text": "Cinnamon rolls that bake straight from frozen and fill your kitchen with the warm aroma of cinnamon in minutes."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Chocolate croissant card",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "Flaky, <em>straight from frozen</em>",
+   "bg": "#EADFCC",
+   "photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Wildgrain_Chocolate_Croissants_9.png",
+   "pos": "center",
+   "points": ["Crispy outside", "Real chocolate inside", "Bakes from frozen", "4 per pack"],
+   "price": "Chocolate croissants · 4-pack",
+   "text": "Full-bodied, flaky and crispy on the outside, with melt-in-your-mouth chocolate inside. We love them warm for brunch."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app Sunday (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Pastel_De_Nata7.png",
+   "pos": "center",
+   "title": "sunday plans",
+   "items": ["not leaving the house", "oven on", "pastéis de nata x6", "pretend i'm in lisbon"],
+   "text": "Crisp puff pastry, silky custard, dark caramelized spots. Best enjoyed warm."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Sweet or savory",
+   "why": "Choice format. Makes the range feel easy and lifts basket size.",
+   "title": "Brunch: <em>sweet or savory?</em>",
+   "left": {"photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Cinnamon_Rolls3.png", "label": "cinnamon rolls"},
+   "right": {"photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Spinach_Emmental_Croissants_7.png", "label": "spinach emmental"},
+   "rows": [["cream cheese icing", "nutty, melty cheese"], ["soft and gooey", "golden and flaky"]],
+   "text": "Why pick. Both bake from frozen, both fit in one box."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Basque cheesecake",
+   "why": "Hosting angle for January dinners. Feature card for warm audiences.",
+   "title": "Dinner party, <em>sorted</em>",
+   "bg": "#F3E6D3",
+   "photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Basque_Cheesecake13.png",
+   "pos": "center",
+   "points": ["Caramelized top", "Silky, creamy center", "Serves 8-10"],
+   "price": "Basque cheesecake · $55",
+   "text": "A taste of Spain's Basque Country. Elegant enough for a dinner party."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Pastel de nata",
+   "why": "Offer static. Easy to swap in a January code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Pastel_De_Nata5.jpg",
+   "pos": "center",
+   "tag": "Fan favourite",
+   "title": "A taste of Lisbon, <em>from your oven</em>",
+   "sub": "6-pack · $12",
+   "text": "Flaky shell, silky custard, caramelized spots. A timeless Portuguese classic."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with oven door, crackle and timer sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": ["https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Power_Rolls2.png", "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Wildgrain_Chocolate_Croissants_9.png", "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Cinnamon_Rolls2.png", "https://cdn.shopify.com/s/files/1/0078/2761/9887/files/Basque_Cheesecake18.png"],
+  "lines": ["Freezer.", "<em>Oven.</em>", "Warm bakery.", "No line outside."],
+  "cta": "Shop Wildgrain"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
