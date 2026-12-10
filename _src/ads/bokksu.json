@@ -1,0 +1,91 @@
+{
+ "slug": "bokksu",
+ "brand": {
+  "name": "Bokksu",
+  "bg": "#FBF1E8",
+  "bg2": "#F6DCCB",
+  "ink": "#3A1A12",
+  "accent": "#E9572B",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
+ "headline": "6 January ad ideas for Bokksu",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is when people want something new without booking a flight, and when late gifters need a save, so these lean into Japan-from-home, using only claims from your own product pages.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. No-flight hook",
+   "why": "Cold-audience opener for the New Year travel itch.",
+   "photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Box_Hero_012_Square_7e2d8f92-5ca8-40dd-8040-8abbc522632c.jpg",
+   "pos": "center 30%",
+   "lines": ["2027 goal:", "<em>taste Japan.</em>", "No flight needed."],
+   "cta": "Start your box",
+   "text": "Authentic Japanese snacks, candies and teas sourced directly from centuries-old family makers, shipped from Japan to your door."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. What's in the box",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "What's <em>inside</em>",
+   "bg": "#F6DCCB",
+   "photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/BokksuSnackBox_OnTan_de3cef1c-71c2-4173-bcaf-1c138eabfe3f.jpg",
+   "pos": "center",
+   "points": ["20-22 Japanese snacks", "Tea pairing", "16+ page culture guide", "Pause or cancel anytime"],
+   "price": "Snack box subscription · from $39.99",
+   "text": "Each box is curated around a fun cultural theme and ships directly from Japan."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app resolutions (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Lifestyle_4_Square_c17d1f08-8a4d-4c69-b0a5-609e2c9f7a85.jpg",
+   "pos": "center",
+   "title": "2027 resolutions",
+   "items": ["try new things", "learn more about japan", "snack better", "all three, one box"],
+   "text": "20-22 snacks a box, plus a culture guide on where each one comes from."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Keep it or gift it",
+   "why": "Choice format. Pulls in late gifters and self-buyers in one ad.",
+   "title": "Keep it, <em>or gift it?</em>",
+   "left": {"photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Lifestyle_17_Square2_87427454-ef02-4229-a8d7-0719b37305e1.jpg", "label": "keep it"},
+   "right": {"photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Box_Hero_001_Square_8d791a63-b8c7-45c3-8914-08992e641c48.jpg", "label": "gift it"},
+   "rows": [["monthly snack night", "a late gift that lands"], ["from $39.99 a box", "from $49.99"]],
+   "text": "Same box from Japan either way. No receipt in gift shipments."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Family makers",
+   "why": "Story angle. Gives people a reason beyond the snacks.",
+   "title": "Every box <em>supports</em> a maker",
+   "bg": "#FBE7D9",
+   "photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Lifestyle_11_Square_b73eb00e-ac1f-4f3e-a150-3d9188c8efe8.jpg",
+   "pos": "center",
+   "points": ["Centuries-old family makers", "Sourced directly", "Origin + flavours explained"],
+   "price": "Bokksu snack box",
+   "text": "Every box you buy supports family-run businesses in Japan and helps keep their traditions alive."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Gift box",
+   "why": "Offer static. Easy to swap in a January code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Box_TwelveMonths_Open_5166095d-91ed-4e70-bd6f-6f4bc17655b4.jpg",
+   "pos": "center",
+   "tag": "Gift idea",
+   "title": "Forgot someone? <em>Send Japan.</em>",
+   "sub": "Gift box · from $49.99",
+   "text": "A delicious, authentic experience from Japan. Receipt never included."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut unboxing edit with crinkle and crunch sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": ["https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Box_Hero_001_Square_8d791a63-b8c7-45c3-8914-08992e641c48.jpg", "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Box_Hero_012_Square_7e2d8f92-5ca8-40dd-8040-8abbc522632c.jpg", "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Lifestyle_4_Square_c17d1f08-8a4d-4c69-b0a5-609e2c9f7a85.jpg", "https://cdn.shopify.com/s/files/1/0659/6231/1766/files/Bokksu_SnackBox_Lifestyle_17_Square2_87427454-ef02-4229-a8d7-0719b37305e1.jpg"],
+  "lines": ["Box from Japan.", "<em>Open.</em>", "20+ snacks.", "Snack night, sorted."],
+  "cta": "Shop Bokksu"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
