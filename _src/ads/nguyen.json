@@ -1,0 +1,91 @@
+{
+ "slug": "nguyen",
+ "brand": {
+  "name": "Nguyen Coffee Supply",
+  "bg": "#EEF5FB",
+  "bg2": "#CFE6F5",
+  "ink": "#0E2A6B",
+  "accent": "#F2B544",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
+ "headline": "6 January ad ideas for Nguyen Coffee Supply",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is back-to-work and cutting the daily café spend, so most of these sell the phin at home and robusta's kick, using only claims from your own product pages.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. Café-budget hook",
+   "why": "Cold-audience opener for the January money reset.",
+   "photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Nguyen_Coffee_Supply_Vietnamese_Coffee_4oz_Phin_Filter_001_1130x812_3e8e3fbb-57dc-43ce-ab9a-496424900d5f.gif",
+   "pos": "center",
+   "lines": ["Cut the café run.", "<em>Keep the</em>", "strong coffee."],
+   "cta": "Shop the phin",
+   "text": "The phin sits on your mug and drips a strong, rich cup in about 5 minutes. No paper filters, no pods, no electricity."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Phin filter card",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "How Vietnam <em>brews coffee</em>",
+   "bg": "#CFE6F5",
+   "photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Hanoi_Dark_Roast_12oz_Coffee_Bag_Nguyen_Coffee_Supply_Lifestyle_003.jpg",
+   "pos": "center",
+   "points": ["Stainless steel", "One cup, ~5 min", "No paper waste", "Fits most mugs"],
+   "price": "Original 4 oz phin · $15",
+   "text": "Built to last for years. Light and compact for travel and the office."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app first week back (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Nguyen_Coffee_Supply_Vietnamese_Coffee_Stackable_Glass_Mug_2023_002_GIF_1130x812_03f78ea1-42ab-4baf-848b-9f103cd3c22d.gif",
+   "pos": "center",
+   "title": "jan budget",
+   "items": ["$7 lattes: cancelled", "phin + condensed milk", "robusta = 2x caffeine", "still feel rich"],
+   "text": "Slow-dripped through a phin and poured over ice with sweetened condensed milk. The classic way."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Pick your can",
+   "why": "Choice format. Makes the RTD range easy to pick from.",
+   "title": "Which <em>latte</em> are you?",
+   "left": {"photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Condensed_Milk_Latte_Vietnamese_Coffee_Nguyen_Coffee_Supply_RTD_Can_Lifestyle_005.png", "label": "condensed milk"},
+   "right": {"photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Coconut_Milk_Latte_Vietnamese_Coffee_Nguyen_Coffee_Supply_RTD_Can_Lifestyle_001_1.png", "label": "coconut"},
+   "rows": [["inspired by cà phê sữa đá", "inspired by cà phê dừa"], ["indulgent", "smooth"]],
+   "text": "Bold Vietnamese coffee in a can. Vietnamese coffee hits different. Trust."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Robusta explainer",
+   "why": "Education static. Turns robusta's 'cheap bean' myth into the reason to buy.",
+   "title": "Meet <em>robusta</em>",
+   "bg": "#E3EEF8",
+   "photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Nguyen_Coffee_Supply_Vietnamese_Coffee_all_Coffee_Bags_001_1130x812_13d4ddd2-f372-4d2f-84da-bb6d4bf7f4ad.png",
+   "pos": "center",
+   "points": ["~2x the caffeine of arabica", "Bold, low acidity", "Direct trade, roasted in Brooklyn"],
+   "price": "Hanoi · 100% robusta · $22",
+   "text": "Our boldest coffee, dark roasted to bring out the natural strength of the bean."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Coffee kit",
+   "why": "Offer static. Easy to swap in a January code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Original-phin-filter_7958d630-8b49-447b-9db9-11abab0fe020.png",
+   "pos": "center",
+   "tag": "On Wirecutter's list",
+   "title": "Everything to brew <em>at home</em>",
+   "sub": "Dark roast kit · $80",
+   "text": "3 coffees and the original phin, packed in a custom gift box."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with drip, ice and pour sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": ["https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Saigon_Dark_Roast_12oz_Coffee_Bag_Nguyen_Coffee_Supply_Lifestyle_004.jpg", "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Nguyen_Coffee_Supply_Vietnamese_Coffee_4oz_Phin_Filter_001_1130x812_3e8e3fbb-57dc-43ce-ab9a-496424900d5f.gif", "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/Nguyen_Coffee_Supply_Vietnamese_Coffee_Stackable_Glass_Mug_2023_003_GIF_1130x812_cbe3d87f-6493-473f-9c2c-1ce76c97a413.gif", "https://cdn.shopify.com/s/files/1/0071/0544/5955/files/stackable-glass-mug-front.jpg"],
+  "lines": ["Scoop.", "<em>Drip.</em>", "Condensed milk.", "Over ice."],
+  "cta": "Shop Nguyen"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
