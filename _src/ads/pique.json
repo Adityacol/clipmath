@@ -1,0 +1,91 @@
+{
+ "slug": "pique",
+ "brand": {
+  "name": "Pique",
+  "bg": "#F5F3EE",
+  "bg2": "#E3ECD9",
+  "ink": "#1E2B1F",
+  "accent": "#B9D38A",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
+ "headline": "6 January ad ideas for Pique",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is reset month and Dry January, so these split between the morning matcha ritual and Vesper as the evening swap, using only claims from your own product pages.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. Reset-month hook",
+   "why": "Cold-audience opener for the New Year routine reset.",
+   "photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/Lifestyle.png",
+   "pos": "center 30%",
+   "lines": ["New year.", "<em>Same coffee?</em>", "Try the ritual."],
+   "cta": "Shop matcha",
+   "text": "100% organic, ceremonial-grade matcha from Japan, screened for purity. Calm energy from L-theanine."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Sun Goddess matcha card",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "Ceremonial grade, <em>no whisk drama</em>",
+   "bg": "#E3ECD9",
+   "photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/SGM-Editorial.png",
+   "pos": "center",
+   "points": ["100% organic", "Ceremonial grade", "Screened for purity", "28 servings"],
+   "price": "Sun Goddess Matcha · $68",
+   "text": "Organic ceremonial-grade matcha from Japan, with L-theanine for calm and balance."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app January (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/2135/4367/products/PASSIONFRUITPDP_updatedsachet_1.jpg",
+   "pos": "center",
+   "title": "january, take 2",
+   "items": ["4th coffee by 2pm", "tear, pour, stir", "passion fruit green tea", "actually calm"],
+   "text": "Japanese sencha with natural passion fruit. Zero preservatives, refined sugar or additives."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Morning vs evening",
+   "why": "Choice format. Sells two products as one routine and lifts basket size.",
+   "title": "AM ritual, <em>PM ritual</em>",
+   "left": {"photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/Editorial_a88f169c-d5ce-4b64-8e36-1e24435d6f04.png", "label": "sun goddess matcha"},
+   "right": {"photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/Vesper-5.png", "label": "vesper aperitif"},
+   "rows": [["calm energy", "unwind"], ["ceremonial-grade matcha", "no alcohol, no added sugar"]],
+   "text": "One to start the day, one to end it."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Vesper for Dry January",
+   "why": "The Dry January swap. Feature card for warm audiences.",
+   "title": "Dry January, <em>with a glass</em>",
+   "bg": "#F4E2E0",
+   "photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/Vesper-1_1970d150-8059-432d-94d1-c1383a1c173a.png",
+   "pos": "center",
+   "points": ["No alcohol", "No added sugar", "Tart cherry + citrus", "Organic botanicals"],
+   "price": "Vesper aperitif · $78",
+   "text": "Tart cherry, layered citrus, botanical bitters and herbaceous aromatics. Unwind, elevate, connect."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Passion fruit green tea",
+   "why": "Offer static. Easy to swap in a January code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/2135/4367/files/Editorial_c504ab79-6730-435d-be8d-74289c7ede72.png",
+   "pos": "center",
+   "tag": "Easy first try",
+   "title": "Your new <em>3pm</em>",
+   "sub": "14 servings · $24",
+   "text": "USDA organic Japanese sencha with natural passion fruit. Nothing added."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with tear, pour and ice sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": ["https://cdn.shopify.com/s/files/1/2135/4367/products/PASSIONFRUITPDP_updatedsachet_1.jpg", "https://cdn.shopify.com/s/files/1/2135/4367/files/Lifestyle.png", "https://cdn.shopify.com/s/files/1/2135/4367/files/SGM-Editorial.png", "https://cdn.shopify.com/s/files/1/2135/4367/files/Vesper-5.png"],
+  "lines": ["Tear.", "<em>Pour.</em>", "Morning, sorted.", "Evening too."],
+  "cta": "Shop Pique"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
