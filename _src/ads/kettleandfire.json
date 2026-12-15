@@ -1,0 +1,91 @@
+{
+ "slug": "kettleandfire",
+ "brand": {
+  "name": "Kettle & Fire",
+  "bg": "#FBF3E6",
+  "bg2": "#F4E2C4",
+  "ink": "#2A1E14",
+  "accent": "#E8892B",
+  "hfont": "'Fraunces',Georgia,serif",
+  "mfont": "'Inter',system-ui,sans-serif",
+  "gfonts": "family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500"
+ },
+ "headline": "6 January ad ideas for Kettle & Fire",
+ "intro": "Statics for Meta and TikTok plus one story ad, built only from photos already on your site. January is cold weather plus new-year routines, so these sell the warm mug as a daily habit, using only claims from your own product pages.",
+ "ads": [
+  {
+   "kind": "hook",
+   "name": "1. New-routine hook",
+   "why": "Cold-audience opener for the New Year habit reset.",
+   "photo": "https://cdn.shopify.com/s/files/1/1775/1825/files/Lifestyle.png",
+   "pos": "center",
+   "lines": ["New year habit:", "<em>one warm mug</em>", "a day."],
+   "cta": "Shop bone broth",
+   "text": "Slow-simmered bone broth made with organic vegetables and aromatic herbs. Heat, pour, sip."
+  },
+  {
+   "kind": "callouts",
+   "name": "2. Beef bone broth card",
+   "why": "Spec-sheet static for warm audiences and retargeting.",
+   "title": "Simmered <em>20+ hours</em>",
+   "bg": "#F4E2C4",
+   "photo": "https://cdn.shopify.com/s/files/1/1775/1825/products/Copy_of_BeefBB-3_dc7faa78-97f2-4d99-bcb2-25efe78736aa.jpg",
+   "pos": "center",
+   "points": ["100% grass-fed bones", "Organic veg + herbs", "No artificial ingredients", "Gluten + dairy free"],
+   "price": "Beef bone broth · 16.9 oz",
+   "text": "Made with bones from 100% grass-fed and grass-finished cattle, simmered for 20+ hours."
+  },
+  {
+   "kind": "notes",
+   "name": "3. Notes-app January (UGC style)",
+   "why": "Native-looking post. Usually the cheapest clicks on Meta.",
+   "photo": "https://cdn.shopify.com/s/files/1/1775/1825/products/5._ChickenBoneBroth1_7076d718-bee7-465f-997a-b681346d5668.jpg",
+   "pos": "center",
+   "title": "jan reset (realistic)",
+   "items": ["no 5am ice baths", "no 30-day cleanse", "one mug of broth", "that's it, that's the plan"],
+   "text": "Rich, slow-simmered chicken bone broth made with organic free-range bones and organic vegetables."
+  },
+  {
+   "kind": "versus",
+   "name": "4. Chicken or beef",
+   "why": "Choice format. Makes the range easy to pick from.",
+   "title": "Chicken <em>or</em> beef?",
+   "left": {"photo": "https://cdn.shopify.com/s/files/1/1775/1825/files/3._851702007022_Product_Lifestyle_2_Chicken_Bone_Broth_ad3401a2-62ad-4678-afa1-fdadf38c181b.jpg", "label": "chicken"},
+   "right": {"photo": "https://cdn.shopify.com/s/files/1/1775/1825/files/Product_Lifestyle_1_16.9oz_Regenerative_Beef_Bone_Broth.jpg", "label": "regenerative beef"},
+   "rows": [["organic free-range bones", "regenerative grass-fed"], ["light and rich", "deep and hearty"]],
+   "text": "Both slow-simmered. Both ready in the time it takes to heat a mug."
+  },
+  {
+   "kind": "callouts",
+   "name": "5. Bison bone broth",
+   "why": "Novelty SKU. Stops the scroll for people who've 'tried bone broth'.",
+   "title": "Ever tried <em>bison?</em>",
+   "bg": "#EFE6D8",
+   "photo": "https://cdn.shopify.com/s/files/1/1775/1825/files/Lifestyle-1.png",
+   "pos": "center",
+   "points": ["Grass-fed + finished bison", "Garlic, rosemary, thyme", "Organic vegetables"],
+   "price": "Bison bone broth · $8.99",
+   "text": "Rich and layered, slow-simmered with bison bones, organic vegetables and aromatic herbs."
+  },
+  {
+   "kind": "offer",
+   "name": "6. Chicken noodle soup",
+   "why": "Offer static. Cold-season comfort, easy to swap in a code later.",
+   "photo": "https://cdn.shopify.com/s/files/1/1775/1825/files/3._850010613260_Product_Lifestyle_2_Chicken_Noodle_Bone_Broth_Soup.png",
+   "pos": "center",
+   "tag": "Cold-season staple",
+   "title": "Like grandma's, <em>minus the weird stuff</em>",
+   "sub": "Chicken noodle soup · $6.49",
+   "text": "Clean-ingredient chicken noodle soup. No weird emulsifiers, no artificial sweeteners."
+  }
+ ],
+ "story": {
+  "name": "Story / Reel ad (9:16, loops)",
+  "why": "Plays here as a preview. The real version gets a quick-cut edit with pour, steam and stovetop sounds, captions and a 2 s end card.",
+  "beat": 2.2,
+  "photos": ["https://cdn.shopify.com/s/files/1/1775/1825/files/Lifestyle-1.png", "https://cdn.shopify.com/s/files/1/1775/1825/products/5._TurmericGingerBB1_d66a79f3-3670-4872-bd46-4f10863fd6ac.jpg", "https://cdn.shopify.com/s/files/1/1775/1825/files/Lifestyle.png", "https://cdn.shopify.com/s/files/1/1775/1825/products/MushroomChicken.jpg"],
+  "lines": ["Cold morning.", "<em>Pour.</em>", "Warm mug.", "Every day in January."],
+  "cta": "Shop Kettle & Fire"
+ },
+ "footer": "Spec work: made from your own site photos to show the idea, not running anywhere. Made by aditya."
+}
