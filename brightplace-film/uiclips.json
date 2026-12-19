@@ -1,0 +1,10 @@
+[
+ {"n":"u1","video":"videos/yt_JphLY6SqbOY.mp4","in":9.0,"dur":4.2,"speed":1.0,"crop":null,"kind":"phone",
+  "cap":[["Just say what you "],["want.","acc"]],"taps":[[1.1,0.5,0.86]]},
+ {"n":"u2","video":"videos/yt_aUYiZR3uI0M.mp4","in":27.0,"dur":4.2,"speed":1.0,"crop":[0,0,1080,1248],"kind":"window",
+  "cap":[["Every fee, "],["upfront.","acc"]],"taps":[[2.2,0.5,0.55]]},
+ {"n":"u3","video":"videos/yt_A3TNztgzkVQ.mp4","in":31.0,"dur":4.2,"speed":1.0,"crop":[0,0,1080,1270],"kind":"window",
+  "cap":[["Know what you can "],["afford.","acc"]],"taps":[[1.4,0.5,0.6]]},
+ {"n":"u4","video":"videos/yt_JphLY6SqbOY.mp4","in":17.0,"dur":4.2,"speed":1.0,"crop":null,"kind":"phone",
+  "cap":[["Then find your "],["place.","acc"]],"taps":[[1.6,0.45,0.45]]}
+]

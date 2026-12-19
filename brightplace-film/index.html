@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf)}
+@font-face{font-family:IBo;src:url(fonts/Inter-Bold.otf)}
+@font-face{font-family:IM;src:url(fonts/Inter-Medium.otf)}
+@font-face{font-family:SER;src:url(fonts/InstrumentSerif-Italic.woff2)}
+@font-face{font-family:MONO;src:url(fonts/JetBrainsMono.woff2)}
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#120a06}
+canvas{position:absolute;left:0;top:0}
+#world{position:absolute;left:0;top:0;width:100%;height:100%;perspective:1800px;transform-style:preserve-3d}
+.abs{position:absolute;left:0;top:0;will-change:transform}
+.chip{position:absolute;left:0;top:0;white-space:nowrap;font-family:IBo;color:#fff;border-radius:999px;
+  background:linear-gradient(180deg,#ff6a4d,#d92c1f);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 40px rgba(0,0,0,.45),0 0 40px rgba(255,80,50,.35)}
+.chip b{font-family:IB}
+#cap{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.line{position:absolute;left:0;width:100%;text-align:center;font-family:IB;color:#fff7ec;letter-spacing:-0.02em;line-height:1.02}
+.line .w{display:inline-block;will-change:transform,opacity,filter}
+.acc{font-family:SER;font-weight:400;letter-spacing:0;color:#ffb547}
+.red{color:#ff5a43}
+.grn{color:#38e0a8}
+.browser{position:absolute;left:0;top:0;border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 60px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.18);transform-style:preserve-3d}
+.browser .bar{height:44px;background:linear-gradient(#f6f2ee,#ebe6e1);display:flex;align-items:center;padding:0 16px;gap:8px}
+.browser .dot{width:12px;height:12px;border-radius:50%}
+.browser .url{margin-left:18px;flex:1;height:26px;border-radius:8px;background:#fff;font:500 14px IM;color:#555;display:flex;align-items:center;padding-left:12px}
+.browser img{display:block;width:100%}
+.browser .glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <div id="world"></div>
+  <canvas id="fx"></canvas>
+  <div id="cap"></div>
+  <canvas id="post"></canvas>
+</div>
+<script src="footn.js"></script>
+<script src="uiclips.js"></script>
+<script src="scene.js"></script>
+</body></html>
